@@ -26,13 +26,18 @@ working in MV2's name; no human expert has reviewed them yet.
     own class E_1, as a polygonal profile in the symmetry plane, which validates the
     solver against a 12-digit published value;
   * it then frees points off the axis, near the conical part that LWZ proved improvable.
-* **Arm 3 "conefix"** (`conefix.py`, `job_conefix.py`, `PREREG-CONEFIX.md`; job
-  newton-conefix-v1) leaves the LZ body intact and replaces only its four conical parts
-  with *tangent-plane chains*: points placed where neighbouring tangent planes of the cone
-  meet. The new faces lie on the body's own supporting planes, so the change in drag is
-  **exact and in closed form**, with no discretisation. It is enclosed in interval
-  arithmetic (mpmath) and cross-checked with both evaluators above. PREREG-CONEFIX.md
-  gives the proof that the construction is valid.
+* **Arm 3 "conefix"** (`conefix.py`, `job_conefix.py`, `PREREG-CONEFIX.md`,
+  `AMENDMENT-CONEFIX-1.md`; job newton-conefix-v2) leaves the LZ body intact and replaces
+  only its four conical parts with *tangent-plane chains*: points placed where
+  neighbouring tangent planes of the cone meet.
+  * The new faces lie on the body's own supporting planes, so the change in drag is
+    **exact and in closed form**, with no discretisation. PREREG-CONEFIX.md gives the
+    proof that the construction is valid.
+  * The change is evaluated at 50 digits and enclosed rigorously in interval arithmetic
+    (mpmath), using the fact that it is an exact cubic in the apex position. It is
+    cross-checked with both evaluators above.
+  * Amendment 1, written before any output, replaced v1's float objective, which loses
+    precision for points near the rim, with a cancellation-free one.
 * Tests: `test_newton_hull.py`, `test_lz.py`, `test_conefix.py`.
 * `results/`: outputs, added once the runs finish.
 

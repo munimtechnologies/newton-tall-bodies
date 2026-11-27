@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""Arm 3 of newton-tall-bodies (pre-registered in PREREG-CONEFIX.md).
+"""Arm 3 of newton-tall-bodies (pre-registered in PREREG-CONEFIX.md, amended in
+AMENDMENT-CONEFIX-1.md before any output existed).
 
 Optimise tangent-plane chains that replace the four conical parts of the
-Lokutsievskiy-Zelikin body, evaluate the exact drag change in closed form, enclose it
-with interval arithmetic, and cross-check it with two independent evaluators
+Lokutsievskiy-Zelikin body, evaluate the exact drag change in closed form at 50 digits,
+enclose it with interval arithmetic, and cross-check it with two independent evaluators
 (newton_hull.py and verify_poly.py) on the pure cone body conv(disk U P0).
 """
 from __future__ import annotations
@@ -24,8 +25,8 @@ from scipy.optimize import minimize
 import conefix as cf
 
 N_LIST = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128]
-Y_BOUND = 12.0     # gap logits: smallest gap ratio e^-24
-Z_BOUND = 25.0     # fraction logits
+Y_BOUND = 6.0      # gap logits: smallest/largest gap ratio e^-12 (v1: 12)
+Z_BOUND = 20.0     # fraction logits: 1 - frac >= ~2e-9 (v1: 25)
 NH_CHECK_N = (1, 4, 16, 64)
 VP_CHECK_N = (1, 4, 16)
 Z0_BOUNDARY = None  # filled in main(): rim angle where LWZ's Z0 changes sign
@@ -45,7 +46,8 @@ def unpack(x, n, lo=cf.T_LO, hi=cf.T_HI):
     cum = np.cumsum(e) / e.sum()
     t = lo + (hi - lo) * cum[:n + 1]
     frac = 1.0 / (1.0 + np.exp(-z))
-    return t, frac
+    cfrac = 1.0 / (1.0 + np.exp(z))
+    return t, frac, cfrac
 
 
 def pack(t, frac, lo=cf.T_LO, hi=cf.T_HI):
@@ -58,8 +60,8 @@ def pack(t, frac, lo=cf.T_LO, hi=cf.T_HI):
 
 
 def objective(x, n):
-    t, frac = unpack(x, n)
-    v = cf.delta_vec(t, frac)
+    t, frac, cfrac = unpack(x, n)
+    v = cf.delta_vec(t, frac, cfrac=cfrac)
     return v if np.isfinite(v) else 1.0
 
 
@@ -117,6 +119,10 @@ def starts(n, prev):
     return out
 
 
+def mp_dj(t, s):
+    return float(cf.mp_value(t, s))
+
+
 # ---------------------------------------------------------------------------
 # independent cross-checks on the pure cone body conv(disk U P0)
 # ---------------------------------------------------------------------------
@@ -129,7 +135,7 @@ def newton_hull_check(t, s, a=cf.A_LZ):
     params = np.array([[a, 0.0, 1.0]] + [[math.hypot(x, y), math.atan2(y, x), h] for x, y, h in pts])
     v0 = prob.value(base)
     v1 = prob.value(params)
-    dj = float(cf.chain_generic(t, s)["dJ"])
+    dj = mp_dj(t, s)
     return {"nh_base": v0, "base_minus_exact": v0 - math.pi * (1 + 1.5 * a * a),
             "nh_change": v1 - v0, "closed_form_change": 2 * dj,
             "nh_minus_closed_form": (v1 - v0) - 2 * dj}
@@ -140,7 +146,7 @@ def verify_poly_check(t, s, a=cf.A_LZ):
     pts = cf.chain_points(t, s, a)
     c0 = vp.check(np.array([[a, 0.0, 1.0]]), 0.0)
     c1 = vp.check(np.array([[a, 0.0, 1.0]] + [list(p) for p in pts]), 0.0)
-    dj = float(cf.chain_generic(t, s)["dJ"])
+    dj = mp_dj(t, s)
     return {"vp_base": c0["value"], "vp_base_minus_exact": c0["value"] - math.pi * (1 + 1.5 * a * a),
             "vp_change": c1["value"] - c0["value"], "closed_form_change": dj,
             "vp_minus_closed_form": (c1["value"] - c0["value"]) - dj,
@@ -177,7 +183,8 @@ def main():
     os.makedirs(args.out_dir, exist_ok=True)
     Z0_BOUNDARY = z0_boundary()
     T0 = time.time()
-    out = {"study": "newton-tall-bodies arm 3 (conefix), pre-registered in PREREG-CONEFIX.md",
+    out = {"study": "newton-tall-bodies arm 3 (conefix), pre-registered in PREREG-CONEFIX.md, "
+                    "amended in AMENDMENT-CONEFIX-1.md (job newton-conefix-v2)",
            "reference": {"J_LZ": cf.J_LZ, "a": cf.A_LZ, "conical_arc": [cf.ALPHA_LZ, cf.T_HI],
                          "chain_range": [cf.T_LO, cf.T_HI], "z0_sign_change_angle": Z0_BOUNDARY},
            "unittest": None, "chains": [], "cross_checks": {}, "grading": {}}
@@ -195,39 +202,44 @@ def main():
             best = None
             for label, x0 in starts(n, prev):
                 x, f, nit, secs = optimise(x0, n, args.seconds_per_start)
-                rec["starts"].append({"start": label, "dJ": f, "iterations": nit, "seconds": secs})
-                if best is None or f < best[1]:
-                    best = (x, f, label)
-            t, frac = unpack(best[0], n)
+                t_, fr_, _ = unpack(x, n)
+                djm = mp_dj(t_, cf.abs_s(t_, fr_))
+                rec["starts"].append({"start": label, "dJ_float": f, "dJ_mp50": djm,
+                                      "iterations": nit, "seconds": secs})
+                if best is None or djm < best[1]:
+                    best = (x, djm, label, f)
+            t, frac, cfrac = unpack(best[0], n)
             s = cf.abs_s(t, frac)
             val = cf.validity_float(t, s)
-            dj = float(cf.chain_generic(t, s)["dJ"])
+            dj = best[1]
+            closed_float = float(cf.chain_generic(t, s)["dJ"])
             rec.update({
                 "dJ": dj, "dJ_mp50": cf.mp_value(t, s), "four_dJ": 4 * dj,
                 "J_new": cf.J_LZ + 4 * dj, "best_start": best[2], "validity": val,
-                "t": [float(x) for x in t], "frac": [float(x) for x in frac], "s": [float(x) for x in s],
+                "stable_float_minus_mp": best[3] - dj,
+                "closed_form_float_minus_mp": closed_float - dj,
+                "t": [float(x) for x in t], "frac": [float(x) for x in frac],
+                "one_minus_frac": [float(x) for x in cfrac], "s": [float(x) for x in s],
+                "h": [float(p[2]) for p in cf.chain_points(t, s)],
                 "t_first": float(t[0]), "t_last": float(t[-1]), "max_frac": float(np.max(frac)),
                 "points": cf.chain_points(t, s),
             })
             prev = (np.asarray(t), np.asarray(frac))
+            if val["ok"]:
+                try:
+                    rec["interval"] = cf.interval_enclosure(rec["t"], rec["s"])
+                except Exception as exc:
+                    rec["interval"] = {"error": f"{type(exc).__name__}: {exc}",
+                                       "traceback": traceback.format_exc()}
             if val["ok"] and (best_overall is None or dj < best_overall["dJ"]):
                 best_overall = rec
         except Exception as exc:
             rec["error"] = f"{type(exc).__name__}: {exc}"
             rec["traceback"] = traceback.format_exc()
         out["chains"].append(rec)
-        print(f"n={n:4d} dJ={rec.get('dJ')} 4dJ={rec.get('four_dJ')} ok={rec.get('validity', {}).get('ok')}",
-              flush=True)
+        print(f"n={n:4d} dJ={rec.get('dJ')} 4dJ={rec.get('four_dJ')} ok={rec.get('validity', {}).get('ok')} "
+              f"upper={rec.get('interval', {}).get('dJ_upper')}", flush=True)
         dump(os.path.join(args.out_dir, "conefix_results.json"), out)
-
-    # rigorous enclosure for the best chain and for n = 1
-    for key, rec in (("best", best_overall), ("n1", next((c for c in out["chains"] if c["n"] == 1 and "t" in c), None))):
-        if rec is None:
-            continue
-        try:
-            rec["interval"] = cf.interval_enclosure(rec["t"], rec["s"])
-        except Exception as exc:
-            rec["interval"] = {"error": f"{type(exc).__name__}: {exc}", "traceback": traceback.format_exc()}
 
     # cross-checks
     for rec in out["chains"]:
@@ -250,14 +262,16 @@ def main():
         pts = cf.all_symmetric_copies(best_overall["points"])
         body = {"description": "Improved body = conv(Lokutsievskiy-Zelikin body U these points). "
                                "Concave convention: (x, y, height), base disk at height 0, LZ ridge at "
-                               "height 1. LWZ convex convention: (x, y, -height).",
-                "n_per_conical_part": best_overall["n"], "points_concave": pts,
+                               "height 1. LWZ convex convention: (x, y, -height). Exact chain inputs: "
+                               "t and s (binary floats) on the cone with apex (a, 0, 1).",
+                "n_per_conical_part": best_overall["n"], "t": best_overall["t"], "s": best_overall["s"],
+                "a": cf.A_LZ, "points_concave": pts,
                 "points_lwz_convex": [(x, y, -h) for x, y, h in pts],
                 "J_inf_new": best_overall["J_new"], "J_LZ": cf.J_LZ, "four_dJ": best_overall["four_dJ"],
                 "interval": best_overall.get("interval")}
         dump(os.path.join(args.out_dir, "best_body.json"), body)
 
-    # grading (PREREG-CONEFIX.md)
+    # grading (PREREG-CONEFIX.md + AMENDMENT-CONEFIX-1.md)
     g = out["grading"]
     g["C0_tests"] = {"verdict": "pass" if (out["unittest"] or {}).get("ok") else "fail", "detail": out["unittest"]}
     if best_overall is not None:
@@ -268,7 +282,10 @@ def main():
                                         "J_new": best_overall["J_new"],
                                         "verdict": "pass" if ok else "fail"}
         g["C2_size_at_least_1e-6"] = {"four_dJ": best_overall["four_dJ"],
-                                       "verdict": "pass" if best_overall["four_dJ"] <= -1e-6 else "fail"}
+                                       "four_dJ_upper": iv.get("four_dJ_upper"),
+                                       "verdict": "pass" if (ok and best_overall["four_dJ"] <= -1e-6
+                                                             and float(iv.get("four_dJ_upper")) <= -1e-6)
+                                       else "fail"}
         nh = [v for k, v in out["cross_checks"].items() if k.startswith("newton_hull") and "error" not in v]
         vp = [v for k, v in out["cross_checks"].items() if k.startswith("verify_poly") and "error" not in v]
         nh_ok = bool(nh) and all(abs(v["nh_minus_closed_form"]) <= 1e-11 for v in nh)
@@ -277,20 +294,23 @@ def main():
             "newton_hull_max_abs_diff": max((abs(v["nh_minus_closed_form"]) for v in nh), default=None),
             "verify_poly_max_abs_diff": max((abs(v["vp_minus_closed_form"]) for v in vp), default=None),
             "n_newton_hull": len(nh), "n_verify_poly": len(vp),
+            "errors": {k: v["error"] for k, v in out["cross_checks"].items() if "error" in v},
             "verdict": "pass" if (nh_ok and vp_ok) else "fail"}
         series = [(c["n"], c["dJ"]) for c in out["chains"] if "dJ" in c]
+        rig = [(c["n"], c.get("interval", {}).get("dJ_upper")) for c in out["chains"] if "dJ" in c]
         mono = all(series[i + 1][1] <= series[i][1] + 1e-12 for i in range(len(series) - 1))
         extrap = None
         if len(series) >= 3:
             (n1, v1), (n2, v2), (n3, v3) = series[-3:]
             if (v1 - v2) * (v2 - v3) > 0 and abs(v2 - v3) < abs(v1 - v2):
                 extrap = v3 - (v2 - v3) ** 2 / ((v1 - v2) - (v2 - v3))
-        g["C4_exploratory_n_dependence"] = {"series": series, "monotone": mono,
-                                            "aitken_limit_dJ": extrap,
+        g["C4_exploratory_n_dependence"] = {"series": series, "rigorous_upper_series": rig,
+                                            "monotone": mono, "aitken_limit_dJ": extrap,
                                             "best_t_first": best_overall["t_first"],
                                             "best_t_last": best_overall["t_last"],
                                             "z0_sign_change_angle": Z0_BOUNDARY,
-                                            "best_max_frac": best_overall["max_frac"]}
+                                            "best_max_frac": best_overall["max_frac"],
+                                            "best_min_h": min(best_overall["h"])}
     else:
         g["C1_rigorous_improvement"] = {"verdict": "fail", "reason": "no valid chain"}
     out["elapsed_s"] = round(time.time() - T0, 1)

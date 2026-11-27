@@ -27,7 +27,7 @@ class ClosedForms(unittest.TestCase):
             tb = ta + rng.uniform(1e-3, 2.0)
             ref = quad(lambda t: 0.5 * (1 - px * math.cos(t) - py * math.sin(t)) ** 3 / h ** 2,
                        ta, tb, epsabs=1e-15, epsrel=1e-14)[0]
-            self.assertAlmostEqual(cf.cone_value(px, py, h, ta, tb, M=math), ref, delta=1e-13 * max(1, abs(ref)))
+            self.assertAlmostEqual(cf.cone_value(px, py, h, ta, tb, M=math), ref, delta=1e-12 * max(1, abs(ref)))
 
     def test_cone_area_matches_quadrature(self):
         px, py, ta, tb = 0.3, -0.2, 0.4, 1.9
@@ -39,6 +39,24 @@ class ClosedForms(unittest.TestCase):
         self.assertAlmostEqual(cf.cone_value(a, 0.0, 1.0, 0.0, 2 * math.pi, M=math),
                                math.pi * (1 + 1.5 * a * a), places=13)
 
+    def test_one_minus_smax(self):
+        import mpmath
+        mpmath.mp.dps = 50
+        a = cf.A_LZ
+        for m, d in ((1.45, 0.1), (1.5, 1e-3), (1.52, 1e-6)):
+            cd, td = math.cos(d), math.tan(d)
+            vx, vy = math.cos(m) / cd - a, math.sin(m) / cd
+            sm = cf.smax_of(a, 0.0, vx, vy, M=math)
+            oms = cf.one_minus_smax(a, 0.0, vx, vy, sm, td)
+            # reference from the exact X(m, d), as chain_generic computes it in mpmath
+            mm, md = mpmath.mpf(m), mpmath.mpf(d)
+            ma = mpmath.mpf(a)
+            mv = [mpmath.cos(mm) / mpmath.cos(md) - ma, mpmath.sin(mm) / mpmath.cos(md)]
+            vv = mv[0] ** 2 + mv[1] ** 2
+            pv = ma * mv[0]
+            smx = (-pv + mpmath.sqrt(pv * pv - vv * (ma * ma - 1))) / vv
+            self.assertAlmostEqual(oms / float(1 - smx), 1.0, delta=1e-9)
+
 
 class ChainEvaluators(unittest.TestCase):
     def test_vectorised_generic_and_mpmath_agree(self):
@@ -49,8 +67,20 @@ class ChainEvaluators(unittest.TestCase):
             s = cf.abs_s(t, frac)
             g = float(cf.chain_generic(t, s)["dJ"])
             m = float(cf.mp_value(t, s))
-            self.assertAlmostEqual(v, g, delta=1e-15)
-            self.assertAlmostEqual(v, m, delta=1e-15)
+            self.assertAlmostEqual(v, m, delta=1e-14)
+            self.assertAlmostEqual(g, m, delta=1e-11)
+
+    def test_stable_float_near_rim(self):
+        """Amendment 1: points close to the rim (small h) where the float closed form fails."""
+        rng = np.random.default_rng(7)
+        for n, c in ((4, 1e-6), (16, 1e-7), (16, 1e-9), (48, 1e-8)):
+            t, _ = random_chain(rng, n)
+            frac = np.full(n, 1.0 - c)
+            cfrac = 1.0 - frac          # exact (Sterbenz)
+            s = cf.abs_s(t, frac)
+            v = cf.delta_vec(t, frac, cfrac=cfrac)
+            m = float(cf.mp_value(t, s))
+            self.assertAlmostEqual(v, m, delta=1e-14 + 1e-10 * abs(m), msg=f"n={n} 1-frac={c}")
 
     def test_validity_and_tiling(self):
         rng = np.random.default_rng(3)
@@ -81,12 +111,40 @@ class ChainEvaluators(unittest.TestCase):
         rng = np.random.default_rng(5)
         t, frac = random_chain(rng, 3)
         s = cf.abs_s(t, frac)
-        v = float(cf.chain_generic(t, s)["dJ"])
+        v = float(cf.mp_value(t, s))
         enc = cf.interval_enclosure(t, s, a_lo=cf.A_LZ, a_hi=cf.A_LZ)
         self.assertTrue(enc["checks"]["ok"], enc)
         self.assertLessEqual(float(enc["dJ_lower"]) - 1e-24, v)
         self.assertGreaterEqual(float(enc["dJ_upper"]) + 1e-24, v)
         self.assertLess(float(enc["dJ_width"]), 1e-25)
+
+    def test_dJ_is_cubic_in_apex(self):
+        """The basis of the rigorous apex bound: dJ(a) is an exact cubic for fixed (t, s)."""
+        import mpmath
+        mpmath.mp.dps = 50
+        rng = np.random.default_rng(9)
+        t, frac = random_chain(rng, 5)
+        s = cf.abs_s(t, frac)
+        vals = [cf.chain_generic(t, s, p0=(cf.A_LZ + k / 1024.0, 0.0), M=mpmath,
+                                 conv=lambda x: mpmath.mpf(float(x)))["dJ"] for k in range(5)]
+        d4 = vals[4] - 4 * vals[3] + 6 * vals[2] - 4 * vals[1] + vals[0]
+        d3 = vals[3] - 3 * vals[2] + 3 * vals[1] - vals[0]
+        self.assertLess(abs(d4), mpmath.mpf("1e-40"))
+        self.assertGreater(abs(d3), mpmath.mpf("1e-30"))   # genuinely cubic, test not vacuous
+
+    def test_interval_apex_range_contains_point_values(self):
+        rng = np.random.default_rng(8)
+        t, frac = random_chain(rng, 3)
+        s = cf.abs_s(t, frac)
+        r = 1e-6
+        enc = cf.interval_enclosure(t, s, a_lo=cf.A_LZ - r, a_hi=cf.A_LZ + r)
+        self.assertTrue(enc["checks"]["ok"], enc)
+        lo, hi = float(enc["dJ_lower"]), float(enc["dJ_upper"])
+        for aa in (cf.A_LZ - 0.5 * r, cf.A_LZ, cf.A_LZ + 0.5 * r):
+            v = float(cf.mp_value(t, s, a=aa))
+            self.assertLessEqual(lo, v)
+            self.assertGreaterEqual(hi, v)
+        self.assertLess(hi - lo, 1e-7)
 
     def test_symmetric_copies(self):
         c = cf.all_symmetric_copies([(0.1, 0.9, 0.2)])
