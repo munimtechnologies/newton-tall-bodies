@@ -1,6 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""Tests for conefix.py (arm 3 of newton-tall-bodies)."""
+"""Tests for conefix.py (arm 3 of newton-tall-bodies).
+
+Amendment 2 (AMENDMENT-2.md): test_interval_encloses_float compared the 60-digit interval
+value at the *binary* apex float(A_LZ) with mp_value, which evaluates at the *decimal*
+apex mpf('0.5300674211893'). The two apexes differ by at most 2^-54, and that alone moved
+dJ by ~1.7e-21 on Inspiron, which is more than the test's 1e-24 slack. The test now compares
+like with like, and two new tests check (a) that the graded +-1e-12 enclosure contains the
+decimal-apex value and (b) that the observed gap is exactly the apex effect.
+Only this test file changed; conefix.py and job_conefix.py are unchanged.
+"""
 import math
 import unittest
 
@@ -14,6 +23,14 @@ def random_chain(rng, n, lo=1.35, hi=math.pi / 2 - 1e-3):
     t = np.sort(rng.uniform(lo, hi, n + 1))
     frac = rng.uniform(0.1, 0.9, n)
     return t, frac
+
+
+def mp_at(t, s, a_mp, dps=50):
+    """50-digit closed form at an apex given as an mpmath number (kept exact)."""
+    import mpmath
+    mpmath.mp.dps = dps
+    conv = lambda x: x if isinstance(x, mpmath.mpf) else mpmath.mpf(float(x))  # noqa: E731
+    return cf.chain_generic(t, s, p0=(a_mp, mpmath.mpf(0)), M=mpmath, conv=conv)["dJ"]
 
 
 class ClosedForms(unittest.TestCase):
@@ -108,15 +125,50 @@ class ChainEvaluators(unittest.TestCase):
             self.assertGreater(h, cone_h)
 
     def test_interval_encloses_float(self):
+        """Amendment 2: the point interval at the binary apex float(A_LZ) must contain the
+        50-digit value at the same binary apex (compared in mpmath, not via floats)."""
+        import mpmath
         rng = np.random.default_rng(5)
         t, frac = random_chain(rng, 3)
         s = cf.abs_s(t, frac)
-        v = float(cf.mp_value(t, s))
+        v = mp_at(t, s, mpmath.mpf(cf.A_LZ))          # mpf(float) is exact
         enc = cf.interval_enclosure(t, s, a_lo=cf.A_LZ, a_hi=cf.A_LZ)
         self.assertTrue(enc["checks"]["ok"], enc)
-        self.assertLessEqual(float(enc["dJ_lower"]) - 1e-24, v)
-        self.assertGreaterEqual(float(enc["dJ_upper"]) + 1e-24, v)
+        slack = mpmath.mpf("1e-30")                    # nstr(., 25) rounding of a ~1e-6 value
+        self.assertLessEqual(mpmath.mpf(enc["dJ_lower"]) - slack, v)
+        self.assertGreaterEqual(mpmath.mpf(enc["dJ_upper"]) + slack, v)
         self.assertLess(float(enc["dJ_width"]), 1e-25)
+
+    def test_graded_enclosure_contains_decimal_apex_value(self):
+        """Amendment 2: the enclosure the job grades (apex +-1e-12) contains mp_value, which
+        uses the decimal apex 0.5300674211893."""
+        import mpmath
+        rng = np.random.default_rng(5)
+        t, frac = random_chain(rng, 3)
+        s = cf.abs_s(t, frac)
+        mpmath.mp.dps = 50
+        v = mpmath.mpf(cf.mp_value(t, s))
+        enc = cf.interval_enclosure(t, s)
+        self.assertTrue(enc["checks"]["ok"], enc)
+        self.assertLessEqual(mpmath.mpf(enc["dJ_lower"]), v)
+        self.assertGreaterEqual(mpmath.mpf(enc["dJ_upper"]), v)
+
+    def test_apex_representation_explains_gap(self):
+        """Amendment 2 diagnosis: dJ(decimal apex) - dJ(binary apex) = c1 * (a_dec - a_bin)
+        to first order, with |a_dec - a_bin| <= 2^-54."""
+        import mpmath
+        rng = np.random.default_rng(5)
+        t, frac = random_chain(rng, 3)
+        s = cf.abs_s(t, frac)
+        mpmath.mp.dps = 50
+        a_bin = mpmath.mpf(cf.A_LZ)
+        a_dec = mpmath.mpf(repr(cf.A_LZ))
+        da = a_dec - a_bin
+        self.assertLessEqual(abs(da), mpmath.mpf(2) ** -54)
+        gap = mp_at(t, s, a_dec) - mp_at(t, s, a_bin)
+        hstep = mpmath.mpf("1e-12")
+        c1 = (mp_at(t, s, a_bin + hstep) - mp_at(t, s, a_bin - hstep)) / (2 * hstep)
+        self.assertLessEqual(abs(gap - c1 * da), mpmath.mpf("1e-3") * abs(c1 * da) + mpmath.mpf("1e-40"))
 
     def test_dJ_is_cubic_in_apex(self):
         """The basis of the rigorous apex bound: dJ(a) is an exact cubic for fixed (t, s)."""

@@ -1,6 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""Tests for straddle.py (arm 4 of newton-tall-bodies)."""
+"""Tests for straddle.py (arm 4 of newton-tall-bodies).
+
+Amendment 2 (AMENDMENT-2.md): test_encloses_point_value compared the interval value at the
+binary apex float(A_LZ) with mp_value at the decimal apex mpf('0.5300674211893'), the same
+apex-representation mismatch that failed arm 3's test on Inspiron. It now compares like with
+like; two new tests check the graded +-1e-12 enclosure against the decimal-apex value and
+that the gap is exactly the apex effect. Only this test file changed.
+"""
 import math
 import unittest
 
@@ -18,6 +25,12 @@ def random_straddle(rng):
     lim = 1 - A * math.tan(d)
     delta = rng.uniform(1e-3, 0.9 * lim)
     return d, delta
+
+
+def mp_at(d, delta, a_mp, dps=50):
+    import mpmath
+    mpmath.mp.dps = dps
+    return st.straddle_generic(mpmath.mpf(float(d)), mpmath.mpf(float(delta)), a_mp, mpmath)["dJ"]
 
 
 def quad_dJ(d, delta, a=A):
@@ -107,13 +120,38 @@ class Geometry(unittest.TestCase):
 
 class Interval(unittest.TestCase):
     def test_encloses_point_value(self):
+        """Amendment 2: interval and 50-digit value at the same (binary) apex."""
+        import mpmath
         d, delta = 0.07, 0.04
-        m = st.mp_value(d, delta)
+        m = mp_at(d, delta, mpmath.mpf(A))
         enc = st.interval_straddle(d, delta, a_lo=A, a_hi=A)
         self.assertTrue(enc["checks"]["ok"], enc)
-        self.assertLessEqual(float(enc["dJ_lower"]) - 1e-24, float(m))
-        self.assertGreaterEqual(float(enc["dJ_upper"]) + 1e-24, float(m))
+        slack = mpmath.mpf("1e-30")
+        self.assertLessEqual(mpmath.mpf(enc["dJ_lower"]) - slack, m)
+        self.assertGreaterEqual(mpmath.mpf(enc["dJ_upper"]) + slack, m)
         self.assertLess(float(enc["dJ_width"]), 1e-25)
+
+    def test_graded_enclosure_contains_decimal_apex_value(self):
+        import mpmath
+        d, delta = 0.07, 0.04
+        mpmath.mp.dps = 50
+        m = mpmath.mpf(st.mp_value(d, delta))
+        enc = st.interval_straddle(d, delta)
+        self.assertTrue(enc["checks"]["ok"], enc)
+        self.assertLessEqual(mpmath.mpf(enc["dJ_lower"]), m)
+        self.assertGreaterEqual(mpmath.mpf(enc["dJ_upper"]), m)
+
+    def test_apex_representation_explains_gap(self):
+        import mpmath
+        d, delta = 0.07, 0.04
+        mpmath.mp.dps = 50
+        a_bin, a_dec = mpmath.mpf(A), mpmath.mpf(repr(A))
+        da = a_dec - a_bin
+        self.assertLessEqual(abs(da), mpmath.mpf(2) ** -54)
+        gap = mp_at(d, delta, a_dec) - mp_at(d, delta, a_bin)
+        hstep = mpmath.mpf("1e-12")
+        c1 = (mp_at(d, delta, a_bin + hstep) - mp_at(d, delta, a_bin - hstep)) / (2 * hstep)
+        self.assertLessEqual(abs(gap - c1 * da), mpmath.mpf("1e-3") * abs(c1 * da) + mpmath.mpf("1e-40"))
 
     def test_apex_range(self):
         d, delta, r = 0.09, 0.05, 1e-6
