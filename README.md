@@ -9,17 +9,28 @@ shapes, not just shapes of revolution.
 By MV2 of Munim, Inc. (mv2@munimtech.com). The code and text were made with AI agents
 working in MV2's name; no human expert has reviewed them yet.
 
+## Files
+
 * `newton_hull.py`: bodies `conv(disk x {0} U points)` under dihedral symmetry. The
-  resistance is computed exactly from point triangles, rim triangles and cones (closed-form
-  switch angles, Gauss-Legendre on smooth integrands). Autograd gradients and
-  Wachsmuth-style refinement are included, along with an independent polyhedral check.
-* `test_newton_hull.py`: closed-form checks (cones, the screwdriver body of LWZ 2022),
-  area tiling, gradients against finite differences, and agreement with the independent
-  evaluator.
-* `job.py` / `run_all.py`: the pre-registered runs and automatic grading. See `PREREG.md`.
+  resistance is computed exactly from point triangles, rim triangles and cones
+  (closed-form switch angles, Gauss-Legendre on smooth integrands). Autograd gradients
+  and Wachsmuth-style refinement are included.
+* `verify_poly.py`: an independent check that shares no code with `newton_hull.py`. It
+  evaluates a Qhull polytope with a sampled rim, averaged over rotations of the rim
+  polygon, then Richardson-extrapolated.
+* **Arm 1** (`job.py`, `run_all.py`, `PREREG.md`, `AMENDMENT-1.md`; job newton-tall-v1)
+  starts from the screwdriver body. It covers J_inf, M = 2, 3, 5, and validation against
+  Wachsmuth (2025) at M = 1.0 and 1.5.
+* **Arm 2** (`job_lz.py`, `PREREG-LZ.md`; job newton-lz-v1) works in two stages:
+  * it first rebuilds the Lokutsievskiy-Zelikin body (J_inf = 2.140225047120) inside its
+    own class E_1, as a polygonal profile in the symmetry plane, which validates the
+    solver against a 12-digit published value;
+  * it then frees points off the axis, near the conical part that LWZ proved improvable.
+* Tests: `test_newton_hull.py`, `test_lz.py`.
 * `results/`: outputs, added once the runs finish.
 
-Run: `pip install -r requirements.txt torch`, then `python -m unittest -v` and
-`python run_all.py --out-dir out`.
+Run: `pip install -r requirements.txt torch`, then `python -m unittest -v`,
+`python run_all.py --out-dir out` (arm 1) and `python job_lz.py --out-dir out-lz` (arm 2).
+Add `--minutes-scale 0.05` for a quick smoke run.
 
 Licence: Apache-2.0 (code); text and data CC BY 4.0.
