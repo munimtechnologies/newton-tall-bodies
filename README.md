@@ -52,6 +52,10 @@ working in MV2's name; no human expert has reviewed them yet.
   at two different floating-point representations of the apex. It also regrades the test
   gates and the newton_hull cross-checks of arms 3 and 4 with torch installed, because the
   first runs' environment lacked torch. It changes no graded code.
+* **Amendment 3** (`AMENDMENT-3.md`, `inspiron/run3.sh`): the first runs were killed when
+  the session that started them ended. All four jobs are rerun once at their pinned
+  commits, with torch, under a launcher that does not depend on a session. The rerun
+  outputs are what is graded. The killed run's partial output is kept only as a record.
 * Tests: `test_newton_hull.py`, `test_lz.py`, `test_conefix.py`, `test_straddle.py`.
 * `results/`: outputs, added once the runs finish.
 
