@@ -26,11 +26,19 @@ working in MV2's name; no human expert has reviewed them yet.
     own class E_1, as a polygonal profile in the symmetry plane, which validates the
     solver against a 12-digit published value;
   * it then frees points off the axis, near the conical part that LWZ proved improvable.
-* Tests: `test_newton_hull.py`, `test_lz.py`.
+* **Arm 3 "conefix"** (`conefix.py`, `job_conefix.py`, `PREREG-CONEFIX.md`; job
+  newton-conefix-v1) leaves the LZ body intact and replaces only its four conical parts
+  with *tangent-plane chains*: points placed where neighbouring tangent planes of the cone
+  meet. The new faces lie on the body's own supporting planes, so the change in drag is
+  **exact and in closed form**, with no discretisation. It is enclosed in interval
+  arithmetic (mpmath) and cross-checked with both evaluators above. PREREG-CONEFIX.md
+  gives the proof that the construction is valid.
+* Tests: `test_newton_hull.py`, `test_lz.py`, `test_conefix.py`.
 * `results/`: outputs, added once the runs finish.
 
 Run: `pip install -r requirements.txt torch`, then `python -m unittest -v`,
-`python run_all.py --out-dir out` (arm 1) and `python job_lz.py --out-dir out-lz` (arm 2).
-Add `--minutes-scale 0.05` for a quick smoke run.
+`python run_all.py --out-dir out` (arm 1), `python job_lz.py --out-dir out-lz` (arm 2) and
+`python job_conefix.py --out-dir out-conefix` (arm 3). Add `--minutes-scale 0.05` to arms
+1 and 2, or `--seconds-per-start 5 --n-max 8` to arm 3, for a quick smoke run.
 
 Licence: Apache-2.0 (code); text and data CC BY 4.0.
