@@ -20,13 +20,14 @@ working in MV2's name; no human expert has reviewed them yet.
   was pre-registered before the numbers were read. It says the best straddle gain vanishes
   like F* (1 - 3a^2)^4, with F* = -0.00404. The measured exponent is 4.02, and the ratio to
   the law is 1.009 and 1.010 at the two points nearest the threshold. The optimal size and
-  depth match the law to 0.3%.
+  depth match the law to 0.3%. All gates passed, including the test_regime4 unit tests.
   * The full arm-5 results file is still being copied off the compute machine.
-    `results-threshold/grade2_relayed.json` holds the grader's output as relayed, with the
-    file's sha256.
+    `results-threshold/grade2_relayed.json` and `results-threshold/t2_relayed.json` hold the
+    grader's output and the best-gain rows for a < 0.578 as relayed, with the file's sha256.
 * **The record attempt** (arms 3 and 4, at the LZ body itself) has run. Its pre-registered
   cross-check regrade is being rerun under Amendment 4, and nothing from it has been
-  graded yet.
+  graded yet. Before any arm-4 output was read, `GRADE-THRESHOLD-2.md` recorded the value
+  arm 4's straddle is expected to reproduce: -3.029398e-06 per junction.
 
 ## Files
 
@@ -82,7 +83,8 @@ working in MV2's name; no human expert has reviewed them yet.
 * **Amendment 4** (`AMENDMENT-4.md`, `crosscheck_staged.py`, `grade_run3.py`,
   `inspiron/run4.sh`): the amendment-2 regrade of the rerun reached its 90-minute limit.
   It is rerun once, unchanged, with a 900-minute limit, and saves after every stage.
-  `grade_run3.py` then grades the record attempt mechanically.
+  `grade_run3.py` then grades the record attempt mechanically. It started on Inspiron at
+  08:29 UTC on 2026-11-28 as the user unit newton-run4.
 * Tests: `test_newton_hull.py`, `test_lz.py`, `test_conefix.py`, `test_straddle.py`,
   `test_threshold.py`, `test_regime.py`, `test_regime4.py`.
 * `results-threshold/`: arm-5 outputs. The other results are added as they are copied off

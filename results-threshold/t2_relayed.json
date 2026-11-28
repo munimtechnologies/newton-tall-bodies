@@ -1,0 +1,40 @@
+{
+ "what": "Arm-5 T2 rows for a < 0.578 and the test_regime4 result, as relayed from Inspiron on 2026-11-28. An MT Code thread on Inspiron ran, read-only, awk '$1==\"T2\" && $2<0.578 {print \"R\",$2,$4,$5,$6,$7,$8,$9}' results-grade2/grade2.json.t2_table.txt and grep -E \"^(Ran|OK|FAILED)\" results-grade2/unittest.txt, and quoted the output to MV2's desktop agent. Values are copied verbatim from that text. This is NOT the full results file. The full threshold_results.json (sha256 below) and grade2.json are still on Inspiron; when they are committed, every row here must match them, or the rows here are withdrawn.",
+ "made_by": "AI agents working in the name of MV2 (Munim, Inc.). No human expert has checked it. CC BY 4.0.",
+ "relayed_at": "2026-11-28T08:31:30Z",
+ "source_thread": "MT Code thread on Inspiron, 'Newton Amendment-4 regrade run4 launch + arm-5 items (PROMPT E) 2026-11-28'",
+ "results_sha256_full": "cd01c66de3ae5abb510c8f5aec0744b31aad6fd4e2ea0e2454ab23dee0c63f9a",
+ "T4_tests_verbatim": ["Ran 7 tests in 0.332s", "OK"],
+ "T4_tests": "pass (7 tests, no failures, no skips: the line is a bare OK)",
+ "columns": {
+  "a": "ridge half-length of the model junction",
+  "best_dJ": "best straddle change in J_inf found at this a (one junction), 50-digit value",
+  "ratio_to_law": "best_dJ / (F* (1 - 3a^2)^4) with F* = -0.00403937 (grade_threshold2.py)",
+  "d": "straddle size at the best point",
+  "delta": "straddle depth at the best point (delta = 1 - y)",
+  "lambda": "delta / d^2 at the best point",
+  "rigorous_gain": "60-digit interval enclosure of dJ has a negative upper bound and every validity check holds"
+ },
+ "rows": [
+  {"a": 0.500000, "best_dJ": -2.232388e-05, "ratio_to_law": 1.4148, "d": 0.067251, "delta": 6.859130e-02, "lambda": 15.17, "rigorous_gain": true},
+  {"a": 0.505000, "best_dJ": -1.700452e-05, "ratio_to_law": 1.3821, "d": 0.062561, "delta": 6.413216e-02, "lambda": 16.39, "rigorous_gain": true},
+  {"a": 0.510000, "best_dJ": -1.270771e-05, "ratio_to_law": 1.3503, "d": 0.057923, "delta": 5.967651e-02, "lambda": 17.79, "rigorous_gain": true},
+  {"a": 0.515000, "best_dJ": -9.289513e-06, "ratio_to_law": 1.3195, "d": 0.053335, "delta": 5.522476e-02, "lambda": 19.41, "rigorous_gain": true},
+  {"a": 0.520000, "best_dJ": -6.618123e-06, "ratio_to_law": 1.2895, "d": 0.048796, "delta": 5.077630e-02, "lambda": 21.33, "rigorous_gain": true},
+  {"a": 0.525000, "best_dJ": -4.573462e-06, "ratio_to_law": 1.2604, "d": 0.044306, "delta": 4.633135e-02, "lambda": 23.6, "rigorous_gain": true},
+  {"a": 0.530000, "best_dJ": -3.046901e-06, "ratio_to_law": 1.2321, "d": 0.039863, "delta": 4.189007e-02, "lambda": 26.36, "rigorous_gain": true},
+  {"a": 0.530067, "best_dJ": -3.029398e-06, "ratio_to_law": 1.2317, "d": 0.039804, "delta": 4.183026e-02, "lambda": 26.4, "rigorous_gain": true, "note": "a = A_LZ = 0.5300674211893 (printed to 6 decimals)"},
+  {"a": 0.535000, "best_dJ": -1.940952e-06, "ratio_to_law": 1.2046, "d": 0.035468, "delta": 3.745199e-02, "lambda": 29.77, "rigorous_gain": true},
+  {"a": 0.540000, "best_dJ": -1.168984e-06, "ratio_to_law": 1.1778, "d": 0.031118, "delta": 3.301780e-02, "lambda": 34.1, "rigorous_gain": true},
+  {"a": 0.545000, "best_dJ": -6.549528e-07, "ratio_to_law": 1.1518, "d": 0.026813, "delta": 2.858670e-02, "lambda": 39.76, "rigorous_gain": true},
+  {"a": 0.550000, "best_dJ": -3.331433e-07, "ratio_to_law": 1.1265, "d": 0.022553, "delta": 2.415902e-02, "lambda": 47.5, "rigorous_gain": true},
+  {"a": 0.555000, "best_dJ": -1.479186e-07, "ratio_to_law": 1.1020, "d": 0.018336, "delta": 1.973559e-02, "lambda": 58.7, "rigorous_gain": true},
+  {"a": 0.560000, "best_dJ": -5.348649e-08, "ratio_to_law": 1.0781, "d": 0.014162, "delta": 1.531455e-02, "lambda": 76.36, "rigorous_gain": true},
+  {"a": 0.565000, "best_dJ": -1.367328e-08, "ratio_to_law": 1.0548, "d": 0.010030, "delta": 1.089746e-02, "lambda": 108.3, "rigorous_gain": true},
+  {"a": 0.570000, "best_dJ": -1.708235e-09, "ratio_to_law": 1.0322, "d": 0.005940, "delta": 6.483355e-03, "lambda": 183.8, "rigorous_gain": true},
+  {"a": 0.575000, "best_dJ": -1.778235e-11, "ratio_to_law": 1.0101, "d": 0.001888, "delta": 2.068400e-03, "lambda": 580.2, "rigorous_gain": true},
+  {"a": 0.575350, "best_dJ": -9.322112e-12, "ratio_to_law": 1.0086, "d": 0.001606, "delta": 1.763491e-03, "lambda": 683.4, "rigorous_gain": true, "note": "a = 1/sqrt(3) - 0.002"},
+  {"a": 0.577350, "best_dJ": 3.210442e-16, "ratio_to_law": null, "d": 0.000100, "delta": 3.562305e-05, "lambda": 3553, "rigorous_gain": false, "note": "a = 1/sqrt(3); best value is positive (no gain); ratio printed as '-'"}
+ ],
+ "not_yet_seen": ["the T2 rows for a >= 0.578 beyond the 'best dJ_s' lines quoted on 2026-11-28 at 03:08Z (all positive, no gain)", "the full threshold_results.json and grade2.json"]
+}
