@@ -1,0 +1,12 @@
+test_direct_value_small_d (test_regime.TestRegime.test_direct_value_small_d) ... ok
+test_g_positive_and_decreasing (test_regime.TestRegime.test_g_positive_and_decreasing) ... ok
+test_lambda_star (test_regime.TestRegime.test_lambda_star) ... ok
+test_large_lambda_limit_is_c3_limit (test_regime.TestRegime.test_large_lambda_limit_is_c3_limit) ... ok
+test_slope_at_zero (test_regime.TestRegime.test_slope_at_zero) ... ok
+test_two_forms_agree (test_regime.TestRegime.test_two_forms_agree) ... ok
+test_value_at_zero (test_regime.TestRegime.test_value_at_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.053s
+
+OK

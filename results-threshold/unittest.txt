@@ -1,0 +1,12 @@
+test_c2_sign_switch (test_threshold.TestThreshold.test_c2_sign_switch) ... ok
+test_c3_limit_is_arm3_coefficient (test_threshold.TestThreshold.test_c3_limit_is_arm3_coefficient) ... ok
+test_float_matches_mp (test_threshold.TestThreshold.test_float_matches_mp) ... ok
+test_interval_point_apex_contains_value (test_threshold.TestThreshold.test_interval_point_apex_contains_value) ... ok
+test_scan_returns_valid_point (test_threshold.TestThreshold.test_scan_returns_valid_point) ... ok
+test_small_d_expansion (test_threshold.TestThreshold.test_small_d_expansion) ... ok
+test_valid_mask_matches_validity_float (test_threshold.TestThreshold.test_valid_mask_matches_validity_float) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.022s
+
+OK

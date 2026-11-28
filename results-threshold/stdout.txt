@@ -1,0 +1,120 @@
+test_c2_sign_switch (test_threshold.TestThreshold.test_c2_sign_switch) ... ok
+test_c3_limit_is_arm3_coefficient (test_threshold.TestThreshold.test_c3_limit_is_arm3_coefficient) ... ok
+test_float_matches_mp (test_threshold.TestThreshold.test_float_matches_mp) ... ok
+test_interval_point_apex_contains_value (test_threshold.TestThreshold.test_interval_point_apex_contains_value) ... ok
+test_scan_returns_valid_point (test_threshold.TestThreshold.test_scan_returns_valid_point) ... ok
+test_small_d_expansion (test_threshold.TestThreshold.test_small_d_expansion) ... ok
+test_valid_mask_matches_validity_float (test_threshold.TestThreshold.test_valid_mask_matches_validity_float) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.022s
+
+OK
+
+test_direct_value_small_d (test_regime.TestRegime.test_direct_value_small_d) ... ok
+test_g_positive_and_decreasing (test_regime.TestRegime.test_g_positive_and_decreasing) ... ok
+test_lambda_star (test_regime.TestRegime.test_lambda_star) ... ok
+test_large_lambda_limit_is_c3_limit (test_regime.TestRegime.test_large_lambda_limit_is_c3_limit) ... ok
+test_slope_at_zero (test_regime.TestRegime.test_slope_at_zero) ... ok
+test_two_forms_agree (test_regime.TestRegime.test_two_forms_agree) ... ok
+test_value_at_zero (test_regime.TestRegime.test_value_at_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.053s
+
+OK
+
+T1 a=0.450000 y=0.90 c2=-1.462500e-02 fit=-1.462500e-02 c3=-1.433625e-01 fit=-1.433746e-01 pass=True
+T1 a=0.450000 y=0.95 c2=-8.111842e-03 fit=-8.111835e-03 c3=-2.033125e-01 fit=-2.033383e-01 pass=True
+T1 a=0.450000 y=0.98 c2=-3.420918e-03 fit=-3.420899e-03 c3=-2.384913e-01 fit=-2.385589e-01 pass=True
+T1 a=0.500000 y=0.90 c2=-8.333333e-03 fit=-8.333330e-03 c3=-3.302469e-02 fit=-3.303696e-02 pass=True
+T1 a=0.500000 y=0.95 c2=-5.263158e-03 fit=-5.263150e-03 c3=-1.010619e-01 fit=-1.010878e-01 pass=True
+T1 a=0.500000 y=0.98 c2=-2.346939e-03 fit=-2.346919e-03 c3=-1.406782e-01 fit=-1.407459e-01 pass=True
+T1 a=0.530067 y=0.90 c2=-3.362134e-03 fit=-3.362131e-03 c3=+3.957908e-02 fit=+3.956666e-02 pass=True
+T1 a=0.530067 y=0.95 c2=-2.987504e-03 fit=-2.987497e-03 c3=-3.410851e-02 fit=-3.413459e-02 pass=True
+T1 a=0.530067 y=0.98 c2=-1.482951e-03 fit=-1.482932e-03 c3=-7.679777e-02 fit=-7.686553e-02 pass=True
+T1 a=0.560000 y=0.90 c2=+2.538667e-03 fit=+2.538670e-03 c3=+1.166310e-01 fit=+1.166184e-01 pass=True
+T1 a=0.560000 y=0.95 c2=-2.711579e-04 fit=-2.711504e-04 c3=+3.666846e-02 fit=+3.664225e-02 pass=True
+T1 a=0.560000 y=0.98 c2=-4.480000e-04 fit=-4.479806e-04 c3=-9.411413e-03 fit=-9.479272e-03 pass=True
+T1 a=0.570000 y=0.90 c2=+4.731000e-03 fit=+4.731004e-03 c3=+1.434506e-01 fit=+1.434380e-01 pass=True
+T1 a=0.570000 y=0.95 c2=+7.410000e-04 fit=+7.410075e-04 c3=+6.123789e-02 fit=+6.121163e-02 pass=True
+T1 a=0.570000 y=0.98 c2=-6.165306e-05 fit=-6.163367e-05 c3=+1.394710e-02 fit=+1.387921e-02 pass=True
+T1 a=0.577350 y=0.90 c2=+6.415003e-03 fit=+6.415007e-03 c3=+1.635117e-01 fit=+1.634989e-01 pass=True
+T1 a=0.577350 y=0.95 c2=+1.519343e-03 fit=+1.519350e-03 c3=+7.959372e-02 fit=+7.956743e-02 pass=True
+T1 a=0.577350 y=0.98 c2=+2.356532e-04 fit=+2.356726e-04 c3=+3.138692e-02 fit=+3.131900e-02 pass=True
+T1 a=0.585000 y=0.90 c2=+8.233875e-03 fit=+8.233879e-03 c3=+1.847048e-01 fit=+1.846920e-01 pass=True
+T1 a=0.585000 y=0.95 c2=+2.360783e-03 fit=+2.360790e-03 c3=+9.896508e-02 fit=+9.893875e-02 pass=True
+T1 a=0.585000 y=0.98 c2=+5.572423e-04 fit=+5.572618e-04 c3=+4.978111e-02 fit=+4.971316e-02 pass=True
+T1 a=0.600000 y=0.90 c2=+1.200000e-02 fit=+1.200000e-02 c3=+2.272000e-01 fit=+2.271871e-01 pass=True
+T1 a=0.600000 y=0.95 c2=+4.105263e-03 fit=+4.105271e-03 c3=+1.377448e-01 fit=+1.377184e-01 pass=True
+T1 a=0.600000 y=0.98 c2=+1.224490e-03 fit=+1.224509e-03 c3=+8.657237e-02 fit=+8.650436e-02 pass=True
+T1 a=0.650000 y=0.90 c2=+2.654167e-02 fit=+2.654167e-02 c3=+3.779832e-01 fit=+3.779699e-01 pass=True
+T1 a=0.650000 y=0.95 c2=+1.086184e-02 fit=+1.086185e-02 c3=+2.746847e-01 fit=+2.746580e-01 pass=True
+T1 a=0.650000 y=0.98 c2=+3.813776e-03 fit=+3.813795e-03 c3=+2.161500e-01 fit=+2.160818e-01 pass=True
+T3 a=0.500000 lambda=0.0625 K=+3.63844797e-01 fit=+3.63844798e-01 kappa=+6.8042e-01 pass=True
+T3 a=0.500000 lambda=0.25 K=+2.65079365e-01 fit=+2.65079366e-01 kappa=+7.5575e-01 pass=True
+T3 a=0.500000 lambda=1 K=+7.46031746e-02 fit=+7.46031752e-02 kappa=+8.5248e-01 pass=True
+T3 a=0.500000 lambda=3 K=-5.70456754e-02 fit=-5.70456726e-02 kappa=+7.3412e-01 pass=True
+T3 a=0.500000 lambda=10 K=-1.29089731e-01 fit=-1.29089699e-01 kappa=-6.8941e-02 pass=True
+T3 a=0.530067 lambda=0.0625 K=+4.25787739e-01 fit=+4.25787740e-01 kappa=+7.3673e-01 pass=True
+T3 a=0.530067 lambda=0.25 K=+3.27022307e-01 fit=+3.27022308e-01 kappa=+8.2582e-01 pass=True
+T3 a=0.530067 lambda=1 K=+1.36546117e-01 fit=+1.36546117e-01 kappa=+9.6530e-01 pass=True
+T3 a=0.530067 lambda=3 K=+4.89726660e-03 fit=+4.89727025e-03 kappa=+9.3833e-01 pass=True
+T3 a=0.530067 lambda=10 K=-6.71467891e-02 fit=-6.71467498e-02 kappa=+4.3172e-01 pass=True
+T3 a=0.577350 lambda=0.0625 K=+5.30511464e-01 fit=+5.30511464e-01 kappa=+8.3079e-01 pass=True
+T3 a=0.577350 lambda=0.25 K=+4.31746032e-01 fit=+4.31746032e-01 kappa=+9.4484e-01 pass=True
+T3 a=0.577350 lambda=1 K=+2.41269841e-01 fit=+2.41269842e-01 kappa=+1.1648e+00 pass=True
+T3 a=0.577350 lambda=3 K=+1.09620991e-01 fit=+1.09620997e-01 kappa=+1.3168e+00 pass=True
+T3 a=0.577350 lambda=10 K=+3.75769355e-02 fit=+3.75769884e-02 kappa=+1.3998e+00 pass=True
+T3 a=0.600000 lambda=0.0625 K=+5.83844797e-01 fit=+5.83844798e-01 kappa=+8.7838e-01 pass=True
+T3 a=0.600000 lambda=0.25 K=+4.85079365e-01 fit=+4.85079366e-01 kappa=+1.0059e+00 pass=True
+T3 a=0.600000 lambda=1 K=+2.94603175e-01 fit=+2.94603176e-01 kappa=+1.2705e+00 pass=True
+T3 a=0.600000 lambda=3 K=+1.62954325e-01 fit=+1.62954331e-01 kappa=+1.5244e+00 pass=True
+T3 a=0.600000 lambda=10 K=+9.09102689e-02 fit=+9.09103292e-02 kappa=+1.9467e+00 pass=True
+T2 a=0.500000 3a^2=0.7500 best dJ_s=-2.232388e-05 d=0.06725 y=0.931409 neg_frac=0.1283 rigorous_gain=True
+T2 a=0.505000 3a^2=0.7651 best dJ_s=-1.700452e-05 d=0.06256 y=0.935868 neg_frac=0.1191 rigorous_gain=True
+T2 a=0.510000 3a^2=0.7803 best dJ_s=-1.270771e-05 d=0.05792 y=0.940323 neg_frac=0.1101 rigorous_gain=True
+T2 a=0.515000 3a^2=0.7957 best dJ_s=-9.289513e-06 d=0.05333 y=0.944775 neg_frac=0.1010 rigorous_gain=True
+T2 a=0.520000 3a^2=0.8112 best dJ_s=-6.618123e-06 d=0.04880 y=0.949224 neg_frac=0.0920 rigorous_gain=True
+T2 a=0.525000 3a^2=0.8269 best dJ_s=-4.573462e-06 d=0.04431 y=0.953669 neg_frac=0.0830 rigorous_gain=True
+T2 a=0.530000 3a^2=0.8427 best dJ_s=-3.046901e-06 d=0.03986 y=0.958110 neg_frac=0.0742 rigorous_gain=True
+T2 a=0.530067 3a^2=0.8429 best dJ_s=-3.029398e-06 d=0.03980 y=0.958170 neg_frac=0.0741 rigorous_gain=True
+T2 a=0.535000 3a^2=0.8587 best dJ_s=-1.940952e-06 d=0.03547 y=0.962548 neg_frac=0.0656 rigorous_gain=True
+T2 a=0.540000 3a^2=0.8748 best dJ_s=-1.168984e-06 d=0.03112 y=0.966982 neg_frac=0.0570 rigorous_gain=True
+T2 a=0.545000 3a^2=0.8911 best dJ_s=-6.549528e-07 d=0.02681 y=0.971413 neg_frac=0.0487 rigorous_gain=True
+T2 a=0.550000 3a^2=0.9075 best dJ_s=-3.331433e-07 d=0.02255 y=0.975841 neg_frac=0.0404 rigorous_gain=True
+T2 a=0.555000 3a^2=0.9241 best dJ_s=-1.479186e-07 d=0.01834 y=0.980264 neg_frac=0.0319 rigorous_gain=True
+T2 a=0.560000 3a^2=0.9408 best dJ_s=-5.348649e-08 d=0.01416 y=0.984685 neg_frac=0.0239 rigorous_gain=True
+T2 a=0.565000 3a^2=0.9577 best dJ_s=-1.367328e-08 d=0.01003 y=0.989103 neg_frac=0.0160 rigorous_gain=True
+T2 a=0.570000 3a^2=0.9747 best dJ_s=-1.708235e-09 d=0.00594 y=0.993517 neg_frac=0.0084 rigorous_gain=True
+T2 a=0.575000 3a^2=0.9919 best dJ_s=-1.778300e-11 d=0.00189 y=0.997932 neg_frac=0.0014 rigorous_gain=True
+T2 a=0.575350 3a^2=0.9931 best dJ_s=-9.322765e-12 d=0.00161 y=0.998237 neg_frac=0.0008 rigorous_gain=True
+T2 a=0.577350 3a^2=1.0000 best dJ_s=+0.000000e+00 d=0.00010 y=0.999964 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.579350 3a^2=1.0069 best dJ_s=+5.218048e-15 d=0.00010 y=0.999985 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.580000 3a^2=1.0092 best dJ_s=+6.550316e-15 d=0.00010 y=0.999987 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.585000 3a^2=1.0267 best dJ_s=+1.898481e-14 d=0.00010 y=0.999997 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.590000 3a^2=1.0443 best dJ_s=+3.175238e-14 d=0.00010 y=0.999996 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.595000 3a^2=1.0621 best dJ_s=+4.329870e-14 d=0.00010 y=0.999997 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.600000 3a^2=1.0800 best dJ_s=+5.584422e-14 d=0.00010 y=0.999998 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.605000 3a^2=1.0981 best dJ_s=+6.838974e-14 d=0.00010 y=0.999998 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.610000 3a^2=1.1163 best dJ_s=+8.071321e-14 d=0.00010 y=0.999998 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.615000 3a^2=1.1347 best dJ_s=+9.325873e-14 d=0.00010 y=0.999998 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.620000 3a^2=1.1532 best dJ_s=+1.059153e-13 d=0.00010 y=0.999997 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.625000 3a^2=1.1719 best dJ_s=+1.186828e-13 d=0.00010 y=0.999998 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.630000 3a^2=1.1907 best dJ_s=+1.315614e-13 d=0.00010 y=0.999998 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.635000 3a^2=1.2097 best dJ_s=+1.444400e-13 d=0.00010 y=0.999998 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.640000 3a^2=1.2288 best dJ_s=+1.572076e-13 d=0.00010 y=0.999999 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.645000 3a^2=1.2481 best dJ_s=+1.700862e-13 d=0.00010 y=0.999999 neg_frac=0.0000 rigorous_gain=False
+T2 a=0.650000 3a^2=1.2675 best dJ_s=+1.835199e-13 d=0.00010 y=0.999999 neg_frac=0.0000 rigorous_gain=False
+{
+ "T0": "pass",
+ "T1": "pass",
+ "T3_tests": "pass",
+ "T3": "pass",
+ "largest_a_with_rigorous_gain": 0.5753502691896258,
+ "smallest_a_without_gain": 0.5773502691896258,
+ "P2_gain_for_every_a_le_0.57": true,
+ "P3_no_negative_grid_point_for_a_ge_A_CRIT_plus_0.01": true,
+ "P6_no_negative_grid_point_for_a_ge_A_CRIT": true,
+ "elapsed_s": 119.2
+}

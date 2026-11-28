@@ -1,0 +1,83 @@
+{
+ "description": "Improved body = conv(Lokutsievskiy-Zelikin body U these points). Concave convention: (x, y, height), base disk at height 0, LZ ridge at height 1. LWZ convex convention: (x, y, -height). Exact chain inputs: t and s (binary floats) on the cone with apex (a, 0, 1).",
+ "n_per_conical_part": 1,
+ "t": [
+  1.3356058550403158,
+  1.5707948817435733
+ ],
+ "s": [
+  0.6309535944044887
+ ],
+ "a": 0.5300674211893,
+ "points_concave": [
+  [
+   0.2701609804348416,
+   0.6309534866888485,
+   0.3690464055955113
+  ],
+  [
+   0.2701609804348416,
+   -0.6309534866888485,
+   0.3690464055955113
+  ],
+  [
+   -0.2701609804348416,
+   0.6309534866888485,
+   0.3690464055955113
+  ],
+  [
+   -0.2701609804348416,
+   -0.6309534866888485,
+   0.3690464055955113
+  ]
+ ],
+ "points_lwz_convex": [
+  [
+   0.2701609804348416,
+   0.6309534866888485,
+   -0.3690464055955113
+  ],
+  [
+   0.2701609804348416,
+   -0.6309534866888485,
+   -0.3690464055955113
+  ],
+  [
+   -0.2701609804348416,
+   0.6309534866888485,
+   -0.3690464055955113
+  ],
+  [
+   -0.2701609804348416,
+   -0.6309534866888485,
+   -0.3690464055955113
+  ]
+ ],
+ "J_inf_new": 2.1401260211485464,
+ "J_LZ": 2.14022504712,
+ "four_dJ": -9.902597145358368e-05,
+ "interval": {
+  "dJ_upper_is_negative": true,
+  "dJ_lower": "-0.00002475649286555434542542017",
+  "dJ_upper": "-0.00002475649286123771882286139",
+  "dJ_width": "4.3166e-15",
+  "four_dJ_upper": "-0.00009902597144495087529144554",
+  "a_sensitivity_bound": "2.1583e-15",
+  "c1_mag": "0.002158361",
+  "a_interval": [
+   0.5300674211883,
+   0.5300674211902999
+  ],
+  "dps": 60,
+  "checks": {
+   "angles_increasing": true,
+   "t0_ge_T_LO": true,
+   "tn_le_pi_over_2": true,
+   "s_positive": true,
+   "s_below_smax": true,
+   "triangles_ccw": true,
+   "cone_areas_positive": true,
+   "ok": true
+  }
+ }
+}

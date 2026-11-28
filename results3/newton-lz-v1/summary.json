@@ -1,0 +1,142 @@
+{
+ "study": "newton-tall-bodies, arm LZ (pre-registered, see PREREG-LZ.md)",
+ "reference": {
+  "lz_jinf": 2.14022504712,
+  "lz_ridge_half_length": 0.5300674211893,
+  "lz_conical_width": 0.296085,
+  "screwdriver_jinf": 2.1451875869184254
+ },
+ "unittest": {
+  "ran": 15,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "ok": false
+ },
+ "chains": [
+  {
+   "name": "e1-chain-A",
+   "status": "ok",
+   "error": null,
+   "values": [
+    2.1402488612078807,
+    2.1402309573386793,
+    2.140226526158867,
+    2.1402254170757944,
+    2.140225139622948
+   ],
+   "n_points": [
+    20,
+    40,
+    80,
+    160,
+    320
+   ]
+  },
+  {
+   "name": "e1-chain-B",
+   "status": "ok",
+   "error": null,
+   "values": [
+    2.140272128416325,
+    2.14023698142142,
+    2.140228052618129,
+    2.1402258000630296,
+    2.1402252354811964
+   ],
+   "n_points": [
+    13,
+    26,
+    52,
+    104,
+    208
+   ]
+  }
+ ],
+ "stage2": [
+  {
+   "name": "lz-free-s0",
+   "status": "ok",
+   "error": null,
+   "start_value": 2.140225139622948,
+   "best_value": 2.139803452352976,
+   "fine": 2.139803452352976,
+   "check_minus_exact_rot": -2.6645352591003757e-15,
+   "n_params": 69
+  },
+  {
+   "name": "lz-free-s1",
+   "status": "ok",
+   "error": null,
+   "start_value": 2.140225139622948,
+   "best_value": 2.139816978256385,
+   "fine": 2.139816978256385,
+   "check_minus_exact_rot": -2.220446049250313e-15,
+   "n_params": 74
+  }
+ ],
+ "grading": {
+  "P0a_e1_never_below_lz": {
+   "min_value": 2.140225139622948,
+   "min_minus_lz": 9.250294796814273e-08,
+   "verdict": "pass"
+  },
+  "P0b_e1_converges_to_lz": {
+   "best_final_value": 2.140225139622948,
+   "minus_lz": 9.250294796814273e-08,
+   "final_n_points": [
+    320,
+    208
+   ],
+   "verdict": "pass"
+  },
+  "P0c_convergence_exploratory": {
+   "e1-chain-A": {
+    "observed_order": 1.9990529209913745,
+    "aitken_extrapolation": 2.140225047057671,
+    "extrapolation_minus_lz": -6.232880878087599e-11
+   },
+   "e1-chain-B": {
+    "observed_order": 1.9963077833434915,
+    "aitken_extrapolation": 2.1402250466436996,
+    "extrapolation_minus_lz": -4.763003325081172e-10
+   }
+  },
+  "P0d_ridge_half_length_exploratory": {
+   "e1-chain-A": {
+    "value": 0.5300691420022141,
+    "lz": 0.5300674211893
+   },
+   "e1-chain-B": {
+    "value": 0.5300703713785833,
+    "lz": 0.5300674211893
+   }
+  },
+  "P3L_independent_check_on_e1_bodies": {
+   "max_abs_check_minus_exact_rot": 2.220446049250313e-15,
+   "max_abs_check_minus_exact_plain": 2.1760371282653068e-14,
+   "verdict": "pass"
+  },
+  "P1L_record_below_lz": {
+   "best_run": "lz-free-s0",
+   "value": 2.139803452352976,
+   "lz_value": 2.14022504712,
+   "gain": 0.00042159476702385845,
+   "independent_check_value": 2.1398034523529734,
+   "independent_check_agrees_1e-7": true,
+   "verdict": "pass"
+  },
+  "P2L_beats_own_e1_start": {
+   "start": 2.140225139622948,
+   "value": 2.139803452352976,
+   "gain": 0.0004216872699718266,
+   "verdict": "pass"
+  },
+  "P4L_below_screwdriver": {
+   "value": 2.139803452352976,
+   "screwdriver": 2.1451875869184254,
+   "verdict": "pass"
+  }
+ },
+ "elapsed_s": 20746.6
+}

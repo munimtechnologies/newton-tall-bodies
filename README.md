@@ -18,16 +18,25 @@ working in MV2's name; no human expert has reviewed them yet.
   Lokutsievskiy-Zelikin body has a = 0.530.
 * **A fourth-power law** (`ADDENDUM-THRESHOLD-2.md`, `GRADE-THRESHOLD-2.md`). A hand expansion
   was pre-registered before the numbers were read. It says the best straddle gain vanishes
-  like F* (1 - 3a^2)^4, with F* = -0.00404. The measured exponent is 4.02, and the ratio to
-  the law is 1.009 and 1.010 at the two points nearest the threshold. The optimal size and
-  depth match the law to 0.3%. All gates passed, including the test_regime4 unit tests.
-  * The full arm-5 results file is still being copied off the compute machine.
-    `results-threshold/grade2_relayed.json` and `results-threshold/t2_relayed.json` hold the
-    grader's output and the best-gain rows for a < 0.578 as relayed, with the file's sha256.
-* **The record attempt** (arms 3 and 4, at the LZ body itself) has run. Its pre-registered
-  cross-check regrade is being rerun under Amendment 4, and nothing from it has been
-  graded yet. Before any arm-4 output was read, `GRADE-THRESHOLD-2.md` recorded the value
-  arm 4's straddle is expected to reproduce: -3.029398e-06 per junction.
+  like F* (1 - 3a^2)^4, with F* = -0.00404.
+  * The measured exponent is 4.02.
+  * The ratio to the law is 1.009 and 1.010 at the two points nearest the threshold.
+  * The optimal size and depth match the law to 0.3%.
+  * All gates passed, including the test_regime4 unit tests.
+  * The full arm-5 outputs are in `results-threshold/` (job) and `results-grade2/` (grader).
+    `threshold_results.json` should have sha256
+    cd01c66de3ae5abb510c8f5aec0744b31aad6fd4e2ea0e2454ab23dee0c63f9a, the value recorded on
+    the compute machine before the file was copied. If it does not, the grading is withdrawn.
+* **The record attempt** (arms 3 and 4, at the LZ body itself) has run. Its outputs are in
+  `results3/`. They have not been graded yet: the pre-registered cross-check regrade
+  (Amendment 4) is still running. `NOTE-RUN3-READ.md` records what has been read from them
+  and when, and what the frozen rules imply.
+  * Prediction 4 (arm 4's straddle at the LZ body = arm 5's value at a_LZ) holds to every
+    printed digit, -3.0293975e-06 per junction. Both jobs run the same straddle code, so this
+    is a consistency check.
+  * Arm 3 cannot be claimed as a record under the pre-registered rules. A required newton_hull
+    cross-check on one of its non-best chains (n = 4) could not be computed.
+  * The straddle-alone route of arm 4 is still open.
 
 ## Files
 
@@ -79,7 +88,7 @@ working in MV2's name; no human expert has reviewed them yet.
 * **Amendment 3** (`AMENDMENT-3.md`, `inspiron/run3.sh`): the first runs were killed when
   the session that started them ended. All four jobs are rerun once at their pinned
   commits, with torch, under a launcher that does not depend on a session. The rerun
-  outputs are what is graded. The killed run's partial output is kept only as a record.
+  outputs (`results3/`) are what is graded. The killed run's partial output is kept only as a record.
 * **Amendment 4** (`AMENDMENT-4.md`, `crosscheck_staged.py`, `grade_run3.py`,
   `inspiron/run4.sh`): the amendment-2 regrade of the rerun reached its 90-minute limit.
   It is rerun once, unchanged, with a 900-minute limit, and saves after every stage.
@@ -87,8 +96,9 @@ working in MV2's name; no human expert has reviewed them yet.
   08:29 UTC on 2026-11-28 as the user unit newton-run4.
 * Tests: `test_newton_hull.py`, `test_lz.py`, `test_conefix.py`, `test_straddle.py`,
   `test_threshold.py`, `test_regime.py`, `test_regime4.py`.
-* `results-threshold/`: arm-5 outputs. The other results are added as they are copied off
-  the compute machine.
+* `results-threshold/`, `results-grade2/`: arm-5 outputs and their grading.
+* `results3/`: the run-3 outputs of arms 1-4 (and the two timed-out regrade attempts, kept
+  only as a record). Ungraded until the Amendment-4 regrade finishes.
 
 Run: `pip install -r requirements.txt torch` (torch is needed by `newton_hull.py`), then
 `python -m unittest -v`, followed by:

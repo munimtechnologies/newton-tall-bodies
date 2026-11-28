@@ -1,0 +1,226 @@
+{
+ "study": "newton-tall-bodies v1 (pre-registered, see PREREG.md)",
+ "reference": {
+  "lz_jinf": 2.14022504712,
+  "screwdriver_a": 0.55527052850223,
+  "screwdriver_jinf": 2.1451875869184254,
+  "wachsmuth_2025": {
+   "1.0": {
+    "k": 3,
+    "free": 1.1377471863594,
+    "restricted": 1.137729313
+   },
+   "1.5": {
+    "k": 2,
+    "free": 0.6999056973373,
+    "restricted": 0.699881606
+   }
+  }
+ },
+ "runs": [
+  {
+   "name": "jinf-k2-s0",
+   "delta": 0.0,
+   "H": 1.0,
+   "k": 2,
+   "init": "screwdriver",
+   "seed": 0,
+   "status": "ok",
+   "best_value": 2.1399603678971335,
+   "elapsed_s": 764.3,
+   "error": null,
+   "fine": 2.1399603678971335,
+   "check_minus_exact": 1.887379141862766e-13,
+   "n_params": 19
+  },
+  {
+   "name": "jinf-k1-s0",
+   "delta": 0.0,
+   "H": 1.0,
+   "k": 1,
+   "init": "screwdriver",
+   "seed": 0,
+   "status": "ok",
+   "best_value": 2.1400063703382175,
+   "elapsed_s": 1030.8,
+   "error": null,
+   "fine": 2.1400063703382175,
+   "check_minus_exact": 1.9984014443252818e-14,
+   "n_params": 36
+  },
+  {
+   "name": "m1.5-k2-s0",
+   "delta": 1.0,
+   "H": 1.5,
+   "k": 2,
+   "init": "front",
+   "seed": 0,
+   "status": "ok",
+   "best_value": 0.7127880865389131,
+   "elapsed_s": 2739.4,
+   "error": null,
+   "fine": 0.7127880865389131,
+   "check_minus_exact": 7.549516567451064e-15,
+   "n_params": 28
+  },
+  {
+   "name": "m1.0-k3-s0",
+   "delta": 1.0,
+   "H": 1.0,
+   "k": 3,
+   "init": "front",
+   "seed": 0,
+   "status": "ok",
+   "best_value": 1.1379514581692325,
+   "elapsed_s": 2387.8,
+   "error": null,
+   "fine": 1.1379514581692325,
+   "check_minus_exact": 1.1102230246251565e-15,
+   "n_params": 7
+  },
+  {
+   "name": "jinf-k2-s1",
+   "delta": 0.0,
+   "H": 1.0,
+   "k": 2,
+   "init": "screwdriver",
+   "seed": 1,
+   "status": "ok",
+   "best_value": 2.1403102322142247,
+   "elapsed_s": 539.2,
+   "error": null,
+   "fine": 2.140310232214225,
+   "check_minus_exact": -7.416289804496046e-14,
+   "n_params": 10
+  },
+  {
+   "name": "m2.0-k2-s0",
+   "delta": 1.0,
+   "H": 2.0,
+   "k": 2,
+   "init": "front",
+   "seed": 0,
+   "status": "ok",
+   "best_value": 0.444695847617904,
+   "elapsed_s": 1926.1,
+   "error": null,
+   "fine": 0.444695847617904,
+   "check_minus_exact": -5.2513549064769904e-14,
+   "n_params": 20
+  },
+  {
+   "name": "m3.0-k2-s0",
+   "delta": 1.0,
+   "H": 3.0,
+   "k": 2,
+   "init": "front",
+   "seed": 0,
+   "status": "ok",
+   "best_value": 0.2180298567259709,
+   "elapsed_s": 914.0,
+   "error": null,
+   "fine": 0.2180298567259709,
+   "check_minus_exact": 3.175237850427948e-14,
+   "n_params": 15
+  },
+  {
+   "name": "m5.0-k2-s0",
+   "delta": 1.0,
+   "H": 5.0,
+   "k": 2,
+   "init": "front",
+   "seed": 0,
+   "status": "ok",
+   "best_value": 0.08289560940847364,
+   "elapsed_s": 1368.6,
+   "error": null,
+   "fine": 0.08289560940847364,
+   "check_minus_exact": 3.622102617839573e-15,
+   "n_params": 14
+  },
+  {
+   "name": "jinf-k3-s0",
+   "delta": 0.0,
+   "H": 1.0,
+   "k": 3,
+   "init": "tip",
+   "seed": 0,
+   "status": "ok",
+   "best_value": 2.2996948011435103,
+   "elapsed_s": 2441.4,
+   "error": null,
+   "fine": 2.29969480114351,
+   "check_minus_exact": -1.021405182655144e-14,
+   "n_params": 33
+  },
+  {
+   "name": "jinf-k2-s2",
+   "delta": 0.0,
+   "H": 1.0,
+   "k": 2,
+   "init": "screwdriver",
+   "seed": 2,
+   "status": "ok",
+   "best_value": 2.139937510758229,
+   "elapsed_s": 1167.5,
+   "error": null,
+   "fine": 2.139937510758229,
+   "check_minus_exact": -1.758593271006248e-13,
+   "n_params": 23
+  }
+ ],
+ "grading": {
+  "P1_record_jinf": {
+   "best_run": "jinf-k2-s2",
+   "value": 2.139937510758229,
+   "lz_value": 2.14022504712,
+   "gain": 0.0002875363617711457,
+   "independent_check_agrees_1e-7": true,
+   "verdict": "pass"
+  },
+  "P2_below_screwdriver": {
+   "value": 2.139937510758229,
+   "screwdriver": 2.1451875869184254,
+   "verdict": "pass"
+  },
+  "P5_symmetry_k1_vs_k2": {
+   "k1": 2.1400063703382175,
+   "k2": 2.139937510758229,
+   "difference_k2_minus_k1": -6.88595799887004e-05,
+   "verdict": "no meaningful difference (<=1e-5)"
+  },
+  "P3_validation_M1.0": {
+   "value": 1.1379514581692325,
+   "wachsmuth_free": 1.1377471863594,
+   "wachsmuth_restricted": 1.137729313,
+   "diff_to_restricted": 0.00022214516923257932,
+   "verdict": "fail"
+  },
+  "P3_validation_M1.5": {
+   "value": 0.7127880865389131,
+   "wachsmuth_free": 0.6999056973373,
+   "wachsmuth_restricted": 0.699881606,
+   "diff_to_restricted": 0.012906480538913079,
+   "verdict": "fail"
+  },
+  "P4_tall_bodies": {
+   "values": {
+    "2.0": {
+     "J": 0.444695847617904,
+     "M2J": 1.778783390471616
+    },
+    "3.0": {
+     "J": 0.2180298567259709,
+     "M2J": 1.962268710533738
+    },
+    "5.0": {
+     "J": 0.08289560940847364,
+     "M2J": 2.072390235211841
+    }
+   },
+   "verdict": "pass",
+   "rule": "M^2 J increasing in M and below the best J_inf found"
+  }
+ },
+ "elapsed_s": 8758.1
+}
