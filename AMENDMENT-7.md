@@ -97,3 +97,32 @@ venv-torch with one thread, as the systemd user unit newton-run8 (timeout 180 mi
 machine as a reproducibility check (`--root` omitted: it downloads the same files and records their
 sha256). If both run, both results are reported. K0-K2 are graded on the Inspiron run, or on
 whichever finishes first if the other never does.
+
+## Addendum (2026-11-28, about 22:50 UTC): an mpmath-version bug fixed before any run
+
+Written before any arm-8 code had run anywhere. Inspiron, where arm 8 was to run, had not answered
+since about 21:30 UTC, and the sealed-container copy had not returned. No arm-8 output exists, so
+none was seen.
+
+**The bug.** `certainly_pos(x)` and `certainly_neg(x)` were written as `(x > 0) is True` and
+`(x < 0) is True`. That relies on mpmath 1.3.0, whose interval comparisons return `None` when the
+answer is undecided (`libmpi.mpi_lt` ends with `return None`). In mpmath 1.4.0 and 1.4.1, the
+current releases, the same function ends with `raise ValueError`. Under 1.4.x the existing test
+`certainly_neg(iv.mpf((-1, 0)))` would therefore error, so K0 would fail. Every undecided sign check
+in `certify` would also raise ValueError instead of returning False. We found this by reading both
+versions of mpmath's source, not by running anything. The bug can only stop a run. It can never
+widen or move an enclosure.
+
+**The fix.** Both helpers now decide from the exact interval endpoints: `certainly_pos(x)` is
+`lo_frac(x) > 0` and `certainly_neg(x)` is `hi_frac(x) < 0`, compared as exact Fractions. Under
+mpmath 1.3.0 this returns the same value as before for every interval (there, `x > 0` is True
+exactly when the lower endpoint is > 0), so a run with 1.3.0 on either version of the code gives the
+same result. `certify` now also reports `mpmath_version`.
+
+**Test added to K0.** `test_no_interval_ordering_needed` passes the helpers an interval stand-in
+that raises on every ordering comparison. It checks that they still decide correctly, including at
+endpoints equal to 0. K0 now means the suite with this test, in full and nothing skipped.
+
+**Nothing else changes.** The pass rules K0-K2, the predictions P8a-P8d, the inputs, `job_certify.py`
+and `inspiron/run8.sh` are unchanged. The sealed-container job `newton-certify-v1` pins mpmath
+1.3.0, so it is valid with either version. If both runs return, both are reported, as stated above.

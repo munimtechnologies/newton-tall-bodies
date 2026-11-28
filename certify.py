@@ -10,6 +10,10 @@ powers, cos and sin. An exact-integer incremental hull and exact_hull's 60-digit
 only to *propose* the structure. Every proposed piece is then *verified*, exactly or with
 intervals, so a bug in a proposer can only cause a refusal.
 
+Every sign decision on an interval is made from its exact endpoints (lo_frac / hi_frac), never
+with mpmath's interval ordering: mpmath 1.3.0 returns None for an undecided comparison, while
+mpmath 1.4.x raises ValueError (addendum to AMENDMENT-7.md, 2026-11-28).
+
 Why the pieces below give J_inf exactly (argument written out in AMENDMENT-7.md):
   Every point of the upper surface lies on a supporting plane of the body K. A non-vertical
   supporting plane z = alpha + g.x of K is the only one with gradient g, so pieces that lie on
@@ -318,11 +322,16 @@ def _ivfrac(q: Fraction):
 
 
 def certainly_pos(x) -> bool:
-    return (x > 0) is True
+    """True only if every point of the interval x is > 0.
+
+    Decided from the exact lower endpoint, never with mpmath's interval ordering: for an undecided
+    comparison mpmath 1.3.0 returns None but mpmath 1.4.x raises ValueError."""
+    return lo_frac(x) > 0
 
 
 def certainly_neg(x) -> bool:
-    return (x < 0) is True
+    """True only if every point of the interval x is < 0 (exact upper endpoint; see certainly_pos)."""
+    return hi_frac(x) < 0
 
 
 def _raw_to_fraction(raw) -> Fraction:
@@ -533,4 +542,5 @@ def certify(points) -> dict:
         "faces": finfo,
         "envelope": {"exact_skips": n_exact_skip, "subarc_checks": n_sub},
         "area_lo": round_out(a_lo, True), "area_hi": round_out(a_hi, False),
+        "mpmath_version": mpmath.__version__,
     }

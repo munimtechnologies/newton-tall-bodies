@@ -37,6 +37,19 @@ def contains(r, value, slack="0"):
         return mpmath.mpf(r["lo"]) - s <= v <= mpmath.mpf(r["hi"]) + s
 
 
+class _NoOrder:
+    """An interval stand-in that refuses to be ordered, like an undecided comparison in
+    mpmath 1.4.x (which raises ValueError there; mpmath 1.3.0 returned None)."""
+
+    def __init__(self, x):
+        self._mpi_ = x._mpi_
+
+    def _refuse(self, other):
+        raise ValueError("interval ordering must not be used")
+
+    __lt__ = __gt__ = __le__ = __ge__ = _refuse
+
+
 class IntervalSemantics(unittest.TestCase):
     """certify.py relies on 'certainly' comparisons: True only when the whole interval agrees."""
 
@@ -47,6 +60,17 @@ class IntervalSemantics(unittest.TestCase):
         self.assertFalse(ce.certainly_neg(iv.mpf((-1, 0))))
         self.assertTrue(ce.certainly_pos(iv.mpf((1, 2))))
         self.assertFalse(ce.certainly_pos(iv.mpf((0, 2))))
+
+    def test_no_interval_ordering_needed(self):
+        # Added before any arm-8 run (addendum to AMENDMENT-7.md): the sign helpers must decide
+        # from exact endpoints, so they work under every mpmath version.
+        iv = mpmath.iv
+        self.assertTrue(ce.certainly_neg(_NoOrder(iv.mpf((-2, -1)))))
+        self.assertFalse(ce.certainly_neg(_NoOrder(iv.mpf((-1, 1)))))
+        self.assertFalse(ce.certainly_neg(_NoOrder(iv.mpf((-1, 0)))))
+        self.assertTrue(ce.certainly_pos(_NoOrder(iv.mpf((1, 2)))))
+        self.assertFalse(ce.certainly_pos(_NoOrder(iv.mpf((0, 2)))))
+        self.assertFalse(ce.certainly_pos(_NoOrder(iv.mpf((-1, 1)))))
 
     def test_endpoints_exact(self):
         iv = mpmath.iv
