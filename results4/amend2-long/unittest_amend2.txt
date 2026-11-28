@@ -1,0 +1,84 @@
+# Copy of results4/amend2-long/unittest_amend2.txt from Inspiron. The only change: the job
+# folder ($HOME/mv2-jobs/newton-2026-11-27) is written as <B> in the three traceback lines.
+===== test_conefix =====
+test_cubic_scaling (test_conefix.AgreesWithLWZ.test_cubic_scaling) ... ok
+test_leading_order (test_conefix.AgreesWithLWZ.test_leading_order) ... ok
+test_sign_follows_theorem_6_on_lz_cone (test_conefix.AgreesWithLWZ.test_sign_follows_theorem_6_on_lz_cone) ... ok
+test_newton_hull_difference (test_conefix.AgreesWithNewtonHull.test_newton_hull_difference) ... ok
+test_apex_representation_explains_gap (test_conefix.ChainEvaluators.test_apex_representation_explains_gap)
+Amendment 2 diagnosis: dJ(decimal apex) - dJ(binary apex) = c1 * (a_dec - a_bin) ... ok
+test_dJ_is_cubic_in_apex (test_conefix.ChainEvaluators.test_dJ_is_cubic_in_apex)
+The basis of the rigorous apex bound: dJ(a) is an exact cubic for fixed (t, s). ... ok
+test_graded_enclosure_contains_decimal_apex_value (test_conefix.ChainEvaluators.test_graded_enclosure_contains_decimal_apex_value)
+Amendment 2: the enclosure the job grades (apex +-1e-12) contains mp_value, which ... ok
+test_interval_apex_range_contains_point_values (test_conefix.ChainEvaluators.test_interval_apex_range_contains_point_values) ... ok
+test_interval_encloses_float (test_conefix.ChainEvaluators.test_interval_encloses_float)
+Amendment 2: the point interval at the binary apex float(A_LZ) must contain the ... ok
+test_points_lie_on_two_tangent_planes (test_conefix.ChainEvaluators.test_points_lie_on_two_tangent_planes) ... ok
+test_stable_float_near_rim (test_conefix.ChainEvaluators.test_stable_float_near_rim)
+Amendment 1: points close to the rim (small h) where the float closed form fails. ... ok
+test_symmetric_copies (test_conefix.ChainEvaluators.test_symmetric_copies) ... ok
+test_validity_and_tiling (test_conefix.ChainEvaluators.test_validity_and_tiling) ... ok
+test_vectorised_generic_and_mpmath_agree (test_conefix.ChainEvaluators.test_vectorised_generic_and_mpmath_agree) ... ok
+test_cone_area_matches_quadrature (test_conefix.ClosedForms.test_cone_area_matches_quadrature) ... ok
+test_cone_value_matches_quadrature (test_conefix.ClosedForms.test_cone_value_matches_quadrature) ... ok
+test_full_cone_value (test_conefix.ClosedForms.test_full_cone_value) ... ok
+test_one_minus_smax (test_conefix.ClosedForms.test_one_minus_smax) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.595s
+
+OK
+
+===== test_straddle =====
+test_chain_stays_left_of_straddle (test_straddle.Combined.test_chain_stays_left_of_straddle) ... ok
+test_float_mp_quad_agree (test_straddle.Evaluators.test_float_mp_quad_agree) ... ok
+test_no_change_in_the_limits (test_straddle.Evaluators.test_no_change_in_the_limits) ... ok
+test_small_delta_float_stable (test_straddle.Evaluators.test_small_delta_float_stable) ... ok
+test_tiling_and_validity (test_straddle.Evaluators.test_tiling_and_validity) ... FAIL
+test_vectorised (test_straddle.Evaluators.test_vectorised) ... ok
+test_body_points (test_straddle.Geometry.test_body_points) ... ok
+test_point_on_both_tangent_planes_and_above_flat_face (test_straddle.Geometry.test_point_on_both_tangent_planes_and_above_flat_face) ... ok
+test_point_only_cuts_the_replaced_planes (test_straddle.Geometry.test_point_only_cuts_the_replaced_planes)
+P lies above T_t exactly for t in (pi/2 - d, pi/2] and below it on the rest of the ... ok
+test_newton_hull (test_straddle.IndependentEvaluators.test_newton_hull) ... ok
+test_verify_poly (test_straddle.IndependentEvaluators.test_verify_poly) ... ok
+test_apex_range (test_straddle.Interval.test_apex_range) ... FAIL
+test_apex_representation_explains_gap (test_straddle.Interval.test_apex_representation_explains_gap) ... ok
+test_chain_end (test_straddle.Interval.test_chain_end) ... ok
+test_encloses_point_value (test_straddle.Interval.test_encloses_point_value)
+Amendment 2: interval and 50-digit value at the same (binary) apex. ... FAIL
+test_graded_enclosure_contains_decimal_apex_value (test_straddle.Interval.test_graded_enclosure_contains_decimal_apex_value) ... ok
+
+======================================================================
+FAIL: test_tiling_and_validity (test_straddle.Evaluators.test_tiling_and_validity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<B>/w-amend2/test_straddle.py", line 82, in test_tiling_and_validity
+    self.assertTrue(chk["ok"], chk)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : {'d_in_range': True, 'delta_positive': True, 'y_above_a_tan_d': True, 'y_ge_0.2': False, 'h_below_1': True, 'h_above_flat_face': True, 'triangles_ccw': True, 'cone_area_positive': True, 'tiling_error': 0.0, 'ok': False}
+
+======================================================================
+FAIL: test_apex_range (test_straddle.Interval.test_apex_range)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<B>/w-amend2/test_straddle.py", line 165, in test_apex_range
+    self.assertLess(hi - lo, 1e-5)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 2.867395746247694e-05 not less than 1e-05
+
+======================================================================
+FAIL: test_encloses_point_value (test_straddle.Interval.test_encloses_point_value)
+Amendment 2: interval and 50-digit value at the same (binary) apex.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<B>/w-amend2/test_straddle.py", line 131, in test_encloses_point_value
+    self.assertGreaterEqual(mpmath.mpf(enc["dJ_upper"]) + slack, m)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: mpf('0.000015506132477503790429518901000000000000000000000000002') not greater than or equal to mpf('0.000015506132477503790429518901798083389343908540268096299')
+
+----------------------------------------------------------------------
+Ran 16 tests in 1412.057s
+
+FAILED (failures=3)

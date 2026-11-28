@@ -4,12 +4,13 @@ title: "newton-tall-bodies: exact-value bodies for Newton's problem of least res
 abstract: >-
   Code and pre-registered numerical studies of Newton's 1687 problem of least resistance among
   convex bodies, aimed at tall bodies and the infinite-height limit of Lokutsievskiy, Wachsmuth
-  and Zelikin. The drag changes are exact and in closed form, evaluated at 50 digits, enclosed in
-  interval arithmetic and cross-checked with two independent evaluators. The results so far: a
-  local "straddle" modification at the junction of a conical part and the flat face lowers drag
-  exactly when the ridge half-length is below 1/sqrt(3), and its best gain vanishes like
-  (1 - 3a^2)^4, as a pre-registered hand expansion predicted. Made with AI agents working in the
-  name of MV2 (Munim, Inc.); no human expert has reviewed it yet.
+  and Zelikin. Results so far: explicit convex bodies (the hull of the unit disk and finitely many
+  points) with J_inf = 2.1398034524 and 2.1399375108, below the best published value 2.140225047120
+  (Lokutsievskiy-Zelikin), each confirmed by an independent evaluator to better than 2e-13;
+  interval-certified local improvements of the Lokutsievskiy-Zelikin body itself; and a sharp
+  1/sqrt(3) ridge-length threshold for a junction modification, with a fourth-power vanishing law.
+  These are numerical upper bounds, not optimality claims. Made with AI agents working in the name
+  of MV2 (Munim, Inc.); no human expert has reviewed it yet.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
@@ -25,4 +26,4 @@ license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
 date-released: "2026-11-28"
-version: "0.2.0"
+version: "0.3.0"

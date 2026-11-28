@@ -1,0 +1,35 @@
+IN arm3 present=True sha=aba0da72982a9ce9
+IN arm4 present=True sha=173842bc3fe457a3
+IN arm2 present=True sha=663b10c5c3c2c91f
+IN arm1 present=True sha=1fc899647dd83235
+IN amend present=True sha=4fa24827559608fe
+AM complete=True stages=['test_conefix', 'test_straddle', 'apex_diagnosis', 'conefix_part', 'straddle_part', 'grading'] C0_prime=pass S0_prime=fail C3_prime=fail S3_prime=pass S4_prime=fail
+RP C1 mp50_eq=True up_eq=True S2 mp50_eq=True up_eq=True S4 eq=True
+A3 C0job=fail C1=pass C2=pass C3job=pass C3'=fail n=1 4dJ=-9.902597e-05 4dJ_up=-9.902597e-05 J=2.140126021149
+A3S n=1 4dJ=-9.902597e-05
+A3S n=2 4dJ=-9.902597e-05
+A3S n=3 4dJ=-9.902597e-05
+A3S n=4 4dJ=-9.902596e-05
+A3S n=6 4dJ=-9.902594e-05
+A3S n=8 4dJ=-9.902594e-05
+A3S n=12 4dJ=-9.902586e-05
+A3S n=16 4dJ=-9.902588e-05
+A3S n=24 4dJ=-9.902592e-05
+A3S n=32 4dJ=-9.902583e-05
+A3S n=48 4dJ=-9.902593e-05
+A3S n=64 4dJ=-9.902595e-05
+A3S n=96 4dJ=-9.902596e-05
+A3S n=128 4dJ=-9.902300e-05
+A4 S0job=fail S1=pass S2=pass S3job=pass S3'=pass 2dJs=-6.058795e-06 2dJs_up=-6.058767e-06 d=0.03980 y=0.95817
+A4C S4=fail S4job=fail S4'=fail n=12 total=-9.881580e-05 up=-9.881577e-05 chain=-9.881573e-05 strad=-6.835987e-11 J=2.140126231320
+A4S n=1 total=-9.881580e-05
+A4S n=2 total=-9.881580e-05
+A4S n=3 total=-9.881580e-05
+A4S n=4 total=-9.881575e-05
+A4S n=6 total=-9.881579e-05
+A4S n=8 total=-9.881578e-05
+A4S n=12 total=-9.881580e-05
+A4S n=16 total=-9.881579e-05
+ARM1 present=True P1_record_jinf=pass P2_below_screwdriver=pass P5_symmetry_k1_vs_k2=no meaningful difference (<=1e-5) P3_validation_M1.0=fail P3_validation_M1.5=fail P4_tall_bodies=pass
+ARM2 present=True P0a_e1_never_below_lz=pass P0b_e1_converges_to_lz=pass P0c_convergence_exploratory=None P0d_ridge_half_length_exploratory=None P3L_independent_check_on_e1_bodies=pass P1L_record_below_lz=pass P2L_beats_own_e1_start=pass P4L_below_screwdriver=pass
+SUMMARY {"record": false, "route": null, "J_new": null, "J_minus_LZ_upper": null, "arm3": ["pass", "pass", "pass", "fail", false], "arm4_straddle": ["pass", "fail", "pass", true], "arm4_combined": ["fail", "fail", true], "amend_complete": true}

@@ -1,0 +1,37 @@
+2026-11-28T08:29:10Z start suite test_conefix
+2026-11-28T08:29:12Z end suite test_conefix 1.7s ran=18 ok_no_skips=True
+2026-11-28T08:29:12Z start suite test_straddle
+2026-11-28T08:52:44Z end suite test_straddle 1412.1s ran=16 ok_no_skips=False
+2026-11-28T08:52:44Z start apex_diagnosis
+2026-11-28T08:52:44Z end apex_diagnosis
+2026-11-28T08:52:44Z start conefix_part
+2026-11-28T08:52:44Z start newton_hull_check#1
+2026-11-28T08:52:44Z end newton_hull_check#1 0.4s
+2026-11-28T08:52:44Z start verify_poly_check#2
+2026-11-28T09:17:35Z end verify_poly_check#2 1490.6s
+2026-11-28T09:17:35Z start newton_hull_check#3
+2026-11-28T09:19:09Z error newton_hull_check#3 after 94.4s: StructureError
+2026-11-28T09:19:09Z start verify_poly_check#4
+2026-11-28T09:47:30Z end verify_poly_check#4 1700.6s
+2026-11-28T09:47:30Z start newton_hull_check#5
+2026-11-28T09:49:02Z end newton_hull_check#5 91.6s
+2026-11-28T09:49:02Z start verify_poly_check#6
+2026-11-28T10:21:47Z end verify_poly_check#6 1965.2s
+2026-11-28T10:21:47Z start newton_hull_check#7
+2026-11-28T10:21:53Z end newton_hull_check#7 5.9s
+2026-11-28T10:21:53Z start interval_enclosure#8
+2026-11-28T10:21:53Z end interval_enclosure#8 0.2s
+2026-11-28T10:21:53Z end conefix_part
+2026-11-28T10:21:53Z start straddle_part
+2026-11-28T10:21:53Z start straddle_cross_checks#9
+2026-11-28T10:59:57Z end straddle_cross_checks#9 2284.2s
+2026-11-28T10:59:57Z start interval_straddle#10
+2026-11-28T10:59:57Z end interval_straddle#10 0.0s
+2026-11-28T10:59:57Z start straddle_cross_checks#11
+2026-11-28T11:47:46Z end straddle_cross_checks#11 2869.2s
+2026-11-28T11:47:46Z start interval_enclosure#12
+2026-11-28T11:47:48Z end interval_enclosure#12 1.5s
+2026-11-28T11:47:48Z start interval_straddle#13
+2026-11-28T11:47:48Z end interval_straddle#13 0.0s
+2026-11-28T11:47:48Z end straddle_part
+2026-11-28T11:47:48Z grading {"C0_prime": "pass", "S0_prime": "fail", "C3_prime": "fail", "S3_prime": "pass", "S4_prime": "fail"}

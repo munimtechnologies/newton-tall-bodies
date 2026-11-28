@@ -11,32 +11,31 @@ working in MV2's name; no human expert has reviewed them yet.
 
 ## Results so far
 
+* **Bodies with lower drag than the best published one at infinite height** (`GRADE-RUN3.md`).
+  The best published value is J_inf = 2.140225047120, for the Lokutsievskiy-Zelikin (LZ) body.
+  * Arm 2 found a body with **J_inf = 2.139803452352976**, which is 4.2159e-4 below LZ. It is
+    the convex hull of the unit disk and 150 points (D_2 symmetry; 69 free points in
+    `results3/newton-lz-v1/runs/lz-free-s0.json`, field `best_params` as (rho, phi, z)).
+  * Arm 1, from a screwdriver start, found **J_inf = 2.139937510758229** (23 free points,
+    `results3/newton-tall-v1/runs/jinf-k2-s2.json`).
+  * Both passed their pre-registered record tests (PREREG-LZ.md P1L, PREREG.md P1). The
+    independent polyhedral evaluator `verify_poly.py`, which shares no code with the exact
+    evaluator, agrees within 2.7e-15 and 1.8e-13. The same solver, run inside LZ's own class,
+    extrapolates to LZ's published value within 6e-11.
+  * These are numerical upper bounds (double precision, two agreeing methods), not interval
+    certificates and not optimality claims. Arm 1's finite-height validation (P3) failed: the
+    optimiser stayed above Wachsmuth's finite-height optima, so the true infimum may be lower
+    still. Arm 6 (`AMENDMENT-5.md`) re-evaluates the bodies exactly at the rim, at 60 and 90 digits.
+* **Explicit modifications of the LZ body itself** (arms 3, 4). Tangent-plane chains on its
+  conical parts give an interval-certified 4 dJ <= -9.9026e-05 (J_inf <= 2.1401260211), and a
+  point at each cone / flat-face junction gives 2 dJ_s <= -6.0588e-06. Neither is claimed as a
+  record under the pre-registered rules. Arm 3's newton_hull cross-check could not build one
+  chain body. Arm 4's unit-test gate (S0') failed on three test defects, described in
+  GRADE-RUN3.md.
 * **A sharp threshold at the cone / flat-face junction** (arm 5, `GRADE-THRESHOLD.md`). The
-  straddle modification of arm 4 lowers drag at an LZ-type junction exactly when the ridge
-  half-length a is below 1/sqrt(3). Every tested a in [0.500, 0.5754] has an
-  interval-certified gain, and no tested a in [0.5774, 0.650] has any gain. The
-  Lokutsievskiy-Zelikin body has a = 0.530.
-* **A fourth-power law** (`ADDENDUM-THRESHOLD-2.md`, `GRADE-THRESHOLD-2.md`). A hand expansion
-  was pre-registered before the numbers were read. It says the best straddle gain vanishes
-  like F* (1 - 3a^2)^4, with F* = -0.00404.
-  * The measured exponent is 4.02.
-  * The ratio to the law is 1.009 and 1.010 at the two points nearest the threshold.
-  * The optimal size and depth match the law to 0.3%.
-  * All gates passed, including the test_regime4 unit tests.
-  * The full arm-5 outputs are in `results-threshold/` (job) and `results-grade2/` (grader).
-    `threshold_results.json` should have sha256
-    cd01c66de3ae5abb510c8f5aec0744b31aad6fd4e2ea0e2454ab23dee0c63f9a, the value recorded on
-    the compute machine before the file was copied. If it does not, the grading is withdrawn.
-* **The record attempt** (arms 3 and 4, at the LZ body itself) has run. Its outputs are in
-  `results3/`. They have not been graded yet: the pre-registered cross-check regrade
-  (Amendment 4) is still running. `NOTE-RUN3-READ.md` records what has been read from them
-  and when, and what the frozen rules imply.
-  * Prediction 4 (arm 4's straddle at the LZ body = arm 5's value at a_LZ) holds to every
-    printed digit, -3.0293975e-06 per junction. Both jobs run the same straddle code, so this
-    is a consistency check.
-  * Arm 3 cannot be claimed as a record under the pre-registered rules. A required newton_hull
-    cross-check on one of its non-best chains (n = 4) could not be computed.
-  * The straddle-alone route of arm 4 is still open.
+  straddle lowers drag at an LZ-type junction exactly when the ridge half-length a is below
+  1/sqrt(3). The best gain vanishes like F* (1 - 3a^2)^4 with F* = -0.00404 (pre-registered
+  hand expansion; measured exponent 4.02). Outputs are in `results-threshold/` and `results-grade2/`.
 
 ## Files
 
@@ -47,58 +46,32 @@ working in MV2's name; no human expert has reviewed them yet.
 * `verify_poly.py`: an independent check that shares no code with `newton_hull.py`. It
   evaluates a Qhull polytope with a sampled rim, averaged over rotations of the rim
   polygon, then Richardson-extrapolated.
+* `exact_hull.py` (arm 6): a third evaluator that never samples the rim. It walks the exact
+  rim envelope, re-checks every hull facet at 60 digits, checks that the pieces tile the disk,
+  and evaluates at 60 and 90 digits. `job_exact.py` and `inspiron/run6.sh` run it on the
+  record bodies and the arm-3 chains (`AMENDMENT-5.md`).
 * **Arm 1** (`job.py`, `run_all.py`, `PREREG.md`, `AMENDMENT-1.md`; job newton-tall-v1)
   starts from the screwdriver body. It covers J_inf, M = 2, 3, 5, and validation against
   Wachsmuth (2025) at M = 1.0 and 1.5.
-* **Arm 2** (`job_lz.py`, `PREREG-LZ.md`; job newton-lz-v1) works in two stages:
-  * it first rebuilds the Lokutsievskiy-Zelikin body (J_inf = 2.140225047120) inside its
-    own class E_1, as a polygonal profile in the symmetry plane, which validates the
-    solver against a 12-digit published value;
-  * it then frees points off the axis, near the conical part that LWZ proved improvable.
+* **Arm 2** (`job_lz.py`, `PREREG-LZ.md`; job newton-lz-v1) first rebuilds the LZ body inside
+  its own class E_1 (validation), then frees points off the axis near the conical part that
+  LWZ proved improvable.
 * **Arm 3 "conefix"** (`conefix.py`, `job_conefix.py`, `PREREG-CONEFIX.md`,
-  `AMENDMENT-CONEFIX-1.md`, `PREDICTION-CONEFIX-2.md`; job newton-conefix-v2) leaves the
-  LZ body intact and replaces only its four conical parts with *tangent-plane chains*:
-  points placed where neighbouring tangent planes of the cone meet.
-  * The new faces lie on the body's own supporting planes, so the change in drag is
-    **exact and in closed form**, with no discretisation. PREREG-CONEFIX.md gives the
-    proof that the construction is valid.
-  * The change is evaluated at 50 digits and enclosed rigorously in interval arithmetic
-    (mpmath), using the fact that it is an exact cubic in the apex position. It is
-    cross-checked with both evaluators above.
-  * Amendment 1, written before any output, replaced v1's float objective, which loses
-    precision for points near the rim, with a cancellation-free one.
+  `AMENDMENT-CONEFIX-1.md`, `PREDICTION-CONEFIX-2.md`) replaces the LZ body's conical parts
+  with tangent-plane chains. The drag change is exact, in closed form, and enclosed in interval
+  arithmetic.
 * **Arm 4 "straddle"** (`straddle.py`, `job_straddle.py`, `PREREG-STRADDLE.md`,
-  `NOTE-STRADDLE-EXPANSION-CHECK.md`; job newton-straddle-v1) works where a conical part
-  meets the LZ body's flat face, at rim angle pi/2. Arm 3's chains have to stop there.
-  * It adds one point on the symmetry axis where the two cones' tangent planes meet, so
-    the drag change is again exact and in closed form.
-  * A hand expansion, pre-registered and tested by the job, says this gains at
-    **second order** in the size of the modification. LWZ's construction inside a cone
-    gains at third order.
-  * It can be combined with arm-3 chains.
+  `NOTE-STRADDLE-EXPANSION-CHECK.md`) adds one point where a conical part meets the flat face.
 * **Arm 5 "threshold"** (`job_threshold.py`, `regime.py`, `regime4.py`, `PREREG-THRESHOLD.md`,
-  `ADDENDUM-THRESHOLD-1.md`, `ADDENDUM-THRESHOLD-2.md`, `grade_threshold2.py`, and the
-  `GRADE-THRESHOLD*.md` files) runs the straddle on the same junction for a whole range of
-  ridge half-lengths a. It tests where the gain switches off, and how fast it vanishes there.
-* **Amendment 2** (`AMENDMENT-2.md`, `crosscheck_amend2.py`) was written before any graded
-  output was read. It fixes one unit test per arm in arms 3 and 4, which compared values
-  at two different floating-point representations of the apex. It also regrades the test
-  gates and the newton_hull cross-checks of arms 3 and 4 with torch installed, because the
-  first runs' environment lacked torch. It changes no graded code.
-* **Amendment 3** (`AMENDMENT-3.md`, `inspiron/run3.sh`): the first runs were killed when
-  the session that started them ended. All four jobs are rerun once at their pinned
-  commits, with torch, under a launcher that does not depend on a session. The rerun
-  outputs (`results3/`) are what is graded. The killed run's partial output is kept only as a record.
-* **Amendment 4** (`AMENDMENT-4.md`, `crosscheck_staged.py`, `grade_run3.py`,
-  `inspiron/run4.sh`): the amendment-2 regrade of the rerun reached its 90-minute limit.
-  It is rerun once, unchanged, with a 900-minute limit, and saves after every stage.
-  `grade_run3.py` then grades the record attempt mechanically. It started on Inspiron at
-  08:29 UTC on 2026-11-28 as the user unit newton-run4.
+  addenda and `GRADE-THRESHOLD*.md`) scans the junction over ridge half-lengths.
+* **Amendments 2-4** (`AMENDMENT-2.md` to `AMENDMENT-4.md`, `crosscheck_amend2.py`,
+  `crosscheck_staged.py`, `grade_run3.py`, `inspiron/run3.sh`, `inspiron/run4.sh`) cover the
+  test-gate and cross-check regrade, the rerun after the first runs were killed, and the
+  900-minute regrade. **Amendment 5** (`AMENDMENT-5.md`) is arm 6, written after the grade was read.
+* Grade and records: `GRADE-RUN3.md`, `NOTE-RUN3-READ.md`; outputs `results3/` (run 3) and
+  `results4/` (regrade, with machine paths removed from the copies).
 * Tests: `test_newton_hull.py`, `test_lz.py`, `test_conefix.py`, `test_straddle.py`,
-  `test_threshold.py`, `test_regime.py`, `test_regime4.py`.
-* `results-threshold/`, `results-grade2/`: arm-5 outputs and their grading.
-* `results3/`: the run-3 outputs of arms 1-4 (and the two timed-out regrade attempts, kept
-  only as a record). Ungraded until the Amendment-4 regrade finishes.
+  `test_threshold.py`, `test_regime.py`, `test_regime4.py`, `test_exact_hull.py`.
 
 Run: `pip install -r requirements.txt torch` (torch is needed by `newton_hull.py`), then
 `python -m unittest -v`, followed by:
@@ -109,10 +82,7 @@ Run: `pip install -r requirements.txt torch` (torch is needed by `newton_hull.py
 * arm 4: `python job_straddle.py --out-dir out-straddle`
 * arm 5: `python job_threshold.py --out-dir out-threshold`, then
   `python grade_threshold2.py --results out-threshold/threshold_results.json --out out-threshold/grade2.json`
+* arm 6: `python job_exact.py --results3 results3 --out-dir out-exact`
 * amendment 2: `python crosscheck_amend2.py --conefix-json out-conefix/conefix_results.json --straddle-json out-straddle/straddle_results.json --out-dir out-amend2`
-  (or the staged driver `crosscheck_staged.py`, which takes the same arguments)
-
-For a quick smoke run, add `--minutes-scale 0.05` to arms 1 and 2,
-`--seconds-per-start 5 --n-max 8` to arm 3, or `--seconds-per-start 5 --n-max 4` to arm 4.
 
 Licence: Apache-2.0 (code); text and data CC BY 4.0.
