@@ -8,11 +8,12 @@ abstract: >-
   points) with J_inf = 2.1398034524 and 2.1399375108, below the best published value 2.140225047120
   (Lokutsievskiy-Zelikin). Three evaluators that share no code agree on both values (the third,
   exact at the rim at 60 and 90 digits, to the last double-precision bit; its test gate failed on
-  a sign bug that is fixed and pre-registered for a re-run). Also included: interval-certified
-  local improvements of the Lokutsievskiy-Zelikin body itself, and a sharp 1/sqrt(3) ridge-length
-  threshold for a junction modification, with a fourth-power vanishing law. These are numerical
-  upper bounds, not optimality claims. Made with AI agents working in the name of MV2 (Munim,
-  Inc.); no human expert has reviewed it yet.
+  a sign bug that is fixed and pre-registered for a re-run). A rigorous certifier (exact integer
+  face hull plus interval-arithmetic rim envelope) is pre-registered as arm 8. Also included:
+  interval-certified local improvements of the Lokutsievskiy-Zelikin body itself, and a sharp
+  1/sqrt(3) ridge-length threshold for a junction modification, with a fourth-power vanishing law.
+  These are upper bounds, not optimality claims. Made with AI agents working in the name of MV2
+  (Munim, Inc.); no human expert has reviewed it yet.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
@@ -23,10 +24,12 @@ keywords:
   - convex bodies
   - hypersonic drag
   - interval arithmetic
+  - exact arithmetic
+  - computer-assisted proof
   - high-precision arithmetic
   - pre-registration
 license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
 date-released: "2026-11-28"
-version: "0.4.0"
+version: "0.5.0"

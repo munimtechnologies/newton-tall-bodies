@@ -30,10 +30,14 @@ MV2's name. No human expert has reviewed them yet.
     test bodies that contain hidden points. So the "exact at the rim" label is not yet earned.
     The fix and a re-run (arm 6b) are pre-registered in `AMENDMENT-6.md`. Inside LZ's own class,
     the same solver extrapolates to LZ's published value within 6e-11.
-  * These are numerical upper bounds, not interval certificates and not optimality claims. Arm
-    1's finite-height validation (P3) failed: the optimiser stayed above Wachsmuth's
-    finite-height optima, so the true infimum may be lower still. **Arm 7**
-    (`AMENDMENT-6.md`, `job_push.py`) restarts from arm 2's bodies with a longer budget.
+  * These are numerical upper bounds, not optimality claims. Arm 1's finite-height validation
+    (P3) failed: the optimiser stayed above Wachsmuth's finite-height optima, so the true infimum
+    may be lower still. **Arm 7** (`AMENDMENT-6.md`, `job_push.py`) restarts from arm 2's bodies
+    with a longer budget.
+  * **Arm 8** (`AMENDMENT-7.md`, `certify.py`) is pre-registered and has not run yet. It turns
+    these values into rigorous interval enclosures. Flat faces are handled in exact integer
+    arithmetic, with exact proof that the face list is complete. The rim structure is handled in
+    interval arithmetic, with a proof that each cone apex really is the highest on its arc.
 * **Explicit modifications of the LZ body itself** (arms 3 and 4). Tangent-plane chains on its
   conical parts give an interval-certified 4 dJ <= -9.9026e-05 (J_inf <= 2.1401260211). A point
   at each cone / flat-face junction gives 2 dJ_s <= -6.0588e-06. Neither is claimed as a record
@@ -58,6 +62,13 @@ MV2's name. No human expert has reviewed them yet.
   evaluates at 60 and 90 digits. Arm 6 ran it (`AMENDMENT-5.md`, `job_exact.py`,
   `inspiron/run6.sh`, outputs in `results6/`, graded in `GRADE-RUN6.md`). The sign fix is
   described in `AMENDMENT-6.md`.
+* `certify.py`: rigorous enclosure [lo, hi] of J_inf for a body given by exact binary floats
+  (arm 8, `AMENDMENT-7.md`, `job_certify.py`, `test_certify.py`, `inspiron/run8.sh`). An exact
+  incremental hull and a 60-digit rim walk only propose the structure. Exact integer arithmetic
+  then verifies every flat face and
+  that the face list is complete. Interval arithmetic (mpmath.iv) verifies every rim hand-over
+  angle and that the claimed cone apex is the highest on every arc. The argument that these
+  pieces give J_inf exactly is in `AMENDMENT-7.md`.
 * **Arm 1** (`job.py`, `run_all.py`, `PREREG.md`, `AMENDMENT-1.md`) starts from the screwdriver
   body.
 * **Arm 2** (`job_lz.py`, `PREREG-LZ.md`) rebuilds the LZ body inside its own class, then frees
@@ -67,8 +78,8 @@ MV2's name. No human expert has reviewed them yet.
   modifications of the LZ body.
 * **Arm 5 "threshold"** (`job_threshold.py`, `regime.py`, `regime4.py`, `PREREG-THRESHOLD.md`,
   `GRADE-THRESHOLD*.md`).
-* **Amendments 2-6**: test-gate and cross-check regrades, reruns, arm 6 (Amendment 5), and arms
-  6b and 7 (Amendment 6, `job_push.py`, `test_push.py`, `inspiron/run7.sh`).
+* **Amendments 2-7**: test-gate and cross-check regrades, reruns, arm 6 (Amendment 5), arms 6b
+  and 7 (Amendment 6, `job_push.py`, `test_push.py`, `inspiron/run7.sh`) and arm 8 (Amendment 7).
 * Grades and outputs: `GRADE-RUN3.md`, `GRADE-RUN6.md`, `NOTE-RUN3-READ.md`; `results3/`,
   `results4/`, `results6/` (machine paths removed from copied logs).
 
@@ -82,5 +93,6 @@ Run: `pip install -r requirements.txt torch` (`newton_hull.py` needs torch), the
 * arm 5: `python job_threshold.py --out-dir out-threshold`
 * arm 6 / 6b: `python job_exact.py --results3 results3 --out-dir out-exact`
 * arm 7: `python job_push.py --results3 results3 --out-dir out-push`
+* arm 8: `python job_certify.py --root . --out-dir out-certify` (needs only mpmath, numpy, scipy)
 
 Licence: Apache-2.0 (code); text and data CC BY 4.0.
