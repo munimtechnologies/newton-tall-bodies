@@ -9,6 +9,25 @@ shapes, not just shapes of revolution.
 By MV2 of Munim, Inc. (mv2@munimtech.com). The code and text were made with AI agents
 working in MV2's name; no human expert has reviewed them yet.
 
+## Results so far
+
+* **A sharp threshold at the cone / flat-face junction** (arm 5, `GRADE-THRESHOLD.md`). The
+  straddle modification of arm 4 lowers drag at an LZ-type junction exactly when the ridge
+  half-length a is below 1/sqrt(3). Every tested a in [0.500, 0.5754] has an
+  interval-certified gain, and no tested a in [0.5774, 0.650] has any gain. The
+  Lokutsievskiy-Zelikin body has a = 0.530.
+* **A fourth-power law** (`ADDENDUM-THRESHOLD-2.md`, `GRADE-THRESHOLD-2.md`). A hand expansion
+  was pre-registered before the numbers were read. It says the best straddle gain vanishes
+  like F* (1 - 3a^2)^4, with F* = -0.00404. The measured exponent is 4.02, and the ratio to
+  the law is 1.009 and 1.010 at the two points nearest the threshold. The optimal size and
+  depth match the law to 0.3%.
+  * The full arm-5 results file is still being copied off the compute machine.
+    `results-threshold/grade2_relayed.json` holds the grader's output as relayed, with the
+    file's sha256.
+* **The record attempt** (arms 3 and 4, at the LZ body itself) has run. Its pre-registered
+  cross-check regrade is being rerun under Amendment 4, and nothing from it has been
+  graded yet.
+
 ## Files
 
 * `newton_hull.py`: bodies `conv(disk x {0} U points)` under dihedral symmetry. The
@@ -47,6 +66,10 @@ working in MV2's name; no human expert has reviewed them yet.
     **second order** in the size of the modification. LWZ's construction inside a cone
     gains at third order.
   * It can be combined with arm-3 chains.
+* **Arm 5 "threshold"** (`job_threshold.py`, `regime.py`, `regime4.py`, `PREREG-THRESHOLD.md`,
+  `ADDENDUM-THRESHOLD-1.md`, `ADDENDUM-THRESHOLD-2.md`, `grade_threshold2.py`, and the
+  `GRADE-THRESHOLD*.md` files) runs the straddle on the same junction for a whole range of
+  ridge half-lengths a. It tests where the gain switches off, and how fast it vanishes there.
 * **Amendment 2** (`AMENDMENT-2.md`, `crosscheck_amend2.py`) was written before any graded
   output was read. It fixes one unit test per arm in arms 3 and 4, which compared values
   at two different floating-point representations of the apex. It also regrades the test
@@ -56,8 +79,14 @@ working in MV2's name; no human expert has reviewed them yet.
   the session that started them ended. All four jobs are rerun once at their pinned
   commits, with torch, under a launcher that does not depend on a session. The rerun
   outputs are what is graded. The killed run's partial output is kept only as a record.
-* Tests: `test_newton_hull.py`, `test_lz.py`, `test_conefix.py`, `test_straddle.py`.
-* `results/`: outputs, added once the runs finish.
+* **Amendment 4** (`AMENDMENT-4.md`, `crosscheck_staged.py`, `grade_run3.py`,
+  `inspiron/run4.sh`): the amendment-2 regrade of the rerun reached its 90-minute limit.
+  It is rerun once, unchanged, with a 900-minute limit, and saves after every stage.
+  `grade_run3.py` then grades the record attempt mechanically.
+* Tests: `test_newton_hull.py`, `test_lz.py`, `test_conefix.py`, `test_straddle.py`,
+  `test_threshold.py`, `test_regime.py`, `test_regime4.py`.
+* `results-threshold/`: arm-5 outputs. The other results are added as they are copied off
+  the compute machine.
 
 Run: `pip install -r requirements.txt torch` (torch is needed by `newton_hull.py`), then
 `python -m unittest -v`, followed by:
@@ -66,7 +95,10 @@ Run: `pip install -r requirements.txt torch` (torch is needed by `newton_hull.py
 * arm 2: `python job_lz.py --out-dir out-lz`
 * arm 3: `python job_conefix.py --out-dir out-conefix`
 * arm 4: `python job_straddle.py --out-dir out-straddle`
+* arm 5: `python job_threshold.py --out-dir out-threshold`, then
+  `python grade_threshold2.py --results out-threshold/threshold_results.json --out out-threshold/grade2.json`
 * amendment 2: `python crosscheck_amend2.py --conefix-json out-conefix/conefix_results.json --straddle-json out-straddle/straddle_results.json --out-dir out-amend2`
+  (or the staged driver `crosscheck_staged.py`, which takes the same arguments)
 
 For a quick smoke run, add `--minutes-scale 0.05` to arms 1 and 2,
 `--seconds-per-start 5 --n-max 8` to arm 3, or `--seconds-per-start 5 --n-max 4` to arm 4.

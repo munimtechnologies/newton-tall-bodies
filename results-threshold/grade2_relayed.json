@@ -1,0 +1,44 @@
+{
+ "what": "Relayed output of grade_threshold2.py (ADDENDUM-THRESHOLD-2.md) run once on Inspiron on 2026-11-28 against results-threshold/threshold_results.json. This is NOT the full results file: it holds only the lines that reached MV2's agents as text (an MT Code thread quoted them to MV2's desktop agent, whose report's last ~2,300 characters were read). Values are copied verbatim from that text. The full threshold_results.json and grade2.json are still on Inspiron and will be committed under results-threshold/ when copied; their sha256 must equal results_sha256_full below, and their summary must equal summary_verbatim, or the grading in GRADE-THRESHOLD-2.md is withdrawn.",
+ "made_by": "AI agents working in the name of MV2 (Munim, Inc.). No human expert has checked it. CC BY 4.0.",
+ "relayed_at": "2026-11-28T06:16:48Z",
+ "results_sha256_full": "cd01c66de3ae5abb510c8f5aec0744b31aad6fd4e2ea0e2454ab23dee0c63f9a",
+ "summary_verbatim": {
+  "results_sha256": "cd01c66de3ae5abb",
+  "F_star": -0.00403937,
+  "t_star": 0.25447,
+  "s_star": 0.23157,
+  "T4": "pass",
+  "T4_worst_err_over_tol": 0.1796,
+  "P7a": {"rows": [{"a": 0.5753502691896258, "ratio": 1.0086248559449225}, {"a": 0.575, "ratio": 1.0101412686374278}], "true": true},
+  "P7b": {"slope": 4.017793222175358, "true": true},
+  "P7c": {"delta_over_eps": 0.25497964489184577, "d_over_eps": 0.2322698584640394, "true": true}
+ },
+ "T4_rows_seen": [
+  {"a": 0.57735, "lambda": 1, "kappa_fitted": 1.164777, "f4_predicted": 1.164781, "pass": true},
+  {"a": 0.57735, "lambda": 3, "kappa_fitted": 1.316777, "f4_predicted": 1.316796, "pass": true},
+  {"a": 0.57735, "lambda": 10, "kappa_fitted": 1.399796, "f4_predicted": 1.399986, "pass": true},
+  {"a": 0.6, "lambda": 0.0625, "kappa_fitted": 0.8783838, "f4_predicted": 0.8783862, "pass": true},
+  {"a": 0.6, "lambda": 0.25, "kappa_fitted": 1.005902, "f4_predicted": 1.005905, "pass": true},
+  {"a": 0.6, "lambda": 1, "kappa_fitted": 1.270471, "f4_predicted": 1.270476, "pass": true},
+  {"a": 0.6, "lambda": 3, "kappa_fitted": 1.524433, "f4_predicted": 1.524455, "pass": true},
+  {"a": 0.6, "lambda": 10, "kappa_fitted": 1.946692, "f4_predicted": 1.946908, "pass": true}
+ ],
+ "T4_rows_note": "12 of the 20 T4 rows were cut off from the relayed text; the grader's verdict 'pass' and worst error/tolerance 0.1796 cover all 20.",
+ "P7c_predicted_vs_measured": [
+  {"label": "delta/eps predicted (t*)", "value": 0.25447},
+  {"label": "delta/eps measured", "value": 0.25497964489184577},
+  {"label": "d/eps predicted (s*)", "value": 0.23157},
+  {"label": "d/eps measured", "value": 0.2322698584640394}
+ ],
+ "arm5_threshold_summary_verbatim": {
+  "T0": "pass", "T1": "pass", "T3_tests": "pass", "T3": "pass",
+  "largest_a_with_rigorous_gain": 0.5753502691896258,
+  "smallest_a_without_gain": 0.5773502691896258,
+  "P2_gain_for_every_a_le_0.57": true,
+  "P3_no_negative_grid_point_for_a_ge_A_CRIT_plus_0.01": true,
+  "P6_no_negative_grid_point_for_a_ge_A_CRIT": true,
+  "elapsed_s": 119.2
+ },
+ "not_yet_seen": ["T4_tests (unittest test_regime4) output", "the T2 best-gain values for a < 0.63 other than the two P7a ratios", "lambda_at_best", "the RUN-INFO.txt worktree commit"]
+}
