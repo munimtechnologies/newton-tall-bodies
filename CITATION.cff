@@ -6,11 +6,13 @@ abstract: >-
   convex bodies, aimed at tall bodies and the infinite-height limit of Lokutsievskiy, Wachsmuth
   and Zelikin. Results so far: explicit convex bodies (the hull of the unit disk and finitely many
   points) with J_inf = 2.1398034524 and 2.1399375108, below the best published value 2.140225047120
-  (Lokutsievskiy-Zelikin), each confirmed by an independent evaluator to better than 2e-13;
-  interval-certified local improvements of the Lokutsievskiy-Zelikin body itself; and a sharp
-  1/sqrt(3) ridge-length threshold for a junction modification, with a fourth-power vanishing law.
-  These are numerical upper bounds, not optimality claims. Made with AI agents working in the name
-  of MV2 (Munim, Inc.); no human expert has reviewed it yet.
+  (Lokutsievskiy-Zelikin). Three evaluators that share no code agree on both values (the third,
+  exact at the rim at 60 and 90 digits, to the last double-precision bit; its test gate failed on
+  a sign bug that is fixed and pre-registered for a re-run). Also included: interval-certified
+  local improvements of the Lokutsievskiy-Zelikin body itself, and a sharp 1/sqrt(3) ridge-length
+  threshold for a junction modification, with a fourth-power vanishing law. These are numerical
+  upper bounds, not optimality claims. Made with AI agents working in the name of MV2 (Munim,
+  Inc.); no human expert has reviewed it yet.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
@@ -21,9 +23,10 @@ keywords:
   - convex bodies
   - hypersonic drag
   - interval arithmetic
+  - high-precision arithmetic
   - pre-registration
 license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
 date-released: "2026-11-28"
-version: "0.3.0"
+version: "0.4.0"

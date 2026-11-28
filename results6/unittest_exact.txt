@@ -1,0 +1,46 @@
+test_chain (test_exact_hull.AgainstClosedFormChain.test_chain) ... ok
+test_cone_piece_matches_quadrature (test_exact_hull.ClosedForms.test_cone_piece_matches_quadrature) ... ok
+test_screwdriver (test_exact_hull.ClosedForms.test_screwdriver) ... ok
+test_single_cone (test_exact_hull.ClosedForms.test_single_cone) ... ok
+test_against_verify_poly (test_exact_hull.RandomBodies.test_against_verify_poly) ... ERROR
+test_dihedral_images (test_exact_hull.RandomBodies.test_dihedral_images) ... ok
+test_rejects_inadmissible (test_exact_hull.RandomBodies.test_rejects_inadmissible) ... ok
+test_tiling_precision_and_rotation (test_exact_hull.RandomBodies.test_tiling_precision_and_rotation) ... ERROR
+
+======================================================================
+ERROR: test_against_verify_poly (test_exact_hull.RandomBodies.test_against_verify_poly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<B>/w-exact/test_exact_hull.py", line 79, in test_against_verify_poly
+    ex = eh.evaluate(pts)["value_float"]
+         ~~~~~~~~~~~^^^^^
+  File "<B>/w-exact/exact_hull.py", line 207, in evaluate
+    start, events, t0 = rim_walk(P, theta0)
+                        ~~~~~~~~^^^^^^^^^^^
+  File "<B>/w-exact/exact_hull.py", line 139, in rim_walk
+    te = _next_entry(P[cur], P[j], t, tie_t)
+  File "<B>/w-exact/exact_hull.py", line 108, in _next_entry
+    raise ExactHullError("a point dominates the current apex everywhere")
+exact_hull.ExactHullError: a point dominates the current apex everywhere
+
+======================================================================
+ERROR: test_tiling_precision_and_rotation (test_exact_hull.RandomBodies.test_tiling_precision_and_rotation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<B>/w-exact/test_exact_hull.py", line 60, in test_tiling_precision_and_rotation
+    r = eh.evaluate_twice(pts)
+  File "<B>/w-exact/exact_hull.py", line 278, in evaluate_twice
+    lo = evaluate(points, dps_lo, theta0)
+  File "<B>/w-exact/exact_hull.py", line 207, in evaluate
+    start, events, t0 = rim_walk(P, theta0)
+                        ~~~~~~~~^^^^^^^^^^^
+  File "<B>/w-exact/exact_hull.py", line 139, in rim_walk
+    te = _next_entry(P[cur], P[j], t, tie_t)
+  File "<B>/w-exact/exact_hull.py", line 108, in _next_entry
+    raise ExactHullError("a point dominates the current apex everywhere")
+exact_hull.ExactHullError: a point dominates the current apex everywhere
+
+----------------------------------------------------------------------
+Ran 8 tests in 9.632s
+
+FAILED (errors=2)

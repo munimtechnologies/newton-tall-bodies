@@ -1,0 +1,4 @@
+Preparing worktree (detached HEAD eab7a69)
+HEAD is now at eab7a69 Grade the run-3 record attempt (GRADE-RUN3.md) and pre-register arm 6 (AMENDMENT-5.md). Arms 1 and 2 pass their pre-registered record tests: explicit bodies with J_inf = 2.139803452352976 (arm 2) and 2.139937510758229 (arm 1), below the best published 2.140225047120, each confirmed by the independent verify_poly evaluator (2.7e-15 and 1.8e-13). Arms 3 and 4 are not claimable (C3' and S0' failed; t
+2026-11-28T19:09:17Z start job_exact (timeout 600m)
+2026-11-28T19:24:42Z end job_exact exit=0

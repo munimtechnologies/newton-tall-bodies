@@ -2,8 +2,9 @@
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
 """Exact-rim, high-precision evaluator of J_inf for bodies conv(unit disk x {0} U {P_i}).
 
-Arm 6 of newton-tall-bodies (AMENDMENT-5.md). It shares no code with newton_hull.py,
-verify_poly.py, conefix.py or straddle.py, and it never samples the rim circle.
+Arm 6 of newton-tall-bodies (AMENDMENT-5.md), fixed under AMENDMENT-6.md. It shares no code
+with newton_hull.py, verify_poly.py, conefix.py or straddle.py, and it never samples the rim
+circle.
 
 Problem (concave convention): J_inf(u) = int_{unit disk} |grad u|^-2 dx, u concave, 0 <= u <= 1.
 For u = upper boundary of conv(disk U {P_i}), P_i = (p_i, z_i), |p_i| < 1, z_i > 0, the
@@ -16,11 +17,20 @@ surface consists of
         |grad u| = s(theta*), with s_k(theta) = z_k / (1 - p_k . b(theta)).
   * cones: apex P_i over the rim arc where s_i is the largest s_k. On it
         |grad u| = s_i(theta), and the piece contributes 1/(2 z_i^2) int (1 - p_i.b)^3 dtheta.
-The rim envelope is walked exactly: P_j overtakes P_i where
-  z_j - z_i - (z_j p_i - z_i p_j) . b(theta) = 0,
-solved in closed form at DPS digits. Only the upper hull of the *finite* point set uses Qhull
-(in floats). Every facet it returns is then re-checked at DPS digits: it must support every
-point, and its plane must clear the circle. The pieces must tile the disk (area pi).
+The rim envelope is walked exactly. s_j > s_i exactly where
+  f(theta) = z_j - z_i - (z_j p_i - z_i p_j) . b(theta) > 0,
+and with v = z_j p_i - z_i p_j, c = (z_j - z_i) / |v|:
+  c >= 1   -> s_j >= s_i on the whole circle (P_j dominates P_i; impossible if P_i is the
+              current envelope winner, so it raises),
+  c <= -1  -> s_j <= s_i on the whole circle (P_j never overtakes P_i),
+  otherwise P_j overtakes P_i at theta = atan2(v) + acos(c).
+AMENDMENT-6.md: the version run in arm 6 (commit eab7a69) had these two branches swapped. A
+dominated point raised ExactHullError instead of being skipped. The swapped branch could only
+raise, never change a value: a run that completed never reached it, and the c >= 1 case is
+excluded for every completed run by the arc-midpoint envelope check below.
+Only the upper hull of the *finite* point set uses Qhull (in floats). Every facet it returns is
+then re-checked at DPS digits: it must support every point, and its plane must clear the
+circle. The pieces must tile the disk (area pi).
 
 All inputs are taken as exact binary floats. Everything else runs in mpmath at DPS digits.
 """
@@ -91,7 +101,10 @@ def _s(pt, t):
 
 
 def _next_entry(pi, pj, t, tie_t):
-    """Smallest angle > t where s_j starts to exceed s_i, or None if it never does."""
+    """Smallest angle > t where s_j starts to exceed s_i, or None if it never does.
+
+    s_j > s_i  <=>  dz - v.b(theta) > 0, with dz = z_j - z_i and v = z_j p_i - z_i p_j.
+    """
     xi, yi, zi = pi
     xj, yj, zj = pj
     vx, vy = zj * xi - zi * xj, zj * yi - zi * yj
@@ -103,9 +116,11 @@ def _next_entry(pi, pj, t, tie_t):
         return None
     c = dz / nv
     if c >= 1:
-        return None                      # s_j <= s_i on the whole circle
-    if c <= -1:
+        # dz >= |v| >= v.b for every b: s_j >= s_i on the whole circle (AMENDMENT-6 fix)
         raise ExactHullError("a point dominates the current apex everywhere")
+    if c <= -1:
+        # dz <= -|v| <= v.b for every b: s_j <= s_i on the whole circle (AMENDMENT-6 fix)
+        return None
     ent = mpmath.atan2(vy, vx) + mpmath.acos(c)
     two_pi = 2 * mpmath.pi
     m = mpmath.ceil((t - ent) / two_pi)
