@@ -1,0 +1,15 @@
+test_elementary_closed_form (test_lower_bound.TestLowerBound.test_elementary_closed_form) ... ok
+test_elementary_matches_riemann_sum_of_Q (test_lower_bound.TestLowerBound.test_elementary_matches_riemann_sum_of_Q) ... ok
+test_endpoint_helpers_never_order_intervals (test_lower_bound.TestLowerBound.test_endpoint_helpers_never_order_intervals) ... ok
+test_families_chain (test_lower_bound.TestLowerBound.test_families_chain) ... ok
+test_family_monotone_in_t (test_lower_bound.TestLowerBound.test_family_monotone_in_t) ... ok
+test_pmax_between_band_and_Q (test_lower_bound.TestLowerBound.test_pmax_between_band_and_Q) ... ok
+test_pmax_small_area_expansion (test_lower_bound.TestLowerBound.test_pmax_small_area_expansion) ... ok
+test_radial_profile_gives_27pi_over_32 (test_lower_bound.TestLowerBound.test_radial_profile_gives_27pi_over_32) ... ok
+test_random_convex_polygons_respect_bounds (test_lower_bound.TestLowerBound.test_random_convex_polygons_respect_bounds) ... ok
+test_rigorous_sums_bracket (test_lower_bound.TestLowerBound.test_rigorous_sums_bracket) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 41.939s
+
+OK

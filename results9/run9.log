@@ -1,0 +1,6 @@
+Preparing worktree (detached HEAD 54e460e)
+HEAD is now at 54e460e Arm 9: a lower bound for Newton's problem at infinite height. LOWER-BOUND.md proves min J_inf >= (int_0^pi U(a)^(-2/3) da)^3 for any upper bound U on the largest perimeter of a convex subset of the unit disk with area a (coarea, Hoelder on level lines, Jensen); the formula is exact for the radial optimum 27 pi/32. With the elementary U = min(4 + 2a, 2 pi) (Lemma 2, proved in the file) it gives 0.9
+2026-11-29T06:12:08Z start arm 9 tests
+2026-11-29T06:12:52Z tests exit=0
+2026-11-29T06:12:52Z start arm 9 lower_bound (timeout 120m)
+2026-11-29T06:26:56Z end arm 9 exit=0
