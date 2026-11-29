@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
-title: "newton-tall-bodies: certified upper bounds and lower bounds for Newton's problem of least resistance at infinite height"
+title: "newton-tall-bodies: certified upper bounds and lower bounds for Newton's problem of least resistance"
 abstract: >-
   Code and pre-registered numerical studies of Newton's 1687 problem of least resistance among
   convex bodies, aimed at tall bodies and the infinite-height limit of Lokutsievskiy, Wachsmuth
@@ -14,9 +14,13 @@ abstract: >-
   convex subset of the disk with area a (coarea, Hoelder on level lines, Jensen; exact for the
   radial optimum 27 pi/32). With an elementary U this gives 0.9244. With Bogosel's maximal
   perimeter theorem (arXiv:2402.05648), evaluated in interval arithmetic, it gives 1.1394. Both
-  pre-registered gates passed. NOTE-ARM10-CEILING.md shows that the coupled bound of arm 10 can be
-  at most pi/2, and NOTE-ARM11-RIGIDITY.md shows that level-by-level floors can be tight only for
-  radial bodies (J_inf >= 27 pi/32). AMENDMENT-8.md sets up a resumable record push (arm 7c).
+  pre-registered gates passed. Version 0.7.4 adds an adversarial review of the two lower-bound
+  arguments (reviews/REVIEW-2026-11-29.md, by a separate AI agent: no error found, gaps answered
+  in REVIEW-RESPONSE.md), AMENDMENT-9.md (where the coupled bound of arm 10 runs), and
+  FINITE-BOUND.md with finite_bound.py: a pre-registered lower bound for the classical
+  finite-height problem, min of int 1/(1+|grad u|^2) over concave u with 0 <= u <= M (arm 12, not
+  yet run). NOTE-ARM10-CEILING.md shows that the coupled bound of arm 10 can be at most pi/2, and
+  NOTE-ARM11-RIGIDITY.md shows that level-by-level floors can be tight only for radial bodies.
   Also included: a sharp 1/sqrt(3) ridge-length threshold for a junction modification. Made with
   AI agents working in the name of MV2 (Munim, Inc.); no human expert has reviewed it yet.
 authors:
@@ -31,6 +35,8 @@ keywords:
   - lower bound
   - reverse isoperimetric inequality
   - Brunn-Minkowski inequality
+  - coarea formula
+  - dynamic programming
   - support function
   - rigidity
   - interval arithmetic
@@ -41,4 +47,4 @@ license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
 date-released: "2026-11-29"
-version: "0.7.3"
+version: "0.7.4"
