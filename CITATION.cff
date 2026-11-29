@@ -1,20 +1,21 @@
 cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
-title: "newton-tall-bodies: exact-value bodies for Newton's problem of least resistance at infinite height"
+title: "newton-tall-bodies: upper and lower bounds for Newton's problem of least resistance at infinite height"
 abstract: >-
   Code and pre-registered numerical studies of Newton's 1687 problem of least resistance among
   convex bodies, aimed at tall bodies and the infinite-height limit of Lokutsievskiy, Wachsmuth
-  and Zelikin. Results so far: explicit convex bodies (the hull of the unit disk and finitely many
+  and Zelikin. Upper bounds: explicit convex bodies (the hull of the unit disk and finitely many
   points) with J_inf = 2.1398034524 and 2.1399375108, below the best published value 2.140225047120
-  (Lokutsievskiy-Zelikin). Three evaluators that share no code agree on both values (the third,
-  exact at the rim at 60 and 90 digits, to the last double-precision bit; its test gate failed on
-  a sign bug that is fixed and pre-registered for a re-run). A rigorous certifier (exact integer
-  face hull plus interval-arithmetic rim envelope) is pre-registered as arm 8; version 0.5.1 makes
-  its interval sign tests independent of the mpmath version before any run. Also included:
-  interval-certified local improvements of the Lokutsievskiy-Zelikin body itself, and a sharp
-  1/sqrt(3) ridge-length threshold for a junction modification, with a fourth-power vanishing law.
-  These are upper bounds, not optimality claims. Made with AI agents working in the name of MV2
-  (Munim, Inc.); no human expert has reviewed it yet.
+  (Lokutsievskiy-Zelikin), on which three evaluators that share no code agree. A rigorous
+  certifier (exact integer face hull plus interval-arithmetic rim envelope) is pre-registered as
+  arm 8. Lower bound (version 0.6.0, LOWER-BOUND.md): a coarea, Hoelder and Jensen argument
+  gives min J_inf >= (int_0^pi Pmax(a)^(-2/3) da)^3, with Pmax(a) the largest perimeter of a convex
+  subset of the unit disk with area a. It is exact for the radial optimum 27 pi/32. It gives
+  0.9244 with an elementary perimeter bound, and a sharper value with Bogosel's maximal-perimeter
+  theorem, evaluated in interval arithmetic as pre-registered arm 9. Also included: a sharp
+  1/sqrt(3) ridge-length threshold for a junction modification, and explored local changes of the
+  Lokutsievskiy-Zelikin body that did not pass their pre-registered gates. Made with AI agents
+  working in the name of MV2 (Munim, Inc.); no human expert has reviewed it yet.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
@@ -24,13 +25,14 @@ keywords:
   - calculus of variations
   - convex bodies
   - hypersonic drag
+  - lower bound
+  - reverse isoperimetric inequality
   - interval arithmetic
   - exact arithmetic
   - computer-assisted proof
-  - high-precision arithmetic
   - pre-registration
 license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
-date-released: "2026-11-28"
-version: "0.5.1"
+date-released: "2026-11-29"
+version: "0.6.0"
