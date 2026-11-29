@@ -1,0 +1,4 @@
+Preparing worktree (detached HEAD 343931e)
+HEAD is now at 343931e Arm 8: make certify.py's interval sign tests independent of the mpmath version, before any run (addendum to AMENDMENT-7.md). certainly_pos/certainly_neg used (x > 0) is True, which relies on mpmath 1.3.0 returning None for an undecided interval comparison; mpmath 1.4.0/1.4.1 raise ValueError there, so K0 and every undecided sign check would have errored. Both now decide from the exact interval end
+2026-11-29T00:35:26Z start arm 8 job_certify (timeout 180m)
+2026-11-29T00:39:45Z end arm 8 exit=0

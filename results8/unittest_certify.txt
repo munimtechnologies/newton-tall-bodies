@@ -1,0 +1,25 @@
+test_coplanar_square_is_one_face (test_certify.ClosedForms.test_coplanar_square_is_one_face) ... ok
+test_near_coplanar_square_is_two_faces (test_certify.ClosedForms.test_near_coplanar_square_is_two_faces) ... ok
+test_screwdriver (test_certify.ClosedForms.test_screwdriver) ... ok
+test_single_cone (test_certify.ClosedForms.test_single_cone) ... ok
+test_exact_points (test_certify.ExactHull2D.test_exact_points) ... ok
+test_square_area (test_certify.ExactHull2D.test_square_area) ... ok
+test_comparisons (test_certify.IntervalSemantics.test_comparisons) ... ok
+test_endpoints_exact (test_certify.IntervalSemantics.test_endpoints_exact) ... ok
+test_no_interval_ordering_needed (test_certify.IntervalSemantics.test_no_interval_ordering_needed) ... ok
+test_round_out (test_certify.IntervalSemantics.test_round_out) ... ok
+test_against_exact_hull (test_certify.RandomBodies.test_against_exact_hull) ... ok
+test_dihedral_body (test_certify.RandomBodies.test_dihedral_body) ... ok
+test_hidden_points (test_certify.RandomBodies.test_hidden_points) ... ok
+test_body_certifies (test_certify.RefusesWrongStructure.test_body_certifies) ... ok
+test_exact_hull_faces_support (test_certify.RefusesWrongStructure.test_exact_hull_faces_support) ... ok
+test_false_face_is_dropped (test_certify.RefusesWrongStructure.test_false_face_is_dropped) ... ok
+test_missing_face_is_refused (test_certify.RefusesWrongStructure.test_missing_face_is_refused) ... ok
+test_missing_rim_piece_is_refused (test_certify.RefusesWrongStructure.test_missing_rim_piece_is_refused) ... ok
+test_no_faces_is_refused (test_certify.RefusesWrongStructure.test_no_faces_is_refused) ... ok
+test_shifted_event_is_refused (test_certify.RefusesWrongStructure.test_shifted_event_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 5.375s
+
+OK

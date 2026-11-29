@@ -1,21 +1,19 @@
 cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
-title: "newton-tall-bodies: upper and lower bounds for Newton's problem of least resistance at infinite height"
+title: "newton-tall-bodies: certified upper bounds and lower bounds for Newton's problem of least resistance at infinite height"
 abstract: >-
   Code and pre-registered numerical studies of Newton's 1687 problem of least resistance among
   convex bodies, aimed at tall bodies and the infinite-height limit of Lokutsievskiy, Wachsmuth
   and Zelikin. Upper bounds: explicit convex bodies (the hull of the unit disk and finitely many
-  points) with J_inf = 2.1398034524 and 2.1399375108, below the best published value 2.140225047120
-  (Lokutsievskiy-Zelikin), on which three evaluators that share no code agree. A rigorous
-  certifier (exact integer face hull plus interval-arithmetic rim envelope) is pre-registered as
-  arm 8. Lower bound (version 0.6.0, LOWER-BOUND.md): a coarea, Hoelder and Jensen argument
-  gives min J_inf >= (int_0^pi Pmax(a)^(-2/3) da)^3, with Pmax(a) the largest perimeter of a convex
-  subset of the unit disk with area a. It is exact for the radial optimum 27 pi/32. It gives
-  0.9244 with an elementary perimeter bound, and a sharper value with Bogosel's maximal-perimeter
-  theorem, evaluated in interval arithmetic as pre-registered arm 9. Also included: a sharp
-  1/sqrt(3) ridge-length threshold for a junction modification, and explored local changes of the
-  Lokutsievskiy-Zelikin body that did not pass their pre-registered gates. Made with AI agents
-  working in the name of MV2 (Munim, Inc.); no human expert has reviewed it yet.
+  points) below the best published value 2.140225047120 (Lokutsievskiy-Zelikin). Version 0.7.0 adds
+  their rigorous certificate (arm 8, GRADE-RUN8.md): exact integer arithmetic for the faces and
+  interval arithmetic for the rim enclose J_inf of the best body in an interval of width 2e-41
+  around 2.13980345235297630, 4.2159e-4 below the published value, and four further bodies certify
+  too. Lower bounds: LOWER-BOUND.md proves min J_inf >= (int_0^pi Pmax(a)^(-2/3) da)^3 (0.9244 with
+  an elementary perimeter bound; arm 9), and COUPLED-BOUND.md couples neighbouring level sets
+  through a Minkowski inequality, evaluated by a dynamic programme (arm 10, pre-registered, not yet
+  run). Also included: a sharp 1/sqrt(3) ridge-length threshold for a junction modification.
+  Made with AI agents working in the name of MV2 (Munim, Inc.); no human expert has reviewed it yet.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
@@ -27,6 +25,7 @@ keywords:
   - hypersonic drag
   - lower bound
   - reverse isoperimetric inequality
+  - Brunn-Minkowski inequality
   - interval arithmetic
   - exact arithmetic
   - computer-assisted proof
@@ -35,4 +34,4 @@ license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
 date-released: "2026-11-29"
-version: "0.6.0"
+version: "0.7.0"
