@@ -5,15 +5,18 @@ abstract: >-
   Code and pre-registered numerical studies of Newton's 1687 problem of least resistance among
   convex bodies, aimed at tall bodies and the infinite-height limit of Lokutsievskiy, Wachsmuth
   and Zelikin. Upper bounds: explicit convex bodies (the hull of the unit disk and finitely many
-  points) below the best published value 2.140225047120 (Lokutsievskiy-Zelikin). Version 0.7.0 adds
-  their rigorous certificate (arm 8, GRADE-RUN8.md): exact integer arithmetic for the faces and
-  interval arithmetic for the rim enclose J_inf of the best body in an interval of width 2e-41
-  around 2.13980345235297630, 4.2159e-4 below the published value, and four further bodies certify
-  too. Lower bounds: LOWER-BOUND.md proves min J_inf >= (int_0^pi Pmax(a)^(-2/3) da)^3 (0.9244 with
-  an elementary perimeter bound; arm 9), and COUPLED-BOUND.md couples neighbouring level sets
-  through a Minkowski inequality, evaluated by a dynamic programme (arm 10, pre-registered, not yet
-  run). Also included: a sharp 1/sqrt(3) ridge-length threshold for a junction modification.
-  Made with AI agents working in the name of MV2 (Munim, Inc.); no human expert has reviewed it yet.
+  points) below the best published value 2.140225047120 (Lokutsievskiy-Zelikin), with a rigorous
+  certificate (arm 8, GRADE-RUN8.md): exact integer arithmetic for the faces and interval
+  arithmetic for the rim enclose J_inf of the best body in an interval of width 2e-41 around
+  2.13980345235297630, 4.2159e-4 below the published value. Version 0.7.1 adds arm 7c
+  (AMENDMENT-8.md), a resumable record push whose new records must pass the same certifier, and
+  NOTE-ARM10-CEILING.md, which shows before any output that the coupled lower bound of arm 10 can
+  be at most pi/2, and states a support-function form of the functional for a stronger bound.
+  Lower bounds: LOWER-BOUND.md proves min J_inf >= (int_0^pi Pmax(a)^(-2/3) da)^3 (0.9244 with an
+  elementary perimeter bound; arm 9), and COUPLED-BOUND.md couples neighbouring level sets through
+  a Minkowski inequality (arm 10). Also included: a sharp 1/sqrt(3) ridge-length threshold for a
+  junction modification. Made with AI agents working in the name of MV2 (Munim, Inc.); no human
+  expert has reviewed it yet.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
@@ -26,6 +29,7 @@ keywords:
   - lower bound
   - reverse isoperimetric inequality
   - Brunn-Minkowski inequality
+  - support function
   - interval arithmetic
   - exact arithmetic
   - computer-assisted proof
@@ -34,4 +38,4 @@ license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
 date-released: "2026-11-29"
-version: "0.7.0"
+version: "0.7.1"
