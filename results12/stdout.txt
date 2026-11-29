@@ -1,0 +1,65 @@
+HEIGHT 0.7 radial_F=1.568504414 quad=1.568504414 upper_ref=1.545460647
+RUN 0.7 elem 25 2000 coupling=True bound_lo=1.299377746 s=9.8
+RUN 0.7 bogosel 25 2000 coupling=True bound_lo=1.337549701 s=12.8
+RUN 0.7 elem 50 4000 coupling=True bound_lo=1.320848526 s=59.0
+RUN 0.7 bogosel 50 4000 coupling=True bound_lo=1.356110718 s=62.1
+RUN 0.7 elem 100 8000 coupling=True bound_lo=1.331710834 s=380.2
+RUN 0.7 bogosel 100 8000 coupling=True bound_lo=1.365611832 s=366.4
+RUN 0.7 elem 100 8000 coupling=False bound_lo=1.138026190 s=158.2
+RUN 0.7 bogosel 100 8000 coupling=False bound_lo=1.290502112 s=177.1
+RUN 0.7 disk 100 8000 coupling=False bound_lo=1.533371600 s=144.4
+PATH 0.7 radial elem cost=1.489709886 true_F=1.568504414 ok=True
+PATH 0.7 radial bogosel cost=1.492576682 true_F=1.568504414 ok=True
+PATH 0.7 radial disk cost=1.533772264 true_F=1.568504414 ok=True
+PATH 0.7 cone elem cost=1.993200541 true_F=2.108451445 ok=True
+PATH 0.7 cone bogosel cost=1.993302059 true_F=2.108451445 ok=True
+PATH 0.7 cone disk cost=1.991720698 true_F=2.108451445 ok=True
+HEIGHT 1.0 radial_F=1.177519153 quad=1.177519153 upper_ref=1.137729313
+RUN 1.0 elem 25 2000 coupling=True bound_lo=0.856618707 s=9.1
+RUN 1.0 bogosel 25 2000 coupling=True bound_lo=0.876742562 s=8.5
+RUN 1.0 elem 50 4000 coupling=True bound_lo=0.878852570 s=45.4
+RUN 1.0 bogosel 50 4000 coupling=True bound_lo=0.896713022 s=57.8
+RUN 1.0 elem 100 8000 coupling=True bound_lo=0.890277216 s=354.7
+RUN 1.0 bogosel 100 8000 coupling=True bound_lo=0.907066584 s=273.6
+RUN 1.0 elem 100 8000 coupling=False bound_lo=0.687830547 s=149.5
+RUN 1.0 bogosel 100 8000 coupling=False bound_lo=0.805968864 s=120.7
+RUN 1.0 disk 100 8000 coupling=False bound_lo=1.144207759 s=120.0
+PATH 1.0 radial elem cost=1.077064225 true_F=1.177519153 ok=True
+PATH 1.0 radial bogosel cost=1.079222573 true_F=1.177519153 ok=True
+PATH 1.0 radial disk cost=1.144640199 true_F=1.177519153 ok=True
+PATH 1.0 cone elem cost=1.518237856 true_F=1.570796327 ok=True
+PATH 1.0 cone bogosel cost=1.518379562 true_F=1.570796327 ok=True
+PATH 1.0 cone disk cost=1.516811874 true_F=1.570796327 ok=True
+HEIGHT 1.5 radial_F=0.752592487 quad=0.752592487 upper_ref=0.699881606
+RUN 1.5 elem 25 2000 coupling=True bound_lo=0.467898717 s=7.6
+RUN 1.5 bogosel 25 2000 coupling=True bound_lo=0.477350002 s=6.0
+RUN 1.5 elem 50 4000 coupling=True bound_lo=0.483382091 s=39.2
+RUN 1.5 bogosel 50 4000 coupling=True bound_lo=0.491646074 s=45.6
+RUN 1.5 elem 100 8000 coupling=True bound_lo=0.491428516 s=270.8
+RUN 1.5 bogosel 100 8000 coupling=True bound_lo=0.499124493 s=326.7
+RUN 1.5 elem 100 8000 coupling=False bound_lo=0.349109520 s=153.3
+RUN 1.5 bogosel 100 8000 coupling=False bound_lo=0.419266268 s=178.6
+RUN 1.5 disk 100 8000 coupling=False bound_lo=0.723306246 s=160.4
+PATH 1.5 radial elem cost=0.638488388 true_F=0.752592487 ok=True
+PATH 1.5 radial bogosel cost=0.639660269 true_F=0.752592487 ok=True
+PATH 1.5 radial disk cost=0.723800553 true_F=0.752592487 ok=True
+PATH 1.5 cone elem cost=0.926730236 true_F=0.966643893 ok=True
+PATH 1.5 cone bogosel cost=0.926848906 true_F=0.966643893 ok=True
+PATH 1.5 cone disk cost=0.925816203 true_F=0.966643893 ok=True
+HEIGHT 3.0 radial_F=0.259365666 quad=0.259365666 upper_ref=0.259365666
+RUN 3.0 elem 25 2000 coupling=True bound_lo=0.136380371 s=19.4
+RUN 3.0 bogosel 25 2000 coupling=True bound_lo=0.138789168 s=19.4
+RUN 3.0 elem 50 4000 coupling=True bound_lo=0.141834226 s=54.1
+RUN 3.0 bogosel 50 4000 coupling=True bound_lo=0.143909764 s=50.0
+RUN 3.0 elem 100 8000 coupling=True bound_lo=0.144697715 s=484.8
+RUN 3.0 bogosel 100 8000 coupling=True bound_lo=0.146609198 s=488.4
+RUN 3.0 elem 100 8000 coupling=False bound_lo=0.095396327 s=124.6
+RUN 3.0 bogosel 100 8000 coupling=False bound_lo=0.116743747 s=120.2
+RUN 3.0 disk 100 8000 coupling=False bound_lo=0.242165216 s=140.3
+PATH 3.0 radial elem cost=0.202370578 true_F=0.259365666 ok=True
+PATH 3.0 radial bogosel cost=0.202386299 true_F=0.259365666 ok=True
+PATH 3.0 radial disk cost=0.242594317 true_F=0.259365666 ok=True
+PATH 3.0 cone elem cost=0.298577765 true_F=0.314159265 ok=True
+PATH 3.0 cone bogosel cost=0.298626982 true_F=0.314159265 ok=True
+PATH 3.0 cone disk cost=0.298302765 true_F=0.314159265 ok=True
+SUMMARY {"consistency": "ok", "per_height": {"0.7": {"elem_best": 1.3317108343772457, "bogosel_best": 1.3656118323237538, "uncoupled_elem": 1.1380261898876527, "uncoupled_bogosel": 1.2905021119887943, "disk_check": 1.5333716003611448, "radial_F": 1.5685044143645075, "upper_ref": 1.545460647, "ratio_bogosel_to_upper": 0.8836276970071265, "elem_increases_with_grid": true}, "1.0": {"elem_best": 0.890277215826924, "bogosel_best": 0.9070665841751234, "uncoupled_elem": 0.6878305468185039, "uncoupled_bogosel": 0.8059688638526021, "disk_check": 1.1442077587369306, "radial_F": 1.177519153178984, "upper_ref": 1.137729313, "ratio_bogosel_to_upper": 0.7972604501006854, "elem_increases_with_grid": true}, "1.5": {"elem_best": 0.49142851637786716, "bogosel_best": 0.49912449252270547, "uncoupled_elem": 0.3491095204688067, "uncoupled_bogosel": 0.419266268210026, "disk_check": 0.7233062456707068, "radial_F": 0.7525924869582401, "upper_ref": 0.699881606, "ratio_bogosel_to_upper": 0.7131556083825775, "elem_increases_with_grid": true}, "3.0": {"elem_best": 0.14469771549541943, "bogosel_best": 0.1466091980231747, "uncoupled_elem": 0.09539632710363055, "uncoupled_bogosel": 0.11674374700692064, "disk_check": 0.24216521613411413, "radial_F": 0.2593656660211347, "upper_ref": 0.2593656660211347, "ratio_bogosel_to_upper": 0.5652606232438957, "elem_increases_with_grid": true}}, "PFa_bogosel_M1_gt_0.95": false, "PFb_ratio_M0.7_gt_ratio_M1.5": true, "PFc_coupling_gain_M1_ge_0.02": true, "PFd_elem_increases_with_grid_all": true, "PFe_disk_within_5pct_of_radial_all": false}

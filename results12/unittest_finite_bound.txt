@@ -1,0 +1,39 @@
+test_disk_programme_approximates_newton_from_below (test_finite_bound.DynamicProgramme.test_disk_programme_approximates_newton_from_below) ... ok
+test_matches_scalar_brute_force (test_finite_bound.DynamicProgramme.test_matches_scalar_brute_force) ... ok
+test_ordering (test_finite_bound.DynamicProgramme.test_ordering) ... ok
+test_paths_of_real_bodies_cost_at_most_their_F (test_finite_bound.DynamicProgramme.test_paths_of_real_bodies_cost_at_most_their_F) ... ok
+test_quick_main_runs (test_finite_bound.DynamicProgramme.test_quick_main_runs) ... HEIGHT 1.0 radial_F=1.177519153 quad=1.177519153 upper_ref=1.137729313
+RUN 1.0 elem 10 800 coupling=True bound_lo=0.794811721 s=2.1
+RUN 1.0 bogosel 10 800 coupling=True bound_lo=0.823071784 s=1.9
+RUN 1.0 elem 20 1600 coupling=True bound_lo=0.845728119 s=8.2
+RUN 1.0 bogosel 20 1600 coupling=True bound_lo=0.867081535 s=8.0
+RUN 1.0 elem 20 1600 coupling=False bound_lo=0.678550165 s=4.1
+RUN 1.0 bogosel 20 1600 coupling=False bound_lo=0.795399260 s=4.5
+RUN 1.0 disk 20 1600 coupling=False bound_lo=1.120044527 s=4.1
+PATH 1.0 radial elem cost=1.001268828 true_F=1.177519153 ok=True
+PATH 1.0 radial bogosel cost=1.014997007 true_F=1.177519153 ok=True
+PATH 1.0 radial disk cost=1.122391537 true_F=1.177519153 ok=True
+PATH 1.0 cone elem cost=1.434065735 true_F=1.570796327 ok=True
+PATH 1.0 cone bogosel cost=1.436882526 true_F=1.570796327 ok=True
+PATH 1.0 cone disk cost=1.458951025 true_F=1.570796327 ok=True
+SUMMARY {"consistency": "ok", "per_height": {"1.0": {"elem_best": 0.8457281191431305, "bogosel_best": 0.8670815354987674, "uncoupled_elem": 0.6785501648220874, "uncoupled_bogosel": 0.7953992600350143, "disk_check": 1.1200445271738528, "radial_F": 1.177519153178984, "upper_ref": 1.137729313, "ratio_bogosel_to_upper": 0.762115843892973, "elem_increases_with_grid": true}}}
+ok
+test_tall_limit_respects_certified_record (test_finite_bound.DynamicProgramme.test_tall_limit_respects_certified_record) ... ok
+test_G_vector_matches_scalar (test_finite_bound.Integrand.test_G_vector_matches_scalar) ... ok
+test_envelope (test_finite_bound.Integrand.test_envelope) ... ok
+test_psi_convex_monotone_slope_at_most_one (test_finite_bound.Integrand.test_psi_convex_monotone_slope_at_most_one) ... ok
+test_newton_radial_values (test_finite_bound.Radial.test_newton_radial_values) ... FAIL
+test_radial_area_profile (test_finite_bound.Radial.test_radial_area_profile) ... ok
+
+======================================================================
+FAIL: test_newton_radial_values (test_finite_bound.Radial.test_newton_radial_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\busin\.mt\scratch\2026-11-29-you-are-running-public-open-0fc20703\w12\test_finite_bound.py", line 98, in test_newton_radial_values
+    self.assertGreater(fb.newton_radial(0.05)["F"], 3.0)
+AssertionError: 2.9883761002026805 not greater than 3.0
+
+----------------------------------------------------------------------
+Ran 11 tests in 117.821s
+
+FAILED (failures=1)

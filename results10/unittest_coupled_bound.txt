@@ -1,0 +1,18 @@
+test_band_matches_brute_force (test_coupled_bound.DynamicProgramme.test_band_matches_brute_force) ... ok
+test_band_width_cap_argument (test_coupled_bound.DynamicProgramme.test_band_width_cap_argument) ... ok
+test_cone_and_radial_paths_feasible_and_below_true_value (test_coupled_bound.DynamicProgramme.test_cone_and_radial_paths_feasible_and_below_true_value) ... ok
+test_grids (test_coupled_bound.DynamicProgramme.test_grids) ... ok
+test_refinement_and_ordering (test_coupled_bound.DynamicProgramme.test_refinement_and_ordering) ... ok
+test_uncoupled_reproduces_corollary_1_from_below (test_coupled_bound.DynamicProgramme.test_uncoupled_reproduces_corollary_1_from_below) ... ok
+test_cone_integrand_is_exact (test_coupled_bound.Integrand.test_cone_integrand_is_exact) ... ok
+test_convex_and_monotone (test_coupled_bound.Integrand.test_convex_and_monotone) ... ok
+test_level_sets_of_random_concave_functions (test_coupled_bound.MinkowskiLemma.test_level_sets_of_random_concave_functions)
+A(s) >= (1-l)^2 pi + l(1-l) P(t) + l^2 A(t) for s = l t (finite form of the lemma). ... ok
+test_pmax_upper_dominates_family_points (test_coupled_bound.Perimeter.test_pmax_upper_dominates_family_points) ... ok
+test_pmax_upper_dominates_inscribed_polygons (test_coupled_bound.Perimeter.test_pmax_upper_dominates_inscribed_polygons) ... ok
+test_pmax_upper_monotone_and_limits (test_coupled_bound.Perimeter.test_pmax_upper_monotone_and_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 13.899s
+
+OK

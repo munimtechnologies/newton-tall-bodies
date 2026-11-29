@@ -1,0 +1,15 @@
+RUN elem 50 4000 coupling=True constraints=True bound_lo=1.357244527 cap=False s=6.1
+RUN bogosel 50 4000 coupling=True constraints=True bound_lo=1.375775534 cap=False s=8.7
+RUN elem 100 8000 coupling=True constraints=True bound_lo=1.386785013 cap=False s=32.3
+RUN bogosel 100 8000 coupling=True constraints=True bound_lo=1.403805482 cap=False s=31.3
+RUN elem 200 16000 coupling=True constraints=True bound_lo=1.402144090 cap=False s=168.1
+RUN bogosel 200 16000 coupling=True constraints=True bound_lo=1.417908519 cap=False s=180.1
+RUN elem 100 8000 coupling=False constraints=False bound_lo=0.886057317 cap=False s=28.0
+RUN elem 100 8000 coupling=True constraints=False bound_lo=1.386785013 cap=False s=29.6
+RUN elem 100 8000 coupling=False constraints=True bound_lo=0.886057317 cap=False s=35.3
+RUN bogosel 100 8000 coupling=False constraints=False bound_lo=1.092099918 cap=False s=30.4
+PATH cone elem cost=2.973412964 feasible=True true_J=3.141592654
+PATH radial elem cost=2.105233142 feasible=True true_J=2.650718801
+PATH cone bogosel cost=2.973954990 feasible=True true_J=3.141592654
+PATH radial bogosel cost=2.105415984 feasible=True true_J=2.650718801
+SUMMARY {"consistency": "ok", "elem_coupled_best": 1.4021440895764001, "bogosel_coupled_best": 1.4179085187920013, "uncoupled_elem": 0.8860573170749044, "uncoupled_bogosel": 1.0920999182913957, "coupling_only_elem": 1.386785013280769, "constraints_only_elem": 0.8860573170749044, "elementary_closed_form": 0.9244982507377683, "P10a_elem_gt_1.0": true, "P10b_bogosel_minus_elem_ge_0.05": false, "P10c_elem_increases_with_grid": true, "P10d_bogosel_in_1.2_1.8": true}
