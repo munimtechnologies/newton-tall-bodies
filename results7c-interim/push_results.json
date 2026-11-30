@@ -1,0 +1,73 @@
+{
+ "study": "newton-tall-bodies arm 7c, pre-registered in AMENDMENT-8.md",
+ "constants": {
+  "best_so_far": 2.139803452352976,
+  "lz": 2.14022504712,
+  "record_margin": 1e-06,
+  "agree_tol": 1e-07,
+  "precision_tol": 1e-45,
+  "support_tol": 1e-12,
+  "prediction": [
+   2.13976,
+   2.13979
+  ],
+  "record_hi": "2.139803452352976302338833548242770941146289757",
+  "cert_margin": "0.000001"
+ },
+ "levels": [
+  [
+   3e-05,
+   300,
+   3000
+  ],
+  [
+   1e-05,
+   300,
+   3000
+  ],
+  [
+   1e-05,
+   400,
+   4000
+  ],
+  [
+   3e-06,
+   400,
+   4000
+  ],
+  [
+   3e-06,
+   500,
+   5000
+  ],
+  [
+   1e-06,
+   500,
+   5000
+  ],
+  [
+   null,
+   0,
+   6000
+  ]
+ ],
+ "specs": [
+  [
+   "push-s0",
+   "lz-free-s0",
+   0,
+   330
+  ],
+  [
+   "push-s1",
+   "lz-free-s1",
+   1,
+   330
+  ]
+ ],
+ "minutes_scale": 1.0,
+ "tests": null,
+ "sessions": [
+  "2026-11-29T16:05:46Z"
+ ]
+}

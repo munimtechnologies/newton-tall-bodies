@@ -1,0 +1,10 @@
+test_between_hoelder_and_true (test_inradius_note.CeilingPath.test_between_hoelder_and_true) ... ok
+test_mean_closed_form (test_inradius_note.CeilingPath.test_mean_closed_form) ... ok
+test_reference_totals (test_inradius_note.CeilingPath.test_reference_totals) ... ok
+test_random_polyhedral (test_inradius_note.ChordWithInradius.test_random_polyhedral) ... ok
+test_random_polygons (test_inradius_note.FlatContact.test_random_polygons) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 14.719s
+
+OK

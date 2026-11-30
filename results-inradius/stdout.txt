@@ -1,0 +1,12 @@
+t  relaxed  hoelder  hull_true  m  forced_mass  rest_mass
+LEVEL t=0.10 relaxed=1.019647 hoelder=0.870247 hull_true=1.556300 m=0.950832 forced_mass=0.613454 rest_mass=5.355572
+LEVEL t=0.20 relaxed=1.151355 hoelder=0.969627 hull_true=1.732443 m=0.898240 forced_mass=0.816908 rest_mass=4.837959
+LEVEL t=0.35 relaxed=1.330016 hoelder=1.153937 hull_true=1.996659 m=0.806718 forced_mass=0.955604 rest_mass=4.228024
+LEVEL t=0.50 relaxed=1.529163 hoelder=1.396263 hull_true=2.260874 m=0.691746 forced_mass=0.956061 rest_mass=3.756328
+LEVEL t=0.65 relaxed=1.797122 hoelder=1.723782 hull_true=2.525090 m=0.542481 forced_mass=0.828941 rest_mass=3.412209
+LEVEL t=0.80 relaxed=2.203398 hoelder=2.181662 hull_true=2.789305 m=0.347294 forced_mass=0.567850 rest_mass=3.202061
+LEVEL t=0.90 relaxed=2.600041 hoelder=2.596358 hull_true=2.965449 m=0.186764 forced_mass=0.315472 rest_mass=3.140280
+TOTAL N=200 relaxed_total=1.672715
+TOTAL N=400 relaxed_total=1.672712
+TOTAL N=800 relaxed_total=1.672710
+SUMMARY ceiling_relaxed_total=1.672710 hoelder_total=1.570796 (pi/2=1.570796) hull_total=2.260874 (7pi^3/96=2.260874)
