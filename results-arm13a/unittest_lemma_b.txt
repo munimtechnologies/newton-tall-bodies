@@ -1,0 +1,20 @@
+test_ceiling_cells_below_relaxed_and_truth (test_lemma_b.Cells.test_ceiling_cells_below_relaxed_and_truth) ... ok
+test_cone_cells_below_truth (test_lemma_b.Cells.test_cone_cells_below_truth) ... ok
+test_infeasible_data_give_inf (test_lemma_b.Cells.test_infeasible_data_give_inf) ... ok
+test_more_kappas_never_lower (test_lemma_b.Cells.test_more_kappas_never_lower) ... ok
+test_clamps (test_lemma_b.LawTests.test_clamps) ... ok
+test_lower_sum_refines_upward (test_lemma_b.LawTests.test_lower_sum_refines_upward) ... ok
+test_mass_mean_interior (test_lemma_b.LawTests.test_mass_mean_interior) ... ok
+test_max_mean_monotone (test_lemma_b.LawTests.test_max_mean_monotone) ... ok
+test_ceiling_reproduces_check_inradius (test_lemma_b.Levels.test_ceiling_reproduces_check_inradius) ... ok
+test_cone_level_is_exact (test_lemma_b.Levels.test_cone_level_is_exact) ... ok
+test_duality (test_lemma_b.Levels.test_duality) ... ok
+test_hull_level_between_holder_and_truth (test_lemma_b.Levels.test_hull_level_between_holder_and_truth) ... ok
+test_monotone (test_lemma_b.Monotone.test_monotone) ... ok
+test_lemma3_and_b1 (test_lemma_b.Polygons.test_lemma3_and_b1) ... ok
+test_values_and_shape (test_lemma_b.Psi.test_values_and_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 33.178s
+
+OK
