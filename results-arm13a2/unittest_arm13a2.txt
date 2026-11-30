@@ -1,0 +1,10 @@
+test_dense_is_superset (test_arm13a2.Orderings.test_dense_is_superset) ... ok
+test_dense_never_lower (test_arm13a2.Orderings.test_dense_never_lower) ... ok
+test_known_range_inside_free_range (test_arm13a2.Orderings.test_known_range_inside_free_range) ... ok
+test_small_run_is_finite_and_below_truth (test_arm13a2.Orderings.test_small_run_is_finite_and_below_truth) ... ok
+test_free_range_matches_cell_bound (test_arm13a2.SameAsLemmaB.test_free_range_matches_cell_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.804s
+
+OK
