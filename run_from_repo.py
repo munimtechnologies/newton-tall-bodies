@@ -24,7 +24,7 @@ import urllib.request
 REPO = "munimtechnologies/newton-tall-bodies"
 UA = {"User-Agent": "newton-tall-bodies-runner"}
 KEYS = ("Ran ", "OK", "FAILED", "FAIL:", "ERROR:", "AssertionError", "SUMMARY", "RUN ", "BODY ", "SPLIT",
-        "HOELDER", "LAWS ", "PATH ", "Traceback")
+        "HOELDER", "LAWS ", "PATH ", "Traceback", "F0c ")
 
 PLANS = {
     "allbodies-half": {
@@ -47,6 +47,11 @@ PLANS = {
         "need": ["PREREG-ARM13C.md", "NOTE-ARM13C.md", "arm13c_dp.py", "test_arm13c.py"],
         "steps": [("unittest_arm13c.txt", ["-m", "unittest", "-v", "test_arm13c"], True),
                   ("stdout.txt", ["arm13c_dp.py", "{out}/arm13c_out", "B"], False)]},
+    # Gate F0c of arm 12 (AMENDMENT-11.md): random non-radial bodies, then gate F0b again at the same commit.
+    "finite-random": {
+        "need": ["AMENDMENT-11.md", "test_finite_bound_random.py", "test_finite_bound_b.py", "finite_bound.py"],
+        "steps": [("unittest_finite_random.txt", ["-m", "unittest", "-v", "test_finite_bound_random"], True),
+                  ("unittest_finite_bound_b.txt", ["-m", "unittest", "-v", "test_finite_bound_b"], True)]},
 }
 
 
@@ -85,7 +90,11 @@ def main(argv):
     plan, out = PLANS[argv[1]], argv[2]
     os.makedirs(out, exist_ok=True)
     sha, data = fetch(plan["need"])
-    tmp = tempfile.mkdtemp(prefix="ntb-")
+    with tempfile.TemporaryDirectory(prefix="ntb-") as tmp:
+        return run_plan(argv[1], plan, out, sha, data, tmp)
+
+
+def run_plan(name, plan, out, sha, data, tmp):
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tf:
         tops = set(n.split("/")[0] for n in tf.getnames() if n != "pax_global_header")
         if len(tops) != 1:
@@ -103,7 +112,7 @@ def main(argv):
             if f.endswith(".py"):
                 with open(os.path.join(repo, f), "rb") as g:
                     fh.write("%s %s\n" % (hashlib.sha256(g.read()).hexdigest(), f))
-    print("COMMIT %s plan=%s python=%s" % (sha, argv[1], sys.version.split()[0]))
+    print("COMMIT %s plan=%s python=%s" % (sha, name, sys.version.split()[0]))
     sys.stdout.flush()
     env = dict(os.environ, PYTHONUNBUFFERED="1")
     codes = {}
@@ -124,7 +133,7 @@ def main(argv):
                     print(line.rstrip()[:2000])
         sys.stdout.flush()
         with open(os.path.join(out, "runner_exit_codes.json"), "w") as fh:
-            json.dump({"commit": sha, "plan": argv[1], "exit_codes": codes}, fh, indent=1)
+            json.dump({"commit": sha, "plan": name, "exit_codes": codes}, fh, indent=1)
     return 0 if all(c == 0 for c in codes.values()) else 1
 
 
