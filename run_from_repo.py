@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
+"""Run one pre-registered plan of github.com/munimtechnologies/newton-tall-bodies at the current main commit.
+
+Downloads the main tarball (public, no credentials), waits (up to 60 minutes) until every file the plan needs is
+in it, extracts it, records the commit and the sha256 of every .py file, and runs the plan's steps in the tree.
+Each step's output goes to a file in OUT_DIR; key lines are echoed to stdout. A failing step does not stop the
+next one (the pre-registrations ask for the run whether or not the tests pass).
+
+Usage: python run_from_repo.py PLAN OUT_DIR
+"""
+import hashlib
+import io
+import json
+import os
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import urllib.request
+
+REPO = "munimtechnologies/newton-tall-bodies"
+UA = {"User-Agent": "newton-tall-bodies-runner"}
+KEYS = ("Ran ", "OK", "FAILED", "FAIL:", "ERROR:", "AssertionError", "SUMMARY", "RUN ", "BODY ", "SPLIT",
+        "HOELDER", "LAWS ", "PATH ", "Traceback")
+
+PLANS = {
+    "allbodies-half": {
+        "need": ["PREREG-ALLBODIES-HALF.md", "check_allbodies_half.py", "test_allbodies_half.py"],
+        "steps": [("unittest_allbodies_half.txt", ["-m", "unittest", "-v", "test_allbodies_half"], True),
+                  ("stdout.txt", ["check_allbodies_half.py", "{out}/allbodies_half_results.json"], False)]},
+    "arm13a3": {
+        "need": ["PREREG-ARM13A3.md", "arm13a3_coupled.py", "test_arm13a3.py"],
+        "steps": [("unittest_arm13a3.txt", ["-m", "unittest", "-v", "test_arm13a3"], True),
+                  ("stdout.txt", ["arm13a3_coupled.py", "{out}/arm13a3_results.json"], False)]},
+    "arm13b": {
+        "need": ["PREREG-ARM13B.md", "arm13b_dp.py", "test_arm13b.py"],
+        "steps": [("unittest_arm13b.txt", ["-m", "unittest", "-v", "test_arm13b"], True),
+                  ("stdout.txt", ["arm13b_dp.py", "{out}/arm13b_out"], False)]},
+    "arm13c-A": {
+        "need": ["PREREG-ARM13C.md", "NOTE-ARM13C.md", "arm13c_dp.py", "test_arm13c.py"],
+        "steps": [("unittest_arm13c.txt", ["-m", "unittest", "-v", "test_arm13c"], True),
+                  ("stdout.txt", ["arm13c_dp.py", "{out}/arm13c_out", "A"], False)]},
+    "arm13c-B": {
+        "need": ["PREREG-ARM13C.md", "NOTE-ARM13C.md", "arm13c_dp.py", "test_arm13c.py"],
+        "steps": [("unittest_arm13c.txt", ["-m", "unittest", "-v", "test_arm13c"], True),
+                  ("stdout.txt", ["arm13c_dp.py", "{out}/arm13c_out", "B"], False)]},
+}
+
+
+def get(url, timeout=120):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def fetch(need, tries=13, wait_s=300):
+    """(sha, tarball bytes) of main once every needed file is present."""
+    last = None
+    for i in range(tries):
+        try:
+            sha = json.loads(get("https://api.github.com/repos/%s/commits/main" % REPO).decode())["sha"]
+            data = get("https://codeload.github.com/%s/tar.gz/%s" % (REPO, sha))
+            with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tf:
+                names = set("/".join(n.split("/")[1:]) for n in tf.getnames() if n != "pax_global_header")
+            missing = [f for f in need if f not in names]
+            if not missing:
+                return sha, data
+            last = "missing %s at %s" % (missing, sha)
+        except Exception as exc:          # network hiccup: retry
+            last = "fetch error: %r" % (exc,)
+        print("WAIT try %d: %s" % (i + 1, last))
+        sys.stdout.flush()
+        if i + 1 < tries:
+            time.sleep(wait_s)
+    raise SystemExit("GAVE UP: " + str(last))
+
+
+def main(argv):
+    if len(argv) < 3 or argv[1] not in PLANS:
+        print("usage: run_from_repo.py PLAN OUT_DIR; plans: %s" % ", ".join(sorted(PLANS)))
+        return 2
+    plan, out = PLANS[argv[1]], argv[2]
+    os.makedirs(out, exist_ok=True)
+    sha, data = fetch(plan["need"])
+    tmp = tempfile.mkdtemp(prefix="ntb-")
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tf:
+        tops = set(n.split("/")[0] for n in tf.getnames() if n != "pax_global_header")
+        if len(tops) != 1:
+            raise SystemExit("unexpected tarball layout: %s" % sorted(tops)[:5])
+        top = tops.pop()
+        if hasattr(tarfile, "data_filter"):
+            tf.extractall(tmp, filter="data")
+        else:
+            tf.extractall(tmp)
+    repo = os.path.join(tmp, top)
+    with open(os.path.join(out, "COMMIT.txt"), "w") as fh:
+        fh.write(sha + "\n")
+    with open(os.path.join(out, "sha256.txt"), "w") as fh:
+        for f in sorted(os.listdir(repo)):
+            if f.endswith(".py"):
+                with open(os.path.join(repo, f), "rb") as g:
+                    fh.write("%s %s\n" % (hashlib.sha256(g.read()).hexdigest(), f))
+    print("COMMIT %s plan=%s python=%s" % (sha, argv[1], sys.version.split()[0]))
+    sys.stdout.flush()
+    env = dict(os.environ, PYTHONUNBUFFERED="1")
+    codes = {}
+    for fname, args, merge in plan["steps"]:
+        args = [a.replace("{out}", out) for a in args]
+        t0 = time.time()
+        with open(os.path.join(out, fname), "w") as fo:
+            if merge:
+                rc = subprocess.call([sys.executable] + args, cwd=repo, env=env, stdout=fo, stderr=subprocess.STDOUT)
+            else:
+                with open(os.path.join(out, fname[:-4] + "_stderr.txt"), "w") as fe:
+                    rc = subprocess.call([sys.executable] + args, cwd=repo, env=env, stdout=fo, stderr=fe)
+        codes[fname] = rc
+        print("STEP %s exit=%d seconds=%.0f" % (" ".join(args), rc, time.time() - t0))
+        with open(os.path.join(out, fname)) as fh:
+            for line in fh:
+                if line.startswith(KEYS) or " ... FAIL" in line or " ... ERROR" in line:
+                    print(line.rstrip()[:2000])
+        sys.stdout.flush()
+        with open(os.path.join(out, "runner_exit_codes.json"), "w") as fh:
+            json.dump({"commit": sha, "plan": argv[1], "exit_codes": codes}, fh, indent=1)
+    return 0 if all(c == 0 for c in codes.values()) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
