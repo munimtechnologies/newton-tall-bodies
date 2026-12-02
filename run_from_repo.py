@@ -33,6 +33,7 @@ SPLIT_NEED = ["PREREG-COUPLED-SPLIT.md", "coupled_split.py", "test_coupled_split
               "test_coupled_bound.py"]
 S13_NEED = ["PREREG-ARM13S.md", "NOTE-ARM13S-SPLIT.md", "arm13s_split.py", "test_arm13s.py", "arm13b_dp.py",
             "arm13c_dp.py", "lemma_b.py"]
+VERIFY_NEED = ["PREREG-FLOOR-VERIFY.md", "floor_verify.py", "test_floor_verify.py", "coupled_bound.py"]
 
 
 def _finer(plan):
@@ -108,6 +109,12 @@ PLANS = {
         "need": S13_NEED,
         "steps": [("unittest_arm13s.txt", ["-m", "unittest", "-v", "test_arm13s"], True),
                   ("stdout_13c_B.txt", ["arm13s_split.py", "{out}/s_out", "13c", "B"], False)]},
+    # Arm 10v (PREREG-FLOOR-VERIFY.md): the published floor re-evaluated with directed rounding by a second
+    # programme; gate V0 runs its tests at the same commit, then plan V.
+    "floor-verify": {
+        "need": VERIFY_NEED,
+        "steps": [("unittest_floor_verify.txt", ["-m", "unittest", "-v", "test_floor_verify"], True),
+                  ("stdout.txt", ["floor_verify.py", "{out}/verify_out", "V"], False)]},
 }
 
 

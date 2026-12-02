@@ -4,7 +4,7 @@ title: "newton-tall-bodies: certified upper bounds and lower bounds for Newton's
 abstract: >-
   Code and pre-registered numerical studies of Newton's 1687 problem of least resistance among
   convex bodies, aimed at tall bodies and the infinite-height limit of Lokutsievskiy, Wachsmuth
-  and Zelikin. Two-sided bracket for every admissible body (version 0.9.0):
+  and Zelikin. Two-sided bracket for every admissible body (version 0.9.0 and later):
   1.442 <= min J_inf <= 2.13980345235297630. Upper bound: explicit convex bodies (the hull of the
   unit disk and finitely many points) below the best published value 2.140225047120
   (Lokutsievskiy-Zelikin), with a rigorous certificate (arm 8, GRADE-RUN8.md): exact integer
@@ -14,17 +14,19 @@ abstract: >-
   P <= t(-A') + 2A between neighbouring level sets, evaluated by a dynamic programme with a stated
   rounding margin). Arm 10 gave 1.402 elementary and 1.417 assuming Bogosel's Theorem 6; arm 10b
   (PREREG-COUPLED-FINE.md, GRADE-COUPLED-FINE-B.md) re-evaluated the same theorem on finer area
-  grids and raised these to 1.426 elementary and 1.442 assuming Bogosel's Theorem 6. Arm 10d
-  (PREREG-COUPLED-FINER.md, pre-registered, not yet run) goes to grids of 800 heights and 256,000
-  area cells and tests an error model that puts the method's own limit near 1.467.
-  NOTE-ARM10-CEILING.md shows the coupled method cannot pass pi/2. Arms 13a-13c (NOTE-ARM13*.md,
-  PREREG-ARM13*.md) build a three-dimensional programme that adds the inradius of each level set,
-  aimed at a floor above pi/2; ERRATUM-INRADIUS-SCOPE.md and NOTE-ALLBODIES-HALF.md limit its
-  inradius lemmas to what holds for every body. Arm 12 (FINITE-BOUND.md, finite_bound.py) gives
-  lower bounds for the classical finite-height problem, min of int 1/(1+|grad u|^2) over concave u
-  with 0 <= u <= M, gated on a random non-radial body test (AMENDMENT-11.md). Also included: a
-  sharp 1/sqrt(3) ridge-length threshold for a junction modification. Made with AI agents working
-  in the name of MV2 (Munim, Inc.); no human expert has reviewed it yet.
+  grids and raised these to 1.426 elementary and 1.442 assuming Bogosel's Theorem 6. Arm 10v
+  (PREREG-FLOOR-VERIFY.md, floor_verify.py, pre-registered, not yet run) re-checks these two floors
+  with a second, separately written programme in which every floating-point step is rounded in the
+  safe direction. Arm 10d (PREREG-COUPLED-FINER.md, pre-registered, not yet run) goes to grids of
+  800 heights and 256,000 area cells and tests an error model that puts the method's own limit near
+  1.467. NOTE-ARM10-CEILING.md shows the coupled method cannot pass pi/2. Arms 13a-13c
+  (NOTE-ARM13*.md, PREREG-ARM13*.md) build a three-dimensional programme that adds the inradius of
+  each level set, aimed at a floor above pi/2; ERRATUM-INRADIUS-SCOPE.md and NOTE-ALLBODIES-HALF.md
+  limit its inradius lemmas to what holds for every body. Arm 12 (FINITE-BOUND.md, finite_bound.py)
+  gives lower bounds for the classical finite-height problem, min of int 1/(1+|grad u|^2) over
+  concave u with 0 <= u <= M, gated on a random non-radial body test (AMENDMENT-11.md). Also
+  included: a sharp 1/sqrt(3) ridge-length threshold for a junction modification. Made with AI
+  agents working in the name of MV2 (Munim, Inc.); no human expert has reviewed it yet.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
@@ -40,6 +42,7 @@ keywords:
   - coarea formula
   - dynamic programming
   - discretisation error
+  - directed rounding
   - support function
   - inradius
   - rigidity
@@ -51,4 +54,4 @@ license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
 date-released: "2026-12-02"
-version: "0.9.0"
+version: "0.9.1"
