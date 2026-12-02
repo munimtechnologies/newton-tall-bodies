@@ -1,0 +1,39 @@
+LAWS A built seconds=20
+STEP k=0 g_seconds=0.0 need=1 states_finite=936 min=0.000000000
+STEP k=1 g_seconds=0.2 need=13 states_finite=6655 min=0.000000000
+STEP k=2 g_seconds=0.8 need=49 states_finite=19572 min=0.000000000
+STEP k=3 g_seconds=2.2 need=106 states_finite=39584 min=0.000000000
+STEP k=4 g_seconds=5.3 need=172 states_finite=69986 min=0.000000000
+STEP k=5 g_seconds=10.0 need=256 states_finite=109485 min=0.000000000
+STEP k=6 g_seconds=14.3 need=349 states_finite=162822 min=0.000000000
+STEP k=7 g_seconds=25.7 need=462 states_finite=236505 min=0.000000000
+STEP k=8 g_seconds=37.8 need=605 states_finite=332683 min=0.000000000
+STEP k=9 g_seconds=56.9 need=773 states_finite=465685 min=0.000000000
+STEP k=10 g_seconds=321.9 need=987 states_finite=644138 min=0.000000000
+STEP k=11 g_seconds=1237.5 need=1249 states_finite=1514 min=1.141786935
+BODY A cone feasible=True charge=2.377982721 truth=3.141592654 max_cell_excess=-1.150e-02
+BODY A hull feasible=True charge=1.326414215 truth=2.260874341 max_cell_excess=-5.917e-02
+BODY A radial feasible=True charge=1.700052409 truth=2.650718801 max_cell_excess=-2.663e-02
+RUN A N=12 R=144 nA=768 nAc=48 nP=48 n_sub=3 nq=40 floor=1.141786933 seconds=1973
+LAWS B built seconds=39
+STEP k=0 g_seconds=0.2 need=1 states_finite=709 min=0.000000000
+STEP k=1 g_seconds=0.2 need=13 states_finite=4951 min=0.000000000
+STEP k=2 g_seconds=1.5 need=48 states_finite=13654 min=0.000000000
+STEP k=3 g_seconds=1.6 need=98 states_finite=27621 min=0.000000000
+STEP k=4 g_seconds=3.4 need=160 states_finite=47338 min=0.000000000
+STEP k=5 g_seconds=6.0 need=228 states_finite=73856 min=0.000000000
+STEP k=6 g_seconds=156.5 need=310 states_finite=106347 min=0.000000000
+STEP k=7 g_seconds=20.2 need=394 states_finite=148541 min=0.000000000
+STEP k=8 g_seconds=104.3 need=496 states_finite=200896 min=0.000000000
+STEP k=9 g_seconds=55.7 need=613 states_finite=268779 min=0.000000000
+STEP k=10 g_seconds=92.4 need=755 states_finite=350250 min=0.000000000
+STEP k=11 g_seconds=114.3 need=909 states_finite=453582 min=0.000000000
+STEP k=12 g_seconds=228.3 need=1095 states_finite=583999 min=0.000000000
+STEP k=13 g_seconds=556.6 need=1312 states_finite=750906 min=0.000000000
+STEP k=14 g_seconds=2383.5 need=1573 states_finite=940934 min=0.000000000
+STEP k=15 g_seconds=1490.8 need=1840 states_finite=2105 min=1.178402137
+BODY B cone feasible=True charge=2.484988948 truth=3.141592654 max_cell_excess=-8.461e-03
+BODY B hull feasible=True charge=1.388228973 truth=2.260874341 max_cell_excess=-3.928e-02
+BODY B radial feasible=True charge=1.761326183 truth=2.650718801 max_cell_excess=-1.997e-02
+RUN B N=16 R=192 nA=768 nAc=48 nP=64 n_sub=3 nq=40 floor=1.178402135 seconds=5532
+SUMMARY {"floors": {"A": 1.1417869331911705, "B": 1.1784021347570717}, "gates": {"K1_A_bodies_feasible_and_cells_below_truth": true, "K1_B_bodies_feasible_and_cells_below_truth": true, "K2_A_floor_below_body_charges_and_record": true, "K2_B_floor_below_body_charges_and_record": true}, "old_floor": 1.4179, "pi_over_2": 1.5707963267948966, "predictions": {"P13b_1_A_floor_in_1_00_1_40": true, "P13b_2_B_above_A": true, "P13b_3_A_floor_below_1_4179": true, "P13b_4_B_floor_below_pi_over_2": true}}

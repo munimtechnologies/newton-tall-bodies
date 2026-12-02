@@ -30,6 +30,8 @@ FINE_NEED = ["PREREG-COUPLED-FINE.md", "coupled_fine.py", "test_coupled_fine.py"
              "test_coupled_bound.py"]
 SPLIT_NEED = ["PREREG-COUPLED-SPLIT.md", "coupled_split.py", "test_coupled_split.py", "coupled_bound.py",
               "test_coupled_bound.py"]
+S13_NEED = ["PREREG-ARM13S.md", "NOTE-ARM13S-SPLIT.md", "arm13s_split.py", "test_arm13s.py", "arm13b_dp.py",
+            "arm13c_dp.py", "lemma_b.py"]
 
 PLANS = {
     "allbodies-half": {
@@ -81,6 +83,17 @@ PLANS = {
         "steps": [("unittest_coupled_split.txt", ["-m", "unittest", "-v", "test_coupled_split"], True),
                   ("unittest_coupled_bound.txt", ["-m", "unittest", "-v", "test_coupled_bound"], True),
                   ("stdout.txt", ["coupled_split.py", "{out}/split_out", "D"], False)]},
+    # Arm 13s (PREREG-ARM13S.md): Lemma 8, the node-split charge, in the 3D programmes. Plan A: gate M0, then 13b A
+    # (gate M3 reproduces the graded pilot value) and 13c A; plan B: gate M0, then 13c B.
+    "arm13s-A": {
+        "need": S13_NEED,
+        "steps": [("unittest_arm13s.txt", ["-m", "unittest", "-v", "test_arm13s"], True),
+                  ("stdout_13b_A.txt", ["arm13s_split.py", "{out}/s_out", "13b", "A"], False),
+                  ("stdout_13c_A.txt", ["arm13s_split.py", "{out}/s_out", "13c", "A"], False)]},
+    "arm13s-B": {
+        "need": S13_NEED,
+        "steps": [("unittest_arm13s.txt", ["-m", "unittest", "-v", "test_arm13s"], True),
+                  ("stdout_13c_B.txt", ["arm13s_split.py", "{out}/s_out", "13c", "B"], False)]},
 }
 
 

@@ -1,0 +1,13 @@
+test_grid_consistency (test_arm13b.TestCellCharge.test_grid_consistency) ... ok
+test_vectorised_matches_scalar_reference (test_arm13b.TestCellCharge.test_vectorised_matches_scalar_reference) ... ok
+test_bruteforce_tiny (test_arm13b.TestProgramme.test_bruteforce_tiny)
+The vectorised programme equals an explicit enumeration of every admitted index path (full tables). ... ok
+test_known_bodies_quick (test_arm13b.TestProgramme.test_known_bodies_quick)
+Cone, hull (ceiling path) and radial optimum: feasible, every cell charge <= true cell drag, and the ... ok
+test_random_concave_profiles (test_arm13b.TestSlopeLemma.test_random_concave_profiles)
+Lemma S: along the index path of any concave nonincreasing rho with rho(0) = 1 and rho >= 1 - t, every ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.173s
+
+OK
