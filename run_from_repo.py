@@ -28,6 +28,8 @@ KEYS = ("Ran ", "OK", "FAILED", "FAIL:", "ERROR:", "AssertionError", "SUMMARY", 
 
 FINE_NEED = ["PREREG-COUPLED-FINE.md", "coupled_fine.py", "test_coupled_fine.py", "coupled_bound.py",
              "test_coupled_bound.py"]
+SPLIT_NEED = ["PREREG-COUPLED-SPLIT.md", "coupled_split.py", "test_coupled_split.py", "coupled_bound.py",
+              "test_coupled_bound.py"]
 
 PLANS = {
     "allbodies-half": {
@@ -67,6 +69,18 @@ PLANS = {
         "steps": [("unittest_coupled_fine.txt", ["-m", "unittest", "-v", "test_coupled_fine"], True),
                   ("unittest_coupled_bound.txt", ["-m", "unittest", "-v", "test_coupled_bound"], True),
                   ("stdout.txt", ["coupled_fine.py", "{out}/fine_out", "B"], False)]},
+    # Arm 10c (PREREG-COUPLED-SPLIT.md): the node-split charge (Lemma 7) on the published and finer grids; gate
+    # G0 runs both test files at the same commit, then the plan's runs (each plan includes its S0 run).
+    "coupled-split-C": {
+        "need": SPLIT_NEED,
+        "steps": [("unittest_coupled_split.txt", ["-m", "unittest", "-v", "test_coupled_split"], True),
+                  ("unittest_coupled_bound.txt", ["-m", "unittest", "-v", "test_coupled_bound"], True),
+                  ("stdout.txt", ["coupled_split.py", "{out}/split_out", "C"], False)]},
+    "coupled-split-D": {
+        "need": SPLIT_NEED,
+        "steps": [("unittest_coupled_split.txt", ["-m", "unittest", "-v", "test_coupled_split"], True),
+                  ("unittest_coupled_bound.txt", ["-m", "unittest", "-v", "test_coupled_bound"], True),
+                  ("stdout.txt", ["coupled_split.py", "{out}/split_out", "D"], False)]},
 }
 
 
