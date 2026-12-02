@@ -1,8 +1,9 @@
 % Draft manuscript. Text CC BY 4.0. Code referred to: Apache-2.0,
 % https://github.com/munimtechnologies/newton-tall-bodies
-% Status: DRAFT 1 (2026-12-02). Not submitted anywhere. Written by AI agents working in the
+% Status: DRAFT 2 (2026-12-02). Not submitted anywhere. Written by AI agents working in the
 % name of MV2 of Munim, Inc.; no human expert has checked it. Authorship and any submission are
 % to be settled by Munim, Inc. before anything is sent to a preprint server or journal.
+% Changes from draft 1 are listed in paper/REVIEW-DRAFT1.md.
 \documentclass[11pt]{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
@@ -24,12 +25,12 @@
 minimal resistance in the limit of infinite height}
 
 \author{Munim, Inc.}
-\thanks{DRAFT 1, 2 December 2026. Authorship to be settled before any submission. The arguments,
+\thanks{DRAFT 2, 2 December 2026. Authorship to be settled before any submission. The arguments,
 code and numerical runs were produced by AI agents working in the name of MV2 of Munim, Inc. and
 have not yet been checked by a human expert. Repository, data and pre-registrations:
 \url{https://github.com/munimtechnologies/newton-tall-bodies}.}
 
-\date{2 December 2026 (draft)}
+\date{2 December 2026 (draft 2)}
 
 \begin{abstract}
 Lokutsievskiy, Wachsmuth and Zelikin showed that, as the height of the body tends to infinity,
@@ -95,8 +96,8 @@ In particular $\min\Jinf<2.140225047120-4.2\cdot10^{-4}$.
 \end{theorem}
 
 \begin{theorem}[lower bounds]\label{thm:lower}
-Every admissible $u$ satisfies $\Jinf(u)\ge 1.426$. If Bogosel's description of $\Pmax$
-\cite[Theorem~6]{Bogosel} is used, every admissible $u$ satisfies $\Jinf(u)\ge 1.442$.
+Every admissible $u$ satisfies $\Jinf(u)\ge 1.426$. If Bogosel's description of the maximisers
+of perimeter \cite[Theorem~6]{Bogosel} is used, every admissible $u$ satisfies $\Jinf(u)\ge 1.442$.
 \end{theorem}
 
 Theorem~\ref{thm:lower} is computer-assisted. The analytic part (Theorem~\ref{thm:coupled}) reduces
@@ -118,8 +119,8 @@ a centred disk in place of $\Pmax$ it returns $27\pi/32$.
 \end{proposition}
 
 \begin{proposition}[ceiling]\label{prop:ceiling}
-The lower bound of Theorem~\ref{thm:coupled} never exceeds $\pi/2$, for any choice of perimeter
-bound $U\ge\Pmax$ that is at most $\min(4+2a,2\pi)$.
+For every choice of perimeter bound $U\ge\Pmax$, the lower bound of Theorem~\ref{thm:coupled}, and
+the value of each finite problem of Lemma~\ref{lem:discrete}, is at most $\pi/2$.
 \end{proposition}
 
 So the method of Theorem~\ref{thm:lower} is limited to $[1.442,\pi/2]$, and a fit of its values on
@@ -136,8 +137,8 @@ $\sup u=1$. For $t\in(0,1)$ put $K_t=\{u>t\}$, an open convex nonempty subset of
 \[
   A(t)=|K_t|,\qquad P(t)=\Per(K_t),\qquad L(t)=\mathcal{H}^1(\{u=t\}).
 \]
-For $t<1$ the closed set $\{u\ge t\}$ is the closure of $K_t$ (concavity), so the level line
-$\{u=t\}$ lies in $\partial K_t$ and $L(t)\le P(t)$.
+For $t<1$ the set $\{u\ge t\}$ is the closure of $K_t$ relative to $\D$ (concavity), so the level
+line $\{u=t\}$ lies in $\partial K_t$ and $L(t)\le P(t)$.
 
 \begin{lemma}\label{lem:coarea}
 $A$ is absolutely continuous on $[0,1]$ with $A(0)=\pi$, $A(1)=0$, and for almost every $t$
@@ -150,8 +151,10 @@ $A$ is absolutely continuous on $[0,1]$ with $A(0)=\pi$, $A(1)=0$, and for almos
 \begin{proof}
 Concave functions are locally Lipschitz, so the coarea formula applies on compact subsets of $\D$
 and, by monotone convergence, on $\D$. Apply it to $|\nabla u|^{-1}\mathbf 1_{\{u>t\}}$ and to
-$|\nabla u|^{-3}$; the set $\{\nabla u=0\}$ is null. $A(0)=\pi$ because a set $\{u=0\}$ of
-positive measure would carry $\nabla u=0$, and $A(1)=0$ because $u\le1$.
+$|\nabla u|^{-3}$; the set $\{\nabla u=0\}$ is null. The first gives
+$A(t)=\int_t^1\int_{\{u=s\}}|\nabla u|^{-1}\,d\mathcal H^1\,ds$ with a finite integrand in
+$L^1(0,1)$ (its integral is $|\D|$), hence absolute continuity. $A(0)=\pi$ because a set $\{u=0\}$
+of positive measure would carry $\nabla u=0$, and $A(1)=0$ because $u\le1$.
 \end{proof}
 
 \begin{lemma}[H\"older on level lines]\label{lem:holder}
@@ -165,6 +168,18 @@ $g=|\nabla u|$.
 \end{proof}
 
 \section{Perimeter bounds}
+
+\begin{lemma}[monotonicity]\label{lem:mono}
+$\Pmax$ is nondecreasing on $[0,\pi]$.
+\end{lemma}
+
+\begin{proof}
+Let $K\subseteq\overline\D$ be convex with area $a$ and let $a<a'\le\pi$. For $\mu\in[0,1]$ the set
+$K_\mu=(1-\mu)K+\mu\overline\D$ is convex, lies in $\overline\D$, and contains $K$ (each $x\in K$ is
+$(1-\mu)x+\mu x$ with $x\in\overline\D$). Its area is continuous in $\mu$ and runs from $a$ to
+$\pi$, so some $K_\mu$ has area $a'$. Perimeter is monotone under inclusion of convex sets, so
+$\Pmax(a')\ge\Per(K_\mu)\ge\Per(K)$. Take the supremum over $K$.
+\end{proof}
 
 \begin{lemma}[elementary perimeter bound]\label{lem:Q}
 If $K$ is a convex subset of $\overline{\D}$ with area $a$, then $\Per(K)\le Q(a):=\min(4+2a,2\pi)$.
@@ -188,10 +203,12 @@ $1.128>1.069$). For $a\ge\pi-2$, $4+2a\ge2\pi$.
 Bogosel \cite[Theorem~6]{Bogosel} shows that for $a\in(0,\pi)$ the maximiser of perimeter among
 convex subsets of $\overline\D$ with area $a$ is a polygon inscribed in the circle with $m$ sides,
 where $(m-1)\sin\frac{2\pi}{m-1}<2a\le m\sin\frac{2\pi}{m}$, with central angles
-$\theta_1\le\theta_2=\dots=\theta_m$. Along each family, area and perimeter increase together, the
-regular $m$-gon ends one family and starts the next, $\Pmax$ is continuous and nondecreasing, and
-$\Pmax(a)=4+a-a^2/8+O(a^3)$ as $a\to0$. We use $\Pmax$ only through upper bounds that are evaluated
-on a finite grid of areas, nudged upward, and replaced by $2\pi$ beyond the regular $4000$-gon.
+$\theta_1\le\theta_2=\dots=\theta_m$; one checks $\Pmax(a)=4+a-a^2/8+O(a^3)$ as $a\to0$ (thin
+isosceles triangles). We use this theorem only as follows: at each grid area $a_j$ we locate, by
+bisection, a polygon of the family that has area $a'\ge a_j(1+10^{-12})$; by the theorem its
+perimeter is $\Pmax(a')$, which is at least $\Pmax(a_j)$ by Lemma~\ref{lem:mono}. The value is
+nudged upward and replaced by $2\pi$ beyond the regular $4000$-gon. Nothing else about the shape of
+the families (for instance monotonicity of perimeter along a family) is needed.
 \end{remark}
 
 \section{The uncoupled bound}
@@ -262,32 +279,35 @@ $(1-\mu)K_s+\mu x_*\subseteq K_t$, so $A(t)\ge(1-\mu)^2A(s)$; let $\varepsilon\t
 \end{proof}
 
 \begin{theorem}\label{thm:coupled}
-Let $U$ be nondecreasing with $U\ge\Pmax$. For every admissible $u$ with $\sup u=1$,
+For every admissible $u$ with $\sup u=1$,
 \[
   \Jinf(u)\ \ge\ \int_0^1\Lambda\big(t,A(t),-A'(t)\big)\,dt,\qquad
-  \Lambda(t,a,w)=\frac{w^3}{\min\big(U(a),\,tw+2a\big)^2},
+  \Lambda(t,a,w)=\frac{w^3}{\min\big(\Pmax(a),\,tw+2a\big)^2},
 \]
 where $A$ is absolutely continuous, decreasing from $A(0)=\pi$ to $A(1)=0$, and satisfies
 Lemma~\ref{lem:path}.
 \end{theorem}
 
 \begin{proof}
-Lemmas~\ref{lem:coarea} and \ref{lem:holder}, $L\le P\le U(A)$ and \eqref{eq:4c}.
+Lemmas~\ref{lem:coarea} and \ref{lem:holder}, $L\le P\le\Pmax(A)$ and \eqref{eq:4c}.
 \end{proof}
 
-For fixed $(t,a)$, $\Lambda$ is the maximum of $w^3/U(a)^2$ and $w^3/(tw+2a)^2$, and the second has
-second derivative $24a^2w/(tw+2a)^4\ge0$; so $\Lambda$ is convex and nondecreasing in $w$, and it
-is nonincreasing in $t$ and in $a$.
+For fixed $(t,a)$, $\Lambda$ is the maximum of $w^3/\Pmax(a)^2$ and $w^3/(tw+2a)^2$, and the second
+has second derivative $24a^2w/(tw+2a)^4\ge0$; so $\Lambda$ is convex and nondecreasing in $w$. It is
+nonincreasing in $t$, and, by Lemma~\ref{lem:mono}, nonincreasing in $a$. The same holds with
+$\Pmax$ replaced by any \emph{nondecreasing} $U\ge\Pmax$, such as $Q$; in the finite problem below
+only the values of an upper bound at grid points enter, and those need not be monotone.
 
 \section{A finite problem and its evaluation}\label{sec:numerics}
 
 \begin{lemma}\label{lem:discrete}
-Let $0=t_0<\dots<t_N=1$ and $0=a_0<\dots<a_M$ with $a_{M-1}<\pi<a_M$, and $a_{-1}:=0$. For an
-area profile $A$ as in Theorem~\ref{thm:coupled} let $j_i$ be the least index with $a_{j_i}\ge
-A(t_i)$; then $j_0=M$, $j_N=0$ and $j_{i+1}\le j_i$. With $\Delta_i=t_{i+1}-t_i$, $j=j_i$, $k=j_{i+1}$,
+Let $0=t_0<\dots<t_N=1$ and $0=a_0<\dots<a_M$ with $a_{M-1}<\pi\le a_M$, and $a_{-1}:=0$. Let
+$U_0,\dots,U_M$ be any numbers with $U_j\ge\Pmax(\min(a_j,\pi))$. For an area profile $A$ as in
+Theorem~\ref{thm:coupled} let $j_i$ be the least index with $a_{j_i}\ge A(t_i)$; then $j_0=M$,
+$j_N=0$ and $j_{i+1}\le j_i$. With $\Delta_i=t_{i+1}-t_i$, $j=j_i$, $k=j_{i+1}$,
 \[
   \int_{t_i}^{t_{i+1}}\Lambda\,dt\ \ge\ c_i(j,k):=\Delta_i\,\varphi_{ij}\Big(\frac{\max(0,a_{j-1}-a_k)}{\Delta_i}\Big),
-  \qquad \varphi_{ij}(w)=\frac{w^3}{\min(U(a_j),t_{i+1}w+2a_j)^2},
+  \qquad \varphi_{ij}(w)=\frac{w^3}{\min(U_j,t_{i+1}w+2a_j)^2},
 \]
 and the index path satisfies, for $i\ge1$,
 $(\sqrt\pi-\sqrt{a_j})/t_i\le(\sqrt\pi-\sqrt{a_{k-1}})/t_{i+1}$, and, for all $i$,
@@ -296,13 +316,21 @@ $\sum_ic_i(j_i,j_{i+1})$ over monotone index paths from $M$ to $0$ that satisfy 
 \end{lemma}
 
 \begin{proof}
-On the cell, $A(t)\le A(t_i)\le a_j$ and $t\le t_{i+1}$, so $\Lambda(t,A(t),w)\ge\varphi_{ij}(w)$ by
-monotonicity. Jensen's inequality for the convex $\varphi_{ij}$ gives
+If $j=0$ then $k=0$ and $c_i=0$, so let $j\ge1$. On the cell, $A(t)\le A(t_i)\le a_j$ and
+$t\le t_{i+1}$, so $P(t)\le\Pmax(A(t))\le\Pmax(\min(a_j,\pi))\le U_j$ by Lemma~\ref{lem:mono} and
+$tw+2A(t)\le t_{i+1}w+2a_j$; hence $\Lambda(t,A(t),w)\ge\varphi_{ij}(w)$. Jensen's inequality for
+the convex $\varphi_{ij}$ gives
 $\int\varphi_{ij}(-A')\ge\Delta_i\varphi_{ij}\big((A(t_i)-A(t_{i+1}))/\Delta_i\big)$, and
 $A(t_i)>a_{j-1}$, $A(t_{i+1})\le a_k$ with $\varphi_{ij}$ nondecreasing. The two conditions are
 Lemma~\ref{lem:path} at $t_i$ and $t_{i+1}$, weakened using $a_{j-1}<A(t_i)\le a_j$ and
-$a_{k-1}<A(t_{i+1})\le a_k$ (for $k=0$ read $\sqrt{a_{-1}}=0$; the inequality still holds).
+$a_{k-1}<A(t_{i+1})\le a_k$ (for $k=0$ read $\sqrt{a_{-1}}=0$; the inequality still holds, and for
+$t_{i+1}=1$ the second condition is $a_k\ge0$).
 \end{proof}
+
+Strictly, Lemma~\ref{lem:discrete} is used with $\Lambda$ built from $\Pmax$; the numbers $U_j$ are
+whatever the programme computes at the grid points, and the only property needed is
+$U_j\ge\Pmax(\min(a_j,\pi))$. In particular a perimeter table whose computed entries are not
+exactly monotone in $j$ (as can happen with bisection in floating point) is still valid.
 
 \begin{remark}[a grid effect]
 A step with $j-k=1$ is charged nothing, so along any path the charged drops add up to about
@@ -312,23 +340,23 @@ why the values in Table~\ref{tab:values} increase substantially with $M$ at fixe
 \end{remark}
 
 \subsection*{Evaluation}
-We use $t_i=i/N$ and $a_j=j\,\bar a/M$, where $\bar a$ is the double next above the double nearest
-$\pi$ (so $\bar a>\pi$). A transition whose charged drop would make its cost exceed a cap $C$ is
-left out and every value is replaced by its minimum with $C$; since the minimum is below $\pi/2<C$
-(Proposition~\ref{prop:ceiling}), this can only lower the result and does not change it when the
-cap is not hit. Perimeter bounds are nudged up by a relative $10^{-12}$, the Bogosel polygon is
-located at an area at least $a(1+10^{-12})$, feasibility tests are loosened by a relative $10^{-9}$,
-and the reported value is the computed minimum times $1-10^{-9}$. Each $c_i$ takes about twelve
-correctly rounded operations on positive numbers and a path has at most $400$ terms, so the
-computed minimum is within a relative $10^{-12}$ of the exact minimum of the finite problem; the
-margin $10^{-9}$ covers this with room to spare. This is a written error bound, not interval
-arithmetic.
+We use $t_i=i/N$ and $a_j=j\,\bar a/M$ with $a_M$ set to $\bar a$ exactly, where $\bar a$ is the
+double next above the double nearest $\pi$ (so $\bar a>\pi$). A transition whose charged drop would
+make its cost exceed a cap $C$ is left out and every value is replaced by its minimum with $C$;
+since the minimum is below $\pi/2<C$ (Proposition~\ref{prop:ceiling}), this can only lower the
+result and does not change it when the cap is not hit. Perimeter bounds are nudged up by a relative
+$10^{-12}$, the Bogosel polygon is located at an area at least $a(1+10^{-12})$, feasibility tests
+are loosened by a relative $10^{-9}$ (which only enlarges the set of paths), and the reported value
+is the computed minimum times $1-10^{-9}$. Each $c_i$ takes about twelve correctly rounded
+operations on positive numbers and a path has at most $400$ terms, so the computed minimum is within
+a relative $10^{-12}$ of the exact minimum of the finite problem; the margin $10^{-9}$ covers this
+with room to spare. This is a written error bound, not interval arithmetic.
 
 The fast programme used for the finer grids was tested against an exact brute force on small grids,
-against the original, separately written programme in eight settings, against closed forms on the cone and the radial optimum, and by
-recomputing the cost of its own optimal path. Every run also checks that the index paths of the
-cone, the radial optimum and the ceiling profile of Proposition~\ref{prop:ceiling} are feasible and
-cost no more than those bodies' values.
+against the original, separately written programme in eight settings, against closed forms on the
+cone and the radial optimum, and by recomputing the cost of its own optimal path. Every run also
+checks that the index paths of the cone, the radial optimum and the ceiling profile of
+Proposition~\ref{prop:ceiling} are feasible and cost no more than those bodies' values.
 
 \begin{table}[t]
 \centering
@@ -352,8 +380,8 @@ truncated. Source: repository files \texttt{results10/stdout.txt} and
 
 \begin{proof}[Proof of Theorem~\ref{thm:lower}]
 Theorem~\ref{thm:coupled} and Lemma~\ref{lem:discrete} with the two bold rows of
-Table~\ref{tab:values}, rounded down; the first uses only Lemma~\ref{lem:Q}, the second uses
-Remark~\ref{rem:bogosel}.
+Table~\ref{tab:values}, rounded down; the $Q$ row uses only Lemmas~\ref{lem:mono} and \ref{lem:Q}
+($U_j=Q(a_j)$ nudged up), the Bogosel row uses Remark~\ref{rem:bogosel} as well.
 \end{proof}
 
 \begin{remark}[verification in progress]\label{rem:verify}
@@ -377,10 +405,11 @@ $\pi(1-t)$ then a direct computation gives
 \[
   2\pi(1-s)+4s-\pi(2-t)=(4-\pi)s^2\ \ge\ 0 .
 \]
-As $s$ runs over $[0,1]$ the area runs over $[0,\pi]$. Hence for any $U$ with $\Pmax\le U$ the
+As $s$ runs over $[0,1]$ the area runs over $[0,\pi]$. Hence for any $U\ge\Pmax$ the
 integrand along this profile is $\pi^3/(\pi(2-t))^2=\pi/(2-t)^2$, and its integral is $\pi/2$. The
 same profile is admissible in Lemma~\ref{lem:discrete} for every grid, and $c_i$ never exceeds the
-true cost of the cell, so the finite minimum is at most $\pi/2$ as well (up to rounding).
+true cost of the cell (because $\varphi_{ij}\le\Lambda$ there and the charged drop is at most the
+true drop), so the finite minimum is at most $\pi/2$ as well (up to rounding).
 \end{proof}
 
 \section{The record body}\label{sec:upper}
@@ -413,6 +442,14 @@ lets $P(t)$ approach $\Pmax(A(t))$ whatever the shape. Tracking $r(t)$ in the
 programme, using $r(s)\ge(1-\lambda)+\lambda r(t)$ from Lemma~\ref{lem:mink}, is the next step we
 are pursuing.
 
+The pointwise form of \eqref{eq:4c} gives a sharper per-level bound, but it depends on the shape
+of $K_t$ and not only on $(t,A,-A')$. Formally, on each level line the normal speed $v=1/|\nabla u|$ satisfies $v\ge m:=(1-h_t)/t$ pointwise and
+$\int v\,dS_t=-A'(t)$, so $\int v^3\,dS_t$ is at least the value of the ``water-filling'' problem
+$\min\{\int v^3:\ v\ge m,\ \int v=w\}$, which is $\int\max(m,c)^3$ for the constant $c$ fixing
+$\int v=w$. H\"older is the case $c\ge\max m$. The gain is zero exactly when $1-h_t\le tw/P$ on the
+whole boundary, that is, when $K_t$ contains the centred disk of radius $1-tw/P(t)$, which is the
+inradius condition above seen from the other side.
+
 We also checked one further constraint. Brunn--Minkowski gives full concavity of $\sqrt{A(t)}$, of
 which Lemma~\ref{lem:path}(i) is only the chord-from-$0$ consequence. The optimal index path of the
 $(100,64{,}000)$ run is already consistent with concave $\sqrt A$ up to the area spacing (its
@@ -429,8 +466,10 @@ function of $K_t$ and $v=-\partial_th$, the normal speed of the level line. Form
   \Jinf(u)=\int_0^1\int_{S^1}v(\theta,t)^3\,dS_t(\theta)\,dt,
 \]
 where $dS_t$ is the length measure of $\partial K_t$; concavity of $u$ is concavity of
-$t\mapsto h(\theta,t)$ for every $\theta$, with $h(\theta,0)=1$. For the hull of the disk and a top
-set $T$ at height $1$ one has $h=(1-t)+th_T$, so $v=1-h_T$ and
+$t\mapsto h(\theta,t)$ for every $\theta$, with $h(\theta,0)=1$. For the hull of the disk and a
+top set $T$ at height $1$ with empty interior (a point or a segment; a top face of positive area is
+flat and has $\Jinf=\infty$, which this formula, counting only the sides, does not see) one has
+$h=(1-t)+th_T$, so $v=1-h_T$ and
 \[
   \Jinf=\tfrac12\int_{S^1}(1-h_T)^3\,d\theta+\tfrac12\int_{S^1}(1-h_T)^3\,dS_T .
 \]
