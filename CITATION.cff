@@ -25,8 +25,10 @@ abstract: >-
   limit its inradius lemmas to what holds for every body. Arm 12 (FINITE-BOUND.md, finite_bound.py)
   gives lower bounds for the classical finite-height problem, min of int 1/(1+|grad u|^2) over
   concave u with 0 <= u <= M, gated on a random non-radial body test (AMENDMENT-11.md). Also
-  included: a sharp 1/sqrt(3) ridge-length threshold for a junction modification. Made with AI
-  agents working in the name of MV2 (Munim, Inc.); no human expert has reviewed it yet.
+  included: a sharp 1/sqrt(3) ridge-length threshold for a junction modification. Version 0.9.2
+  adds paper/, draft 1 of a manuscript with full proofs of the infinite-height bounds (not
+  submitted, not yet compiled). Made with AI agents working in the name of MV2 (Munim, Inc.); no
+  human expert has reviewed it yet.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
@@ -54,4 +56,4 @@ license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
 date-released: "2026-12-02"
-version: "0.9.1"
+version: "0.9.2"
