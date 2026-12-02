@@ -1,0 +1,9 @@
+{
+ "commit": "e067ca902096b0f7ea24ebcdb2d95568a3148e91",
+ "plan": "coupled-fine-B",
+ "exit_codes": {
+  "unittest_coupled_fine.txt": 0,
+  "unittest_coupled_bound.txt": 0,
+  "stdout.txt": 0
+ }
+}
