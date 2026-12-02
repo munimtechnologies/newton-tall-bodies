@@ -24,7 +24,10 @@ import urllib.request
 REPO = "munimtechnologies/newton-tall-bodies"
 UA = {"User-Agent": "newton-tall-bodies-runner"}
 KEYS = ("Ran ", "OK", "FAILED", "FAIL:", "ERROR:", "AssertionError", "SUMMARY", "RUN ", "BODY ", "SPLIT",
-        "HOELDER", "LAWS ", "PATH ", "Traceback", "F0c ")
+        "HOELDER", "LAWS ", "PATH ", "Traceback", "F0c ", "CHECK ")
+
+FINE_NEED = ["PREREG-COUPLED-FINE.md", "coupled_fine.py", "test_coupled_fine.py", "coupled_bound.py",
+             "test_coupled_bound.py"]
 
 PLANS = {
     "allbodies-half": {
@@ -52,6 +55,18 @@ PLANS = {
         "need": ["AMENDMENT-11.md", "test_finite_bound_random.py", "test_finite_bound_b.py", "finite_bound.py"],
         "steps": [("unittest_finite_random.txt", ["-m", "unittest", "-v", "test_finite_bound_random"], True),
                   ("unittest_finite_bound_b.txt", ["-m", "unittest", "-v", "test_finite_bound_b"], True)]},
+    # Arm 10b (PREREG-COUPLED-FINE.md): the published coupled floor on finer area grids; gate G0 runs both test
+    # files at the same commit, then the plan's runs.
+    "coupled-fine-A": {
+        "need": FINE_NEED,
+        "steps": [("unittest_coupled_fine.txt", ["-m", "unittest", "-v", "test_coupled_fine"], True),
+                  ("unittest_coupled_bound.txt", ["-m", "unittest", "-v", "test_coupled_bound"], True),
+                  ("stdout.txt", ["coupled_fine.py", "{out}/fine_out", "A"], False)]},
+    "coupled-fine-B": {
+        "need": FINE_NEED,
+        "steps": [("unittest_coupled_fine.txt", ["-m", "unittest", "-v", "test_coupled_fine"], True),
+                  ("unittest_coupled_bound.txt", ["-m", "unittest", "-v", "test_coupled_bound"], True),
+                  ("stdout.txt", ["coupled_fine.py", "{out}/fine_out", "B"], False)]},
 }
 
 

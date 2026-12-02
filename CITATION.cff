@@ -4,25 +4,26 @@ title: "newton-tall-bodies: certified upper bounds and lower bounds for Newton's
 abstract: >-
   Code and pre-registered numerical studies of Newton's 1687 problem of least resistance among
   convex bodies, aimed at tall bodies and the infinite-height limit of Lokutsievskiy, Wachsmuth
-  and Zelikin. Two-sided bracket (version 0.7.3): 1.1394 <= min J_inf <= 2.13980345235297630.
-  Upper bound: explicit convex bodies (the hull of the unit disk and finitely many points) below
-  the best published value 2.140225047120 (Lokutsievskiy-Zelikin), with a rigorous certificate
-  (arm 8, GRADE-RUN8.md): exact integer arithmetic for the faces and interval arithmetic for the
-  rim enclose J_inf of the best body in an interval of width 2e-41 around 2.13980345235297630,
-  4.2159e-4 below the published value. Lower bound (arm 9, GRADE-RUN9.md): LOWER-BOUND.md proves
-  min J_inf >= (int_0^pi U(a)^(-2/3) da)^3 for any upper bound U on the largest perimeter of a
-  convex subset of the disk with area a (coarea, Hoelder on level lines, Jensen; exact for the
-  radial optimum 27 pi/32). With an elementary U this gives 0.9244. With Bogosel's maximal
-  perimeter theorem (arXiv:2402.05648), evaluated in interval arithmetic, it gives 1.1394. Both
-  pre-registered gates passed. Version 0.7.4 adds an adversarial review of the two lower-bound
-  arguments (reviews/REVIEW-2026-11-29.md, by a separate AI agent: no error found, gaps answered
-  in REVIEW-RESPONSE.md), AMENDMENT-9.md (where the coupled bound of arm 10 runs), and
-  FINITE-BOUND.md with finite_bound.py: a pre-registered lower bound for the classical
-  finite-height problem, min of int 1/(1+|grad u|^2) over concave u with 0 <= u <= M (arm 12, not
-  yet run). NOTE-ARM10-CEILING.md shows that the coupled bound of arm 10 can be at most pi/2, and
-  NOTE-ARM11-RIGIDITY.md shows that level-by-level floors can be tight only for radial bodies.
-  Also included: a sharp 1/sqrt(3) ridge-length threshold for a junction modification. Made with
-  AI agents working in the name of MV2 (Munim, Inc.); no human expert has reviewed it yet.
+  and Zelikin. Two-sided bracket for every admissible body (version 0.8.7):
+  1.417 <= min J_inf <= 2.13980345235297630. Upper bound: explicit convex bodies (the hull of the
+  unit disk and finitely many points) below the best published value 2.140225047120
+  (Lokutsievskiy-Zelikin), with a rigorous certificate (arm 8, GRADE-RUN8.md): exact integer
+  arithmetic for the faces and interval arithmetic for the rim. Lower bounds: LOWER-BOUND.md
+  (arm 9; level lines one at a time, 0.9244 elementary, 1.1394 with Bogosel's maximal-perimeter
+  theorem, arXiv:2402.05648) and COUPLED-BOUND.md (arm 10; the Minkowski coupling
+  P <= t(-A') + 2A between neighbouring level sets, evaluated by a dynamic programme with a stated
+  rounding margin: 1.402 elementary, 1.417 assuming Bogosel's Theorem 6). NOTE-ARM10-CEILING.md
+  shows the coupled method cannot pass pi/2. Arm 10b (PREREG-COUPLED-FINE.md, version 0.8.7,
+  pre-registered, not yet run) re-evaluates the same theorem on finer area grids, where the
+  programme's rounding of each drop to the area grid should hold most of the remaining loss.
+  Arms 13a-13c (NOTE-ARM13*.md, PREREG-ARM13*.md) build a three-dimensional programme that adds
+  the inradius of each level set, aimed at a floor above pi/2; ERRATUM-INRADIUS-SCOPE.md and
+  NOTE-ALLBODIES-HALF.md limit its inradius lemmas to what holds for every body. Arm 12
+  (FINITE-BOUND.md, finite_bound.py) gives lower bounds for the classical finite-height problem,
+  min of int 1/(1+|grad u|^2) over concave u with 0 <= u <= M, gated on a random non-radial body
+  test (AMENDMENT-11.md). Also included: a sharp 1/sqrt(3) ridge-length threshold for a junction
+  modification. Made with AI agents working in the name of MV2 (Munim, Inc.); no human expert
+  has reviewed it yet.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
@@ -38,6 +39,7 @@ keywords:
   - coarea formula
   - dynamic programming
   - support function
+  - inradius
   - rigidity
   - interval arithmetic
   - exact arithmetic
@@ -46,5 +48,5 @@ keywords:
 license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
-date-released: "2026-11-29"
-version: "0.7.4"
+date-released: "2026-12-02"
+version: "0.8.7"
