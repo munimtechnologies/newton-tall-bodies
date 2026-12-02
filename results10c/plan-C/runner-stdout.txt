@@ -1,0 +1,19 @@
+COMMIT e1d200982a46531d6d925cabdb7a0c9c96958e92 plan=coupled-split-C python=3.14.4
+STEP -m unittest -v test_coupled_split exit=0 seconds=563
+Ran 12 tests in 561.145s
+OK
+STEP -m unittest -v test_coupled_bound exit=0 seconds=94
+Ran 12 tests in 92.888s
+OK
+STEP coupled_split.py ~/mv2-jobs/newton-2026-11-27/q1202/results-coupled-split-C/split_out C exit=0 seconds=2320
+RUN elem_100_8000_unc bound_lo=0.919169352 dp=0.919169353013291 ok=True band=487 Nh=0.03927 bits1=50 s=56.2
+CHECK elem_100_8000_unc {"path_recomputed_matches": true, "path_feasible": true, "known_paths_feasible": true, "below_known_paths": true, "known_plain_le_split_le_jensen": true, "known_below_truth": true, "ceiling_S1": true, "below_record": true, "no_cap": true, "S0_below_closed_form": true} rel=8.88e-16 cone=1.594736256/1.635506002/1.637496137 radial=1.097383178/1.132805680/1.134176892 ceiling=0.907777618/0.941544236/0.942556075
+RUN bogosel_100_8000 bound_lo=1.435719621 dp=1.435719622759023 ok=True band=487 Nh=0.03927 bits1=46 s=92.0
+CHECK bogosel_100_8000 {"path_recomputed_matches": true, "path_feasible": true, "known_paths_feasible": true, "below_known_paths": true, "known_plain_le_split_le_jensen": true, "known_below_truth": true, "ceiling_S1": true, "below_record": true, "no_cap": true} rel=0.00e+00 cone=2.973954990/3.048137335/3.050304835 radial=2.105415984/2.161614060/2.162760055 ceiling=1.497734762/1.535357497/1.536075420
+RUN bogosel_200_16000 bound_lo=1.450130144 dp=1.450130145030765 ok=True band=614 Nh=0.03927 bits1=107 s=337.0
+CHECK bogosel_200_16000 {"path_recomputed_matches": true, "path_feasible": true, "known_paths_feasible": true, "below_known_paths": true, "known_plain_le_split_le_jensen": true, "known_below_truth": true, "ceiling_S1": true, "below_record": true, "no_cap": true} rel=4.59e-16 cone=3.017857926/3.093523803/3.095059831 radial=2.132081256/2.189214723/2.190018500 ceiling=1.514580605/1.552775459/1.553259864
+RUN elem_200_16000 bound_lo=1.432908965 dp=1.432908965989838 ok=True band=614 Nh=0.03927 bits1=102 s=315.3
+CHECK elem_200_16000 {"path_recomputed_matches": true, "path_feasible": true, "known_paths_feasible": true, "below_known_paths": true, "known_plain_le_split_le_jensen": true, "known_below_truth": true, "ceiling_S1": true, "below_record": true, "no_cap": true} rel=6.20e-16 cone=3.017710484/3.093372652/3.094907068 radial=2.132032975/2.189166442/2.189969548 ceiling=1.514571595/1.552765506/1.553249972
+RUN bogosel_400_32000 bound_lo=1.457936789 dp=1.457936789996956 ok=True band=772 Nh=0.03927 bits1=228 s=1470.2
+CHECK bogosel_400_32000 {"path_recomputed_matches": true, "path_feasible": true, "known_paths_feasible": true, "below_known_paths": true, "known_plain_le_split_le_jensen": true, "known_below_truth": true, "ceiling_S1": true, "below_record": true, "no_cap": true} rel=3.05e-16 cone=3.040637220/3.116779682/3.118099027 radial=2.145755937/2.203372283/2.203983197 ceiling=1.523144425/1.561627688/1.561990126
+SUMMARY {"plan": "C", "gates": "ok", "S0": true, "bogosel_best": 1.457936788539019, "elem_best": 1.4329089645569293, "values": {"elem_100_8000_unc": 0.9191693520941215, "bogosel_100_8000": 1.4357196213233037, "bogosel_200_16000": 1.4501301435806346, "elem_200_16000": 1.4329089645569293, "bogosel_400_32000": 1.457936788539019}, "published_uncorrected": {"bogosel_100_8000": 1.403805482, "bogosel_200_16000": 1.4179085187920013, "elem_200_16000": 1.40214409, "elem_100_8000_unc": 0.886057}, "PS1_bogosel_200_16000_ge_1.4329": true, "PS2_unc_elem_100_8000_ge_0.915": true, "PS3_bogosel_best_ge_1.445_this_plan": true, "PS4_elem_200_16000_ge_1.420": true, "PS5_400x32000_minus_200x16000_in_0.003_0.012": true, "PS6_200x32000_minus_200x16000_le_0.004": null}

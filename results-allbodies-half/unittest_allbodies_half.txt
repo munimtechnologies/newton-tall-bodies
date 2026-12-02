@@ -1,0 +1,12 @@
+test_bodies_are_admissible (test_allbodies_half.TestLemmaH.test_bodies_are_admissible) ... ok
+test_centre_height_and_centred_disk (test_allbodies_half.TestLemmaH.test_centre_height_and_centred_disk)
+u(0) >= 1/(1 + e), and u >= t on the circle of radius 1 - (1 + e) t about the centre. ... ok
+test_gain_nonnegative_on_sample_levels (test_allbodies_half.TestSplit.test_gain_nonnegative_on_sample_levels)
+Lemma 3 only adds constraints, so C_t >= the Hoelder cost at every level. ... ok
+test_hoelder_halves (test_allbodies_half.TestSplit.test_hoelder_halves) ... ok
+test_split_equals_unsplit_quadrature (test_allbodies_half.TestSplit.test_split_equals_unsplit_quadrature) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.607s
+
+OK

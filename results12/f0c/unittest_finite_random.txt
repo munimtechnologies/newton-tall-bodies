@@ -1,0 +1,17 @@
+test_closed_forms (test_finite_bound_random.Geometry.test_closed_forms) ... ok
+test_partition_and_monte_carlo (test_finite_bound_random.Geometry.test_partition_and_monte_carlo) ... F0c MONTE-CARLO worst |F - F_mc| = 0.00277, worst |A - A_mc| = 0.00308
+ok
+test_dp_not_above_a_body_path (test_finite_bound_random.PathsAndProgramme.test_dp_not_above_a_body_path) ... ok
+test_fixed_height_bound_below_bodies (test_finite_bound_random.PathsAndProgramme.test_fixed_height_bound_below_bodies) ... F0c FIXED M=1.0 bound=0.847612 lowest_body_F=1.454642 bodies=21
+F0c FIXED M=3.0 bound=0.133007 lowest_body_F=1.119780 bodies=27
+ok
+test_path_cost_below_true_F (test_finite_bound_random.PathsAndProgramme.test_path_cost_below_true_F) ... F0c PATH N=20 Mg=800 min_margin=0.173065 at polycone-48/bogosel
+F0c PATH N=100 Mg=8000 min_margin=0.054515 at polycone-48/bogosel
+ok
+test_perimeter_bounds_and_coupling (test_finite_bound_random.PerimeterFacts.test_perimeter_bounds_and_coupling) ... F0c PERIMETER used=540 skipped=0 min_coupling_slack=-2.61754e-10 polycone_min_slack=-1.04156e-10 min_elem_slack=6.28386e-12 min_bogosel_slack=6.28386e-12 at pyramid-0
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 518.916s
+
+OK

@@ -1,0 +1,10 @@
+COMMIT e1d200982a46531d6d925cabdb7a0c9c96958e92 plan=allbodies-half python=3.14.4
+STEP -m unittest -v test_allbodies_half exit=0 seconds=4
+Ran 5 tests in 3.607s
+OK
+STEP check_allbodies_half.py ~/mv2-jobs/newton-2026-11-27/q1202/results-allbodies-half/allbodies_half_results.json exit=0 seconds=16
+SPLIT n=100 lower_relaxed=0.601890579 upper_relaxed=1.070823935 c0_total=1.672714514 allbodies_total=1.649088130 gain_lower=0.078291803 gain_upper=0.023626384
+SPLIT n=200 lower_relaxed=0.601883910 upper_relaxed=1.070827676 c0_total=1.672711586 allbodies_total=1.649081461 gain_lower=0.078285135 gain_upper=0.023630125
+SPLIT n=400 lower_relaxed=0.601881501 upper_relaxed=1.070828611 c0_total=1.672710112 allbodies_total=1.649079052 gain_lower=0.078282725 gain_upper=0.023631060
+HOELDER lower=0.523598706 (pi/6=0.523598776) upper=1.047197263 (pi/3=1.047197551)
+SUMMARY {"allbodies_total": 1.6490790519208036, "c0_total": 1.6727101117644323, "gain_lower": 0.07828272512590728, "gain_upper": 0.023631059843628455, "gates": {"H1_resolution_lower_200_vs_400_within_1e-5_rel": true, "H2_c0_total_matches_grade_inradius_within_1e-5_rel": true}, "pi_over_2": 1.5707963267948966, "predictions": {"PH1_allbodies_total_in_1_640_1_657": true, "PH2_gain_lower_at_least_0_07": true, "PH3_allbodies_total_above_pi_over_2": true, "PH4_share_below_half_in_0_70_0_85": true}, "share_below_half": 0.7681269530839985}

@@ -1,0 +1,17 @@
+test_band_argument_on_every_planned_grid (test_coupled_split.BandAndPlans.test_band_argument_on_every_planned_grid) ... ok
+test_every_plan_has_a_soundness_run (test_coupled_split.BandAndPlans.test_every_plan_has_a_soundness_run) ... ok
+test_quick_plan_runs_and_passes_its_checks (test_coupled_split.BandAndPlans.test_quick_plan_runs_and_passes_its_checks) ... ok
+test_matches_brute_force_all_settings (test_coupled_split.BruteForce.test_matches_brute_force_all_settings) ... ok
+test_below_exact_continuum_minimum_without_coupling (test_coupled_split.LemmaSeven.test_below_exact_continuum_minimum_without_coupling) ... ok
+test_known_profiles_plain_le_split_le_jensen (test_coupled_split.LemmaSeven.test_known_profiles_plain_le_split_le_jensen) ... ok
+test_min_spacing_is_a_lower_bound (test_coupled_split.LemmaSeven.test_min_spacing_is_a_lower_bound) ... ok
+test_random_profiles_plain_le_split_le_jensen (test_coupled_split.LemmaSeven.test_random_profiles_plain_le_split_le_jensen) ... ok
+test_slope_is_a_subgradient (test_coupled_split.LemmaSeven.test_slope_is_a_subgradient) ... ok
+test_path_and_bits_cost_the_value (test_coupled_split.PathRecovery.test_path_and_bits_cost_the_value) ... ok
+test_split_false_equals_coupled_bound_dp (test_coupled_split.PublishedProgrammeWhenSplitOff.test_split_false_equals_coupled_bound_dp) ... ok
+test_split_never_below_published (test_coupled_split.PublishedProgrammeWhenSplitOff.test_split_never_below_published) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 561.145s
+
+OK

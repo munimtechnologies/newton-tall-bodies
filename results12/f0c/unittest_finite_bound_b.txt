@@ -1,0 +1,7 @@
+test_newton_radial_values_b (test_finite_bound_b.RadialB.test_newton_radial_values_b) ... ok
+test_small_height_value_is_below_flat_disk (test_finite_bound_b.RadialB.test_small_height_value_is_below_flat_disk) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.017s
+
+OK

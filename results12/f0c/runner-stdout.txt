@@ -1,0 +1,9 @@
+COMMIT e1d200982a46531d6d925cabdb7a0c9c96958e92 plan=finite-random python=3.14.4
+STEP -m unittest -v test_finite_bound_random exit=0 seconds=521
+F0c FIXED M=3.0 bound=0.133007 lowest_body_F=1.119780 bodies=27
+F0c PATH N=100 Mg=8000 min_margin=0.054515 at polycone-48/bogosel
+Ran 6 tests in 518.916s
+OK
+STEP -m unittest -v test_finite_bound_b exit=0 seconds=3
+Ran 2 tests in 1.017s
+OK

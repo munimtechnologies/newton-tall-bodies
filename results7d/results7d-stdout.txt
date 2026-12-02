@@ -1,0 +1,10 @@
+MODULE test_exact_hull FAILED exit None timed_out True seconds 7200.0 ran None failures None errors None skipped None
+LAST-STARTED test_exact_hull test_against_verify_poly (test_exact_hull.RandomBodies.test_against_verify_poly) ... 
+MODULE test_push passed exit 0 timed_out False seconds 0.8 ran 8 failures 0 errors 0 skipped 0
+MODULE test_push_resume passed exit 0 timed_out False seconds 1.9 ran 10 failures 0 errors 0 skipped 0
+MODULE test_certify passed exit 0 timed_out False seconds 4.9 ran 20 failures 0 errors 0 skipped 0
+Q0D {"mode": "arm 7d: one process per module (AMENDMENT-12.md)", "ran": 38, "failures": 0, "errors": 1, "skipped": 0, "timed_out": ["test_exact_hull"], "module_list_matches_test_modules": true, "ok_no_skips": false}
+RUN push-s0 2.1397761001653411302596663068251389924554976356972731102058561889312591546790823 -3.552713678800501e-15 pass CERT 2.139776100165341130259666306825138992455879904 pass
+RUN push-s1 2.1397797166368539887157966376202184818431412327669382171259542234219093591182856 -3.1086244689504383e-15 pass CERT 2.139779716636853988715796637620218481843342071 pass
+SUMMARY {"Q0_tests": "fail", "Q1_record": "fail", "record_run": "push-s0", "best_exact_value": 2.1397761001653413, "P7_prediction_2.13976_to_2.13979": "correct", "Q2_certified_record": "fail", "certified_record_runs": ["push-s0", "push-s1"], "sessions": {"push-s0": 2, "push-s1": 2}}
+VERDICT record_claimed=false run=none hi=none

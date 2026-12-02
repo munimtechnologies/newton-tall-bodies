@@ -1,0 +1,9 @@
+PATHS {"exact_hull": "~/mv2-jobs/newton-2026-11-27/w-push7c/exact_hull.py", "test_exact_hull": "~/mv2-jobs/newton-2026-11-27/w-push7c/test_exact_hull.py"}
+test_chain (test_exact_hull.AgainstClosedFormChain.test_chain) ... ok
+test_cone_piece_matches_quadrature (test_exact_hull.ClosedForms.test_cone_piece_matches_quadrature) ... ok
+test_screwdriver (test_exact_hull.ClosedForms.test_screwdriver) ... ok
+test_single_cone (test_exact_hull.ClosedForms.test_single_cone) ... ok
+test_hidden_point_inside_screwdriver (test_exact_hull.DominatedPoints.test_hidden_point_inside_screwdriver) ... ok
+test_hidden_point_leaves_value_unchanged (test_exact_hull.DominatedPoints.test_hidden_point_leaves_value_unchanged) ... ok
+test_next_entry_branches (test_exact_hull.DominatedPoints.test_next_entry_branches) ... ok
+test_against_verify_poly (test_exact_hull.RandomBodies.test_against_verify_poly) ...
