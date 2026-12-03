@@ -17,16 +17,17 @@ abstract: >-
   REVIEW-LEMMA7.md) adds a node-split tangent-line correction (Lemma 7) that gives back the
   area-grid loss to first order and raises the floors to 1.440 elementary and 1.459 assuming
   Bogosel's Theorem 6. Extrapolation puts the method's own limit near 1.467; NOTE-ARM10-CEILING.md
-  proves it cannot pass pi/2. Arm 10v (PREREG-FLOOR-VERIFY.md, pre-registered, not yet run)
-  re-checks the arm 10 programme with directed rounding. Arms 13a-13c (NOTE-ARM13*.md,
-  PREREG-ARM13*.md) build a three-dimensional programme that adds the inradius of each level set,
-  aimed at a floor above pi/2; GRADE-ALLBODIES-HALF.md shows the all-bodies form is not capped at
-  pi/2 on the ceiling path (1.649). Arm 12 (FINITE-BOUND.md, finite_bound.py) gives lower bounds for
-  the classical finite-height problem; its random non-radial body gate F0c passed (GRADE-F0C.md).
-  Arm 7c found a body with certified J_inf about 2.1397761, not claimed while its test gate has not
-  passed (GRADE-RUN7D.md, AMENDMENT-13.md). paper/ holds a manuscript with full proofs (draft 3).
-  Not submitted, not yet compiled. Made with AI agents working in the name of MV2 (Munim, Inc.); no
-  human expert has reviewed it yet.
+  proves it cannot pass pi/2. Arm 10v (PREREG-FLOOR-VERIFY.md) re-checks the arm 10 programme with
+  directed rounding, and arm 10w (PREREG-FLOOR-VERIFY-SPLIT.md, floor_verify_split.py) does the same
+  for the node-split programme behind 1.459 and 1.440; both are pre-registered and not yet run.
+  Arms 13a-13c (NOTE-ARM13*.md, PREREG-ARM13*.md) build a three-dimensional programme that adds the
+  inradius of each level set, aimed at a floor above pi/2; GRADE-ALLBODIES-HALF.md shows the
+  all-bodies form is not capped at pi/2 on the ceiling path (1.649). Arm 12 (FINITE-BOUND.md,
+  finite_bound.py) gives lower bounds for the classical finite-height problem; its random
+  non-radial body gate F0c passed (GRADE-F0C.md). Arm 7c found a body with certified J_inf about
+  2.1397761, not claimed while its test gate has not passed (GRADE-RUN7D.md, AMENDMENT-13.md).
+  paper/ holds a manuscript with full proofs (draft 3). Not submitted, not yet compiled. Made with
+  AI agents working in the name of MV2 (Munim, Inc.); no human expert has reviewed it yet.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
@@ -54,4 +55,4 @@ license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
 date-released: "2026-12-02"
-version: "0.9.4"
+version: "0.9.5"

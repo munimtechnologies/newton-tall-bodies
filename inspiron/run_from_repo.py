@@ -28,10 +28,23 @@ KEYS = ("Ran ", "OK", "FAILED", "FAIL:", "ERROR:", "AssertionError", "SUMMARY", 
 
 FINE_NEED = ["PREREG-COUPLED-FINE.md", "coupled_fine.py", "test_coupled_fine.py", "coupled_bound.py",
              "test_coupled_bound.py"]
+FINER_NEED = FINE_NEED + ["PREREG-COUPLED-FINER.md", "coupled_finer.py", "test_coupled_finer.py"]
 SPLIT_NEED = ["PREREG-COUPLED-SPLIT.md", "coupled_split.py", "test_coupled_split.py", "coupled_bound.py",
               "test_coupled_bound.py"]
 S13_NEED = ["PREREG-ARM13S.md", "NOTE-ARM13S-SPLIT.md", "arm13s_split.py", "test_arm13s.py", "arm13b_dp.py",
             "arm13c_dp.py", "lemma_b.py"]
+VERIFY_NEED = ["PREREG-FLOOR-VERIFY.md", "floor_verify.py", "test_floor_verify.py", "coupled_bound.py"]
+VERIFY_SPLIT_NEED = VERIFY_NEED + ["PREREG-FLOOR-VERIFY-SPLIT.md", "floor_verify_split.py",
+                                   "test_floor_verify_split.py", "coupled_split.py"]
+
+
+def _finer(plan):
+    return {"need": FINER_NEED,
+            "steps": [("unittest_coupled_finer.txt", ["-m", "unittest", "-v", "test_coupled_finer"], True),
+                      ("unittest_coupled_fine.txt", ["-m", "unittest", "-v", "test_coupled_fine"], True),
+                      ("unittest_coupled_bound.txt", ["-m", "unittest", "-v", "test_coupled_bound"], True),
+                      ("stdout.txt", ["coupled_finer.py", "{out}/finer_out", plan], False)]}
+
 
 PLANS = {
     "allbodies-half": {
@@ -71,6 +84,10 @@ PLANS = {
         "steps": [("unittest_coupled_fine.txt", ["-m", "unittest", "-v", "test_coupled_fine"], True),
                   ("unittest_coupled_bound.txt", ["-m", "unittest", "-v", "test_coupled_bound"], True),
                   ("stdout.txt", ["coupled_fine.py", "{out}/fine_out", "B"], False)]},
+    # Arm 10d (PREREG-COUPLED-FINER.md): the same programme on grids up to (800, 256000); gate H0 runs three test
+    # files at the same commit, then the plan's runs (each plan starts with the (100, 8000) reproduction, H1).
+    "coupled-finer-E": _finer("E"),
+    "coupled-finer-F": _finer("F"),
     # Arm 10c (PREREG-COUPLED-SPLIT.md): the node-split charge (Lemma 7) on the published and finer grids; gate
     # G0 runs both test files at the same commit, then the plan's runs (each plan includes its S0 run).
     "coupled-split-C": {
@@ -94,6 +111,18 @@ PLANS = {
         "need": S13_NEED,
         "steps": [("unittest_arm13s.txt", ["-m", "unittest", "-v", "test_arm13s"], True),
                   ("stdout_13c_B.txt", ["arm13s_split.py", "{out}/s_out", "13c", "B"], False)]},
+    # Arm 10v (PREREG-FLOOR-VERIFY.md): the published floor re-evaluated with directed rounding by a second
+    # programme; gate V0 runs its tests at the same commit, then plan V.
+    "floor-verify": {
+        "need": VERIFY_NEED,
+        "steps": [("unittest_floor_verify.txt", ["-m", "unittest", "-v", "test_floor_verify"], True),
+                  ("stdout.txt", ["floor_verify.py", "{out}/verify_out", "V"], False)]},
+    # Arm 10w (PREREG-FLOOR-VERIFY-SPLIT.md): the node-split floor (1.459 / 1.440) re-evaluated with directed
+    # rounding; gate W0 runs its tests at the same commit, then plan W (its first run is S0).
+    "floor-verify-split": {
+        "need": VERIFY_SPLIT_NEED,
+        "steps": [("unittest_floor_verify_split.txt", ["-m", "unittest", "-v", "test_floor_verify_split"], True),
+                  ("stdout.txt", ["floor_verify_split.py", "{out}/verify_split_out", "W"], False)]},
 }
 
 
