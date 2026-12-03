@@ -23,11 +23,14 @@ abstract: >-
   Arms 13a-13c (NOTE-ARM13*.md, PREREG-ARM13*.md) build a three-dimensional programme that adds the
   inradius of each level set, aimed at a floor above pi/2; GRADE-ALLBODIES-HALF.md shows the
   all-bodies form is not capped at pi/2 on the ceiling path (1.649). Arm 12 (FINITE-BOUND.md,
-  finite_bound.py) gives lower bounds for the classical finite-height problem; its random
-  non-radial body gate F0c passed (GRADE-F0C.md). Arm 7c found a body with certified J_inf about
-  2.1397761, not claimed while its test gate has not passed (GRADE-RUN7D.md, AMENDMENT-13.md).
-  paper/ holds a manuscript with full proofs (draft 3). Not submitted, not yet compiled. Made with
-  AI agents working in the name of MV2 (Munim, Inc.); no human expert has reviewed it yet.
+  finite_bound.py) gives the first lower bounds for the classical finite-height problem (with
+  Bogosel's theorem: 1.3656, 0.9070, 0.4991, 0.1466 at heights 0.7, 1, 1.5, 3); its random
+  non-radial body gate F0c passed (GRADE-F0C.md). Arm 12s (PREREG-FINITE-SPLIT.md, finite_split.py)
+  carries the node-split correction over to finite height as Lemma F7; pre-registered, not yet run.
+  Arm 7c found a body with certified J_inf about 2.1397761, not claimed while its test gate has not
+  passed (GRADE-RUN7D.md, AMENDMENT-13.md). paper/ holds a manuscript with full proofs (draft 3).
+  Not submitted, not yet compiled. Made with AI agents working in the name of MV2 (Munim, Inc.); no
+  human expert has reviewed it yet.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
@@ -38,6 +41,7 @@ keywords:
   - convex bodies
   - hypersonic drag
   - lower bound
+  - finite height
   - reverse isoperimetric inequality
   - Brunn-Minkowski inequality
   - coarea formula
@@ -54,5 +58,5 @@ keywords:
 license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
-date-released: "2026-12-02"
-version: "0.9.5"
+date-released: "2026-12-03"
+version: "0.9.6"

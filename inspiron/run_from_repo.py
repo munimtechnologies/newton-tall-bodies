@@ -36,6 +36,8 @@ S13_NEED = ["PREREG-ARM13S.md", "NOTE-ARM13S-SPLIT.md", "arm13s_split.py", "test
 VERIFY_NEED = ["PREREG-FLOOR-VERIFY.md", "floor_verify.py", "test_floor_verify.py", "coupled_bound.py"]
 VERIFY_SPLIT_NEED = VERIFY_NEED + ["PREREG-FLOOR-VERIFY-SPLIT.md", "floor_verify_split.py",
                                    "test_floor_verify_split.py", "coupled_split.py"]
+FSPLIT_NEED = ["PREREG-FINITE-SPLIT.md", "finite_split.py", "test_finite_split.py", "finite_bound.py",
+               "coupled_bound.py", "results12/finite_results.json"]
 
 
 def _finer(plan):
@@ -44,6 +46,12 @@ def _finer(plan):
                       ("unittest_coupled_fine.txt", ["-m", "unittest", "-v", "test_coupled_fine"], True),
                       ("unittest_coupled_bound.txt", ["-m", "unittest", "-v", "test_coupled_bound"], True),
                       ("stdout.txt", ["coupled_finer.py", "{out}/finer_out", plan], False)]}
+
+
+def _fsplit(plan):
+    return {"need": FSPLIT_NEED,
+            "steps": [("unittest_finite_split.txt", ["-m", "unittest", "-v", "test_finite_split"], True),
+                      ("stdout.txt", ["finite_split.py", "{out}/fsplit_out", plan], False)]}
 
 
 PLANS = {
@@ -123,6 +131,10 @@ PLANS = {
         "need": VERIFY_SPLIT_NEED,
         "steps": [("unittest_floor_verify_split.txt", ["-m", "unittest", "-v", "test_floor_verify_split"], True),
                   ("stdout.txt", ["floor_verify_split.py", "{out}/verify_split_out", "W"], False)]},
+    # Arm 12s (PREREG-FINITE-SPLIT.md): the finite-height floors with the node-split charge (Lemma F7); gate Z0
+    # runs its tests at the same commit, then the plan (plan A starts with the X1 reproduction of arm 12).
+    "finite-split-A": _fsplit("A"),
+    "finite-split-B": _fsplit("B"),
 }
 
 
