@@ -1,0 +1,20 @@
+LAWS 13c A built seconds=5
+STEP k=0 g_seconds=0.1 need=1 plain_states=2412 split_states=4824 min_plain=0.000000000 min_split=-0.122718463
+STEP k=1 g_seconds=0.4 need=25 plain_states=33490 split_states=66980 min_plain=0.000000000 min_split=-0.122955581
+STEP k=2 g_seconds=3.4 need=167 plain_states=94844 split_states=189688 min_plain=0.000000000 min_split=-0.245436926
+STEP k=3 g_seconds=8.7 need=344 plain_states=194575 split_states=389150 min_plain=0.000000000 min_split=-0.245674045
+STEP k=4 g_seconds=20.1 need=565 plain_states=343311 split_states=686622 min_plain=0.000000000 min_split=-0.368155390
+STEP k=5 g_seconds=37.3 need=838 plain_states=65485 split_states=130970 min_plain=0.000000000 min_split=-0.368392508
+STEP k=6 g_seconds=7.0 need=145 plain_states=92075 split_states=184150 min_plain=0.000000000 min_split=-0.491110971
+STEP k=7 g_seconds=7.3 need=145 plain_states=99035 split_states=198070 min_plain=-0.000000000 min_split=-0.491348089
+STEP k=8 g_seconds=7.8 need=145 plain_states=104545 split_states=209090 min_plain=-0.000000000 min_split=-0.613829434
+STEP k=9 g_seconds=8.8 need=145 plain_states=108315 split_states=216630 min_plain=-0.000000000 min_split=-0.614066552
+STEP k=10 g_seconds=9.8 need=145 plain_states=110635 split_states=221270 min_plain=-0.000000000 min_split=-0.736547897
+STEP k=11 g_seconds=13.7 need=145 plain_states=145 split_states=145 min_plain=1.155720365 min_split=1.098987079
+BODY 13c A cone feasible=True phi_ok=True plain=2.415070428 split=2.497845695 truth=3.141592654 excess_plain=-1.391e-02 excess_split=-1.335e-02
+BODY 13c A hull feasible=True phi_ok=True plain=1.304065058 split=1.348054025 truth=2.260874341 excess_plain=-5.917e-02 excess_split=-5.590e-02
+BODY 13c A radial feasible=True phi_ok=True plain=1.735291258 split=1.799229536 truth=2.650718801 excess_plain=-2.663e-02 excess_split=-1.453e-02
+BODY 13c A oblique_cone_e050 feasible=True phi_ok=True plain=2.538074281 split=2.620508663 truth=4.319689899 excess_plain=-2.209e-02 excess_split=-2.154e-02
+BODY 13c A oblique_cone_e100 feasible=True phi_ok=True plain=3.038294295 split=3.114180779 truth=7.853981634 excess_plain=-4.663e-02 excess_split=-4.608e-02
+RUN 13c A value_plain=1.155720365 value_split=1.098987079 floor=1.155720363 gain=-0.056733287 known_plain=None seconds=402
+SUMMARY {"floors": {"A": 1.1557203632764355}, "gates": {"M1_13c_A_bodies_feasible_cells_below_truth": true, "M2_13c_A_values_below_body_charges_and_record": true}, "old_floor": 1.4179, "pi_over_2": 1.5707963267948966, "plain": {"A": 1.1557203654321557}, "record": 2.139803452352976, "split": {"A": 1.0989870788099054}, "variant": "13c"}

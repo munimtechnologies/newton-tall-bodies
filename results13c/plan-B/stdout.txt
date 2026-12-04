@@ -1,0 +1,40 @@
+LAWS B built seconds=19 pairs=216
+STEP k=0 g_seconds=0.1 need=1 states_finite=1837 min=0.000000000
+STEP k=1 g_seconds=0.5 need=25 states_finite=25341 min=0.000000000
+STEP k=2 g_seconds=8.3 need=165 states_finite=69173 min=0.000000000
+STEP k=3 g_seconds=12.9 need=328 states_finite=138158 min=0.000000000
+STEP k=4 g_seconds=29.3 need=523 states_finite=236531 min=0.000000000
+STEP k=5 g_seconds=43.3 need=750 states_finite=371837 min=0.000000000
+STEP k=6 g_seconds=80.1 need=1018 states_finite=531064 min=0.000000000
+STEP k=7 g_seconds=205.3 need=1292 states_finite=87013 min=0.000000000
+STEP k=8 g_seconds=25.5 need=193 states_finite=120046 min=-0.000000000
+STEP k=9 g_seconds=29.8 need=193 states_finite=127573 min=-0.000000000
+STEP k=10 g_seconds=28.5 need=193 states_finite=133942 min=-0.000000000
+STEP k=11 g_seconds=25.1 need=193 states_finite=139153 min=-0.000000000
+STEP k=12 g_seconds=25.1 need=193 states_finite=143206 min=-0.000000000
+STEP k=13 g_seconds=33.7 need=193 states_finite=146101 min=-0.000000000
+STEP k=14 g_seconds=35.6 need=193 states_finite=147838 min=-0.000000000
+STEP k=15 g_seconds=51.9 need=193 states_finite=193 min=1.184585838
+BODY B cone feasible=True charge=2.504849690 truth=3.141592654 max_cell_excess=-1.032e-02
+BODY B hull feasible=True charge=1.367243145 truth=2.260874341 max_cell_excess=-4.040e-02
+BODY B radial feasible=True charge=1.802443048 truth=2.650718801 max_cell_excess=-1.997e-02
+BODY B oblique_cone_e050 feasible=True charge=2.653435198 truth=4.319689899 max_cell_excess=-1.492e-02
+BODY B oblique_cone_e100 feasible=True charge=3.240827553 truth=7.853981634 max_cell_excess=-2.872e-02
+PATH B k=0 A_bin=[3.1375,3.1416] rho_bin=[1.0000,1.0000] slope=0.00 charge=0.026163 kappa=0.45 lambda=0 mode=0
+PATH B k=1 A_bin=[2.9739,2.9780] rho_bin=[0.9635,0.9688] slope=0.25 charge=0.024322 kappa=0.45 lambda=0 mode=0
+PATH B k=2 A_bin=[2.8143,2.8184] rho_bin=[0.9427,0.9479] slope=0.25 charge=0.028296 kappa=0.45 lambda=0 mode=0
+PATH B k=3 A_bin=[2.6466,2.6507] rho_bin=[0.9167,0.9219] slope=0.25 charge=0.026443 kappa=0.45 lambda=0 mode=0
+PATH B k=4 A_bin=[2.4871,2.4912] rho_bin=[0.8854,0.8906] slope=0.25 charge=0.027367 kappa=0.6 lambda=0.15 mode=0
+PATH B k=5 A_bin=[2.3276,2.3317] rho_bin=[0.8490,0.8542] slope=0.25 charge=0.034532 kappa=0.6 lambda=0.15 mode=0
+PATH B k=6 A_bin=[2.1598,2.1639] rho_bin=[0.8021,0.8073] slope=0.50 charge=0.045062 kappa=0.8 lambda=0.15 mode=0
+PATH B k=7 A_bin=[1.9758,1.9799] rho_bin=[0.7604,0.7656] slope=0.50 charge=0.045998 kappa=0.6 lambda=0 mode=0
+PATH B k=8 A_bin=[1.7958,1.7999] rho_bin=[0.0000,0.0000] slope=0.00 charge=0.037757 kappa=0.8 lambda=0.15 mode=1
+PATH B k=9 A_bin=[1.6362,1.6403] rho_bin=[0.0000,0.0000] slope=0.00 charge=0.064136 kappa=1 lambda=0.15 mode=1
+PATH B k=10 A_bin=[1.4399,1.4440] rho_bin=[0.0000,0.0000] slope=0.00 charge=0.069399 kappa=1 lambda=0.15 mode=1
+PATH B k=11 A_bin=[1.2435,1.2476] rho_bin=[0.0000,0.0000] slope=0.00 charge=0.075566 kappa=1.25 lambda=0.4 mode=1
+PATH B k=12 A_bin=[1.0472,1.0513] rho_bin=[0.0000,0.0000] slope=0.00 charge=0.141656 kappa=1.5 lambda=0.4 mode=1
+PATH B k=13 A_bin=[0.7854,0.7895] rho_bin=[0.0000,0.0000] slope=0.00 charge=0.157110 kappa=1.5 lambda=0.4 mode=1
+PATH B k=14 A_bin=[0.5236,0.5277] rho_bin=[0.0000,0.0000] slope=0.00 charge=0.175369 kappa=1.5 lambda=0.4 mode=1
+PATH B k=15 A_bin=[0.2618,0.2659] rho_bin=[0.0000,0.0000] slope=0.00 charge=0.205410 kappa=2 lambda=0 mode=0
+RUN B N=16 R=192 nA=768 nAc=48 nP=64 n_sub=3 nq=40 pairs=216 floor=1.184585836 path_total=1.184585838 seconds=1053
+SUMMARY {"floors": {"B": 1.1845858357680663}, "gates": {"L1_B_bodies_feasible_and_cells_below_truth": true, "L2_B_floor_below_body_charges_and_record": true, "L3_B_path_complete_and_sums_to_value": true}, "hull_charges": {"B": 1.3672431452529612}, "old_floor": 1.4179, "pi_over_2": 1.5707963267948966, "predictions": {"P13c_4_B_floor_below_1_4179": true}, "record": 2.139803452352976}

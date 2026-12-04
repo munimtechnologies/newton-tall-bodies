@@ -1,0 +1,17 @@
+test_lambda_zero_column_is_arm13b_charge_on_shared_frames (test_arm13c.TestCellCharge.test_lambda_zero_column_is_arm13b_charge_on_shared_frames)
+At k = 0 the Theorem H frame and the C0 frame of arm 13b coincide (rho = 1 exactly, rho_lo = 1 - 2 t_1 ... ok
+test_vectorised_matches_scalar_reference (test_arm13c.TestCellCharge.test_vectorised_matches_scalar_reference) ... ok
+test_pairs_and_coefficients (test_arm13c.TestPairs.test_pairs_and_coefficients) ... ok
+test_bruteforce_tiny (test_arm13c.TestProgramme.test_bruteforce_tiny)
+The vectorised programme equals an explicit enumeration of every admitted index path (full tables), ... ok
+test_known_bodies_quick (test_arm13c.TestProgramme.test_known_bodies_quick)
+Cone, hull (ceiling path), radial optimum and two oblique cones (apex off centre; the e = 1 cone is ... ok
+test_oblique_cone_truth (test_arm13c.TestProgramme.test_oblique_cone_truth)
+The oblique cone's per-cell drag integrates to pi (1 + 3 e^2 / 2), and e = 0 is the right cone. ... ok
+test_random_concave_profiles_below_half (test_arm13c.TestSlopeLemmaH.test_random_concave_profiles_below_half)
+Lemma S in the Theorem H frame: for any concave nonincreasing rho on [0, 1/2] with rho(0) = 1 and ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.159s
+
+OK

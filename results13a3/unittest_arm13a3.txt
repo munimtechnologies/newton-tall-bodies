@@ -1,0 +1,13 @@
+test_equality_on_cone_and_ceiling (test_arm13a3.CouplingInequality.test_equality_on_cone_and_ceiling) ... ok
+test_holds_on_paraboloid (test_arm13a3.CouplingInequality.test_holds_on_paraboloid) ... ok
+test_holds_on_power_cones (test_arm13a3.CouplingInequality.test_holds_on_power_cones) ... ok
+test_coupled_never_lower (test_arm13a3.Orderings.test_coupled_never_lower) ... ok
+test_lambda_list (test_arm13a3.Orderings.test_lambda_list) ... ok
+test_lambda_zero_matches_cell_bound_p (test_arm13a3.SameAsArm13a.test_lambda_zero_matches_cell_bound_p) ... ok
+test_lambda_zero_matches_lemma_b (test_arm13a3.SameAsArm13a.test_lambda_zero_matches_lemma_b) ... ok
+test_small_coupled_runs_below_truth (test_arm13a3.Soundness.test_small_coupled_runs_below_truth) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.328s
+
+OK

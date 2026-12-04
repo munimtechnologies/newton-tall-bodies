@@ -1,9 +1,10 @@
 % Draft manuscript. Text CC BY 4.0. Code referred to: Apache-2.0,
 % https://github.com/munimtechnologies/newton-tall-bodies
-% Status: DRAFT 3 (2026-12-02). Not submitted anywhere. Written by AI agents working in the
+% Status: DRAFT 4 (2026-12-04). Not submitted anywhere. Written by AI agents working in the
 % name of MV2 of Munim, Inc.; no human expert has checked it. Authorship and any submission are
 % to be settled by Munim, Inc. before anything is sent to a preprint server or journal.
-% Changes from draft 1 are listed in paper/REVIEW-DRAFT1.md, from draft 2 in paper/CHANGES-DRAFT3.md.
+% Changes from draft 1 are listed in paper/REVIEW-DRAFT1.md, from draft 2 in paper/CHANGES-DRAFT3.md,
+% from draft 3 in paper/CHANGES-DRAFT4.md.
 \documentclass[11pt]{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
@@ -25,29 +26,32 @@
 minimal resistance in the limit of infinite height}
 
 \author{Munim, Inc.}
-\thanks{DRAFT 3, 2 December 2026. Authorship to be settled before any submission. The arguments,
+\thanks{DRAFT 4, 4 December 2026. Authorship to be settled before any submission. The arguments,
 code and numerical runs were produced by AI agents working in the name of MV2 of Munim, Inc. and
 have not yet been checked by a human expert. Repository, data and pre-registrations:
 \url{https://github.com/munimtechnologies/newton-tall-bodies}.}
 
-\date{2 December 2026 (draft 3)}
+\date{4 December 2026 (draft 4)}
 
 \begin{abstract}
 Lokutsievskiy, Wachsmuth and Zelikin showed that, as the height of the body tends to infinity,
 Newton's problem of minimal resistance for convex bodies over the unit disk $\D$ becomes the
-minimisation of $\Jinf(u)=\int_{\D}|\nabla u|^{-2}\,dx$ over concave $u:\D\to[0,1]$. Only upper
-bounds on $\min \Jinf$ were known, the best published one being $2.140225047120$ for a body of
-Lokutsievskiy and Zelikin. We give the first lower bounds and a new upper bound. (i) A
+minimisation of $\Jinf(u)=\int_{\D}|\nabla u|^{-2}\,dx$ over concave $u:\D\to[0,1]$. Apart from a
+weak bound $\pi/24$ that follows from Plakhov's single-impact infimum, only upper bounds on
+$\min \Jinf$ were known, the best published one being $2.140225047120$ for a body of
+Lokutsievskiy and Zelikin. We give the first nontrivial lower bounds and a new upper bound. (i) A
 computer-assisted proof gives $\min\Jinf\ge 1.440$ without outside results and $\min\Jinf\ge
 1.459$ if one also uses Bogosel's theorem on the convex subsets of the disk with largest perimeter
 at given area. The proof slices the body by height, applies H\"older's inequality on each level
 line, and couples neighbouring level sets through a Minkowski inclusion that is an equality for the
 cone; the resulting one-dimensional variational problem is bounded from below by a dynamic
 programme whose discretisation loss is given back to first order by a tangent-line (node-split)
-correction. (ii) Closed-form uncoupled versions give $\min\Jinf\ge\pi/4$ and $\min\Jinf\ge
+correction. Both values were reproduced by a separately written programme with directed rounding.
+(ii) Closed-form uncoupled versions give $\min\Jinf\ge\pi/4$ and $\min\Jinf\ge
 0.92449$; the latter argument is exact for radially symmetric bodies and reproduces the radial
-optimum $27\pi/32$. (iii) The coupled method can never give more than $\pi/2$, and its values
-point to a limit near $1.467$. (iv) An explicit convex body, the convex hull of the closed unit
+optimum $27\pi/32$. (iii) The coupled method can never give more than $\pi/2$, and an error model
+fixed before the finest runs, and confirmed on nine grids it had not seen, puts its limit at about
+$1.467$. (iv) An explicit convex body, the convex hull of the closed unit
 disk and $150$ points, has $\Jinf\in 2.1398034523529763023388335482427709411463\pm10^{-40}$,
 certified in exact and interval arithmetic, which is $4.2\cdot10^{-4}$ below the
 Lokutsievskiy--Zelikin value. Hence $1.459\le\min\Jinf\le2.13980345235297631$.
@@ -78,9 +82,24 @@ with $\Jinf(u)=+\infty$ when $\nabla u=0$ on a set of positive measure. (We use 
 \cite{LWZ} use the equivalent convex form $-1\le u\le 0$.) They proved that minimisers exist and
 are not radial, and they recorded the values $\pi$ for the cone, $27\pi/32=2.6507$ for the best
 radial body, about $2.1452$ for the ``screwdriver'' body and $2.140225047120$ for the limit of the
-Lokutsievskiy--Zelikin bodies \cite{LZ2020}. To our knowledge every number known for
-\eqref{eq:Jinf} so far has been an upper bound, that is, the value of an explicit body; we found no
-lower bound in the literature (searches of arXiv and the open web, 29 November to 2 December 2026).
+Lokutsievskiy--Zelikin bodies \cite{LZ2020}. The only lower bound on \eqref{eq:Jinf} that we could
+derive from the literature is the weak bound $\pi/24=0.1309$ of Remark~\ref{rem:plakhov}, which
+follows from Plakhov's infimum over single-impact bodies \cite{Plakhov}; we found no other
+(searches of arXiv and the open web, 29 November to 4 December 2026).
+
+\begin{remark}[the single-impact bound]\label{rem:plakhov}
+Plakhov \cite{Plakhov} computes the infimum $\phi(M)$ of $J_M$ over all piecewise smooth
+$u:\D\to[0,M]$ that satisfy the single-impact condition, a class that contains the piecewise
+smooth concave functions, as
+$\phi(M)=\pi\int_0^1\big(1-M/\sqrt{M^2+(1-r)^2}\big)\,r\,dr
+=\pi\big(\tfrac12-M\operatorname{arsinh}(1/M)+M\sqrt{M^2+1}-M^2\big)$
+(the closed form is our evaluation). For concave $v:\D\to[0,1]$ and $M>0$, $Mv$ is admissible
+for $J_M$ and $M^2J_M(Mv)=\int_\D M^2/(1+M^2|\nabla v|^2)\,dx\le\Jinf(v)$, so
+$\Jinf(v)\ge M^2\phi(M)$ for every $M$ (for piecewise smooth $v$). Expanding,
+$M^2\phi(M)=\pi/24+O(M^{-2})$, hence $\Jinf(v)\ge\pi/24$. This is eleven times below
+Theorem~\ref{thm:lower}, and below the elementary $\pi/4$ of Proposition~\ref{prop:closed}, because
+the single-impact class contains nonconvex bodies.
+\end{remark}
 
 \subsection*{Results}
 Let $\Pmax(a)$ denote the largest perimeter of a convex subset of the closed unit disk with area
@@ -104,10 +123,10 @@ of perimeter \cite[Theorem~6]{Bogosel} is used, every admissible $u$ satisfies $
 Theorem~\ref{thm:lower} is computer-assisted. The analytic part (Theorem~\ref{thm:coupled}) reduces
 the problem to a one-dimensional variational problem over area profiles $A(t)=|\{u>t\}|$, and
 Lemmas~\ref{lem:discrete} and \ref{lem:split} reduce that to a finite minimisation that is solved
-by dynamic programming. The current numerical evaluation uses floating-point arithmetic with a
-written rounding analysis and a relative safety margin of $10^{-9}$ (Section~\ref{sec:numerics}); an
-independently written evaluation with directed rounding of the programme of
-Lemma~\ref{lem:discrete} is pre-registered and pending (Remark~\ref{rem:verify}).
+by dynamic programming. The finite minimisation was evaluated twice: once in floating-point
+arithmetic with a written rounding analysis and a relative safety margin of $10^{-9}$, and once by a
+separately written programme in which every floating-point operation rounds in the safe direction,
+with no safety margin (Section~\ref{sec:numerics}, Remark~\ref{rem:verify}).
 
 \begin{proposition}[closed-form bounds]\label{prop:closed}
 For every admissible $u$,
@@ -126,10 +145,10 @@ $\pi/2$.
 \end{proposition}
 
 So the method of Theorem~\ref{thm:lower} is limited to $[1.459,\pi/2]$, and its values on
-successively finer grids point to a limit of the method near $1.466$--$1.467$ (an extrapolation,
-not a bound; Section~\ref{sec:numerics}). Section~\ref{sec:discussion} explains where the remaining
-gap to $2.1398$ comes from and describes a formulation that sees the coupling between heights that
-Theorem~\ref{thm:coupled} ignores.
+successively finer grids point to a limit of the method between $1.466$ and $1.468$ (an
+extrapolation, not a bound; Section~\ref{sec:numerics}). Section~\ref{sec:discussion} explains
+where the remaining gap to $2.1398$ comes from and describes a formulation that sees the coupling
+between heights that Theorem~\ref{thm:coupled} ignores.
 
 \section{Level sets}
 
@@ -301,6 +320,18 @@ nonincreasing in $t$, and, by Lemma~\ref{lem:mono}, nonincreasing in $a$. The sa
 $\Pmax$ replaced by any \emph{nondecreasing} $U\ge\Pmax$, such as $Q$; in the finite problem below
 only the values of an upper bound at grid points enter, and those need not be monotone.
 
+\begin{remark}[disks inside the level sets add nothing]\label{rem:disk}
+If $u(x_0)=1$, concavity puts the open disk of radius $1-s$ about $sx_0$ inside $K_s$ for every
+$s\in[0,1)$. Using that disk as the anchor of the chord argument behind \eqref{eq:4c}, in place of
+the base disk, gives the one-parameter family
+$P(t)\le\big((t-s)(-A'(t))+2A(t)\big)/(1-s)$, $0\le s<t$, which is \eqref{eq:4c} at $s=0$ and the
+inradius bound $P\le2A/(1-t)$ as $s\to t$. The right side is linear-fractional in $s$, so its
+minimum is at an end point, and Lemma~\ref{lem:path}(ii) in differential form,
+$-A'(t)\le2A(t)/(1-t)$, shows that the end point $s=0$ is the smaller. So the whole family is
+implied by \eqref{eq:4c} and Lemma~\ref{lem:path}(ii) and cannot raise the bound of
+Theorem~\ref{thm:coupled} (repository note \texttt{NOTE-DISK-ANCHOR-REDUNDANT.md}).
+\end{remark}
+
 \section{A finite problem and its evaluation}\label{sec:numerics}
 
 \begin{lemma}\label{lem:discrete}
@@ -386,7 +417,8 @@ $1-10^{-12}$, and the reported value is the computed minimum times $1-10^{-9}$. 
 with its credit takes at most about $25$ correctly rounded operations on nonnegative numbers and a
 path has at most $800$ cells, so the computed minimum is within a relative $4\cdot10^{-13}$ of the
 exact minimum of the finite problem; the margin $10^{-9}$ covers this with room to spare. This is a
-written error bound, not interval arithmetic.
+written error bound, not interval arithmetic; Remark~\ref{rem:verify} describes the independent
+evaluation with directed rounding.
 
 The programmes were tested against an exact brute force over all index paths on small grids (for
 Lemma~\ref{lem:split} with the closed-form credit and no bits), against the original, separately
@@ -413,6 +445,10 @@ lemma & perimeter bound $U$ & $N$ & $M$ & lower bound on $\min\Jinf$\\
 \ref{lem:discrete} & Bogosel & 100 & 64{,}000 & 1.433498782\\
 \ref{lem:discrete} & Bogosel & 400 & 64{,}000 & 1.442457935\\
 \ref{lem:discrete} & elementary $Q$ & 200 & 64{,}000 & 1.426660083\\
+\ref{lem:discrete} & Bogosel & 400 & 128{,}000 & 1.451179598\\
+\ref{lem:discrete} & Bogosel & 800 & 128{,}000 & 1.446257446\\
+\ref{lem:discrete} & Bogosel & 800 & 256{,}000 & 1.454924126\\
+\ref{lem:discrete} & elementary $Q$ & 800 & 256{,}000 & 1.438359083\\
 \ref{lem:split} & Bogosel & 100 & 8{,}000 & 1.435719621\\
 \ref{lem:split} & Bogosel & 200 & 16{,}000 & 1.450130143\\
 \ref{lem:split} & elementary $Q$ & 200 & 16{,}000 & 1.432908964\\
@@ -426,7 +462,7 @@ lemma & perimeter bound $U$ & $N$ & $M$ & lower bound on $\min\Jinf$\\
 \end{tabular}
 \caption{Values of the finite problems of Lemmas~\ref{lem:discrete} and \ref{lem:split} after the
 safety factor, truncated. Sources: repository files \texttt{results10/stdout.txt},
-\texttt{results10b/plan-B/coupled\_fine\_results.json} and
+\texttt{results10b/plan-*/}, \texttt{results10d/plan-*/} and
 \texttt{results10c/plan-*/split\_out/coupled\_split\_results.json}.}
 \label{tab:values}
 \end{table}
@@ -434,26 +470,45 @@ safety factor, truncated. Sources: repository files \texttt{results10/stdout.txt
 \begin{proof}[Proof of Theorem~\ref{thm:lower}]
 Theorem~\ref{thm:coupled} and Lemma~\ref{lem:split} with the two bold rows of
 Table~\ref{tab:values}, rounded down; the $Q$ row uses only Lemmas~\ref{lem:mono} and \ref{lem:Q}
-($U_j=Q(a_j)$ nudged up), the Bogosel row uses Remark~\ref{rem:bogosel} as well.
+($U_j=Q(a_j)$ nudged up), the Bogosel row uses Remark~\ref{rem:bogosel} as well. The directed
+evaluation of Remark~\ref{rem:verify} gives the same two values rounded down, without the safety
+factor.
 \end{proof}
 
-Along the ratio $M=80N$ the Bogosel values of Lemma~\ref{lem:split} are $1.435720$, $1.450130$ and
-$1.457937$ for $N=100,200,400$. Richardson extrapolation with an error of order $1/N$ gives
-$1.4657$ and Aitken's $\Delta^2$ gives $1.4672$. A two-term error model fitted to values of
-Lemma~\ref{lem:discrete} alone gave $1.4667$. These are extrapolations, not bounds. They indicate
-that the remaining loss of the finite problem is the time grid, and that the infimum in
-Theorem~\ref{thm:coupled} with Bogosel's $\Pmax$ is close to $1.467$.
-
-\begin{remark}[verification in progress]\label{rem:verify}
-Each value comes from one run of one implementation on one machine. A second programme, written
-separately, evaluates the finite problem of Lemma~\ref{lem:discrete} with every floating-point
-operation rounded in the safe direction (charged drops rounded down, time steps rounded up,
-numerators rounded down, denominators rounded up, path sums rounded down) and without a safety
-factor; it is pre-registered with its pass criteria in \texttt{PREREG-FLOOR-VERIFY.md} and has not
-yet run. It does not include the credit of Lemma~\ref{lem:split}; a directed-rounding version of
-that credit (subgradients rounded down, $h_c$ rounded down) is the next check. This draft will be
-revised when they have run.
+\begin{remark}[independent evaluation with directed rounding]\label{rem:verify}
+A second programme, written separately, evaluates the finite problem of Lemma~\ref{lem:split} with
+every floating-point operation rounded in the safe direction (charged drops, subgradients and $h_c$
+rounded down, time steps and denominators rounded up, numerators rounded down, path sums rounded
+down) and with no safety factor. Its pass criteria were fixed in advance (repository file
+\texttt{PREREG-FLOOR-VERIFY-SPLIT.md}). It gives $1.459581127620720$ (Bogosel, $N=800$,
+$M=32{,}000$) and $1.440852788378736$ (elementary, $N=400$, $M=32{,}000$), each below the
+floating-point value before its safety factor by a relative $8.4\cdot10^{-14}$ or less, and
+$0.919169353013275$ for the relaxation without coupling, below its exact infimum $0.924498$
+(\texttt{GRADE-FLOOR-VERIFY-SPLIT.md}). The floating-point programme was also re-run on a second
+machine and software stack, with identical output to every printed digit
+(\texttt{NOTE-COMPETE-REPLICATION-10C.md}). These checks exclude floating-point and platform error;
+they do not check the mathematics of Theorem~\ref{thm:coupled} and Lemmas~\ref{lem:discrete} and
+\ref{lem:split}, which rests on the proofs above.
 \end{remark}
+
+\subsection*{Where the method stops}
+Before the finest runs of Lemma~\ref{lem:discrete} we fitted the two-term model
+$V(N,M)\approx V_*-\alpha N/M-\beta/N$ (an area-grid loss proportional to the number of area cells
+charged per height step, and a time-grid loss) exactly to three Bogosel values, obtaining
+$\alpha=2.714816$, $\beta=2.891314$, $V_*=1.466654$, and recorded its predictions for grids it had
+not seen (repository file \texttt{PREREG-COUPLED-FINER.md}). Nine such grids, with $N$ from $100$
+to $800$ and $M$ from $32{,}000$ to $256{,}000$, then came in within $4\cdot10^{-4}$ of the model,
+seven of them within $2\cdot10^{-4}$, and all five predictions recorded with it held
+(\texttt{GRADE-COUPLED-FINE-A.md}, \texttt{GRADE-COUPLED-FINER-F.md},
+\texttt{GRADE-COUPLED-FINER-E.md}). On the finest grids the values lie slightly above the model; an
+exact refit on the three finest Bogosel grids gives $V_*=1.46734$. Along the ratio $M=80N$ the
+Bogosel values of Lemma~\ref{lem:split} are $1.435720$, $1.450130$ and $1.457937$ for
+$N=100,200,400$; Richardson extrapolation with an error of order $1/N$ gives $1.4657$ and Aitken's
+$\Delta^2$ gives $1.4672$. Both lemmas are discretisations of the same infimum in
+Theorem~\ref{thm:coupled}, so these are four estimates of one number. They are extrapolations, not
+bounds, and they place the infimum of Theorem~\ref{thm:coupled} with Bogosel's $\Pmax$ between about
+$1.466$ and $1.468$: the floor $1.459$ is within about $0.008$ of what this method can give, and a
+substantially higher floor needs a stronger inequality, not a finer grid.
 
 \section{The ceiling of the method}
 
@@ -498,7 +553,7 @@ test gate of that search has not yet passed (\texttt{GRADE-RUN7D.md}).
 \section{Discussion}\label{sec:discussion}
 
 The bracket $1.459\le\min\Jinf\le2.1398$ is wide, and Proposition~\ref{prop:ceiling} shows that
-Theorem~\ref{thm:coupled} cannot close it; Section~\ref{sec:numerics} suggests that it stops near
+Theorem~\ref{thm:coupled} cannot close it; Section~\ref{sec:numerics} indicates that it stops near
 $1.467$. Equality in Lemma~\ref{lem:holder} needs $|\nabla u|$
 constant on each level line; equality in \eqref{eq:4c} needs $h_t(\theta)$ to be affine in $t$ on
 $[0,t]$ in every direction. Both together force the support function of $K_t$ to be constant on
@@ -507,10 +562,16 @@ a centred circle. For any $K_t$ that contains the centred disk of radius $r(t)$ 
 $2A(t)=\int h_t\,dS_t\ge r(t)P(t)$, that is $P(t)\le2A(t)/r(t)$, while Theorem~\ref{thm:coupled}
 lets $P(t)$ approach $\Pmax(A(t))$ whatever the shape. Tracking $r(t)$ in the
 programme, using $r(s)\ge(1-\lambda)+\lambda r(t)$ from Lemma~\ref{lem:mink}, is the next step we
-are pursuing. A pre-registered check on the profile $A=\pi(1-t)$ that pins
-Proposition~\ref{prop:ceiling}, with the inradius bound used only below half height (where it can
-be proved for every body), gives $1.649>\pi/2$ there (\texttt{GRADE-ALLBODIES-HALF.md}); this is a
-single profile, not a bound.
+are pursuing. Pre-registered checks on the profile $A=\pi(1-t)$ that pins
+Proposition~\ref{prop:ceiling} give values above $\pi/2$: $1.649$ with the inradius bound used only
+below half height (\texttt{GRADE-ALLBODIES-HALF.md}), and $1.5799$ at $N=40$ and $1.6239$ at $N=80$
+for a cell charge that combines the inradius with the coupling \eqref{eq:4c} and is sound for every
+body (\texttt{GRADE-ARM13A3.md}). These are values on a single profile, not bounds. The first
+programmes that minimise such a charge over all profiles, which carry the inradius as a third
+state variable, passed all their soundness gates but give only $1.1557$ ($N=12$) and $1.1846$
+($N=16$) on the coarse grids they can afford (\texttt{GRADE-ARM13C.md}), below the two-dimensional
+programme's values at comparable resolution. Whether the inradius route passes $1.467$ at finer
+time grids is open.
 
 The pointwise form of \eqref{eq:4c} gives a sharper per-level bound, but it depends on the shape
 of $K_t$ and not only on $(t,A,-A')$. Formally, on each level line the normal speed $v=1/|\nabla u|$ satisfies $v\ge m:=(1-h_t)/t$ pointwise and
@@ -549,6 +610,17 @@ $\pi-4\ell+\frac{3\pi}{2}\ell^2-\frac43\ell^3$, minimal at $\ell=(3\pi-\sqrt{9\p
 with value $2.1452$, the screwdriver body of \cite{LWZ}. A convex relaxation or a dual certificate
 built on this two-variable form could see what Theorem~\ref{thm:coupled} cannot.
 
+\subsection*{Finite height}
+The same method applies to $J_M$ at finite height, with the integrand $1/(1+|\nabla u|^2)$ in place
+of $|\nabla u|^{-2}$ and a correspondingly modified node-split lemma. It gives the first nontrivial
+lower bounds for the classical problem: with Bogosel's theorem $\min J_M\ge1.3969$, $0.9310$,
+$0.5137$, $0.1512$ at $M=0.7$, $1$, $1.5$, $3$ (self-contained $1.3561$, $0.9078$, $0.5016$,
+$0.1478$), against $1.5455$, $1.1377$, $0.6999$ for Wachsmuth's bodies \cite{Wachsmuth2025} and
+$0.2594$ for Newton's radial body at $M=3$, and against Plakhov's single-impact infimum $0.18$,
+$0.10$, $0.05$ at the first three heights \cite{Plakhov}. The proofs and runs are in the repository
+(\texttt{FINITE-BOUND.md}, \texttt{PREREG-FINITE-SPLIT.md}, \texttt{GRADE-FINITE-SPLIT.md}) and will
+be written out in a separate section of a later draft.
+
 \section*{Data, code and use of AI}
 All code (Apache-2.0), raw outputs, pre-registrations and grades are in the repository named in the
 first footnote, archived on Zenodo. Every computational step was pre-registered with pass criteria
@@ -569,6 +641,8 @@ infinite height}, Calc. Var. Partial Differential Equations 61 (2022); arXiv:200
 aerodynamic problem in the class of bodies with vertical plane of symmetry and developable side
 boundary}, ESAIM Control Optim. Calc. Var. 26 (2020), 15; arXiv:1905.02028.
 \bibitem{Newton} I. Newton, \emph{Philosophiae Naturalis Principia Mathematica}, London, 1687.
+\bibitem{Plakhov} A. Plakhov, \emph{Newton's problem of minimal resistance under the single-impact
+assumption}, arXiv:1405.0122.
 \bibitem{Wachsmuth2025} G. Wachsmuth, \emph{New numerical solutions to Newton's problem of least
 resistance via a convex hull approach}, arXiv:2511.09177.
 \end{thebibliography}

@@ -1,0 +1,21 @@
+{
+ "floors": {
+  "A": 1.1557203632764355
+ },
+ "gates": {
+  "L1_A_bodies_feasible_and_cells_below_truth": true,
+  "L2_A_floor_below_body_charges_and_record": true,
+  "L3_A_path_complete_and_sums_to_value": true
+ },
+ "hull_charges": {
+  "A": 1.304065057906704
+ },
+ "old_floor": 1.4179,
+ "pi_over_2": 1.5707963267948966,
+ "predictions": {
+  "P13c_1_A_floor_in_1_05_1_40": true,
+  "P13c_3_A_floor_below_1_4179": true,
+  "P13c_5_A_hull_charge_above_pi_over_2": false
+ },
+ "record": 2.139803452352976
+}

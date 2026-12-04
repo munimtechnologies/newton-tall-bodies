@@ -1,0 +1,18 @@
+LAWS 13b A built seconds=5
+STEP k=0 g_seconds=0.0 need=1 plain_states=936 split_states=1872 min_plain=0.000000000 min_split=-0.122718463
+STEP k=1 g_seconds=0.1 need=13 plain_states=6655 split_states=13310 min_plain=0.000000000 min_split=-0.122955581
+STEP k=2 g_seconds=0.4 need=49 plain_states=19572 split_states=39144 min_plain=0.000000000 min_split=-0.245436926
+STEP k=3 g_seconds=0.9 need=106 plain_states=39584 split_states=79168 min_plain=0.000000000 min_split=-0.245674045
+STEP k=4 g_seconds=2.0 need=172 plain_states=69986 split_states=139972 min_plain=0.000000000 min_split=-0.368155390
+STEP k=5 g_seconds=3.5 need=256 plain_states=109485 split_states=218970 min_plain=0.000000000 min_split=-0.368392508
+STEP k=6 g_seconds=5.9 need=349 plain_states=162822 split_states=325644 min_plain=0.000000000 min_split=-0.490873853
+STEP k=7 g_seconds=9.7 need=462 plain_states=236505 split_states=473010 min_plain=0.000000000 min_split=-0.491110971
+STEP k=8 g_seconds=15.6 need=605 plain_states=332683 split_states=665366 min_plain=0.000000000 min_split=-0.613592316
+STEP k=9 g_seconds=25.2 need=773 plain_states=465685 split_states=931370 min_plain=0.000000000 min_split=-0.613829434
+STEP k=10 g_seconds=50.0 need=987 plain_states=644138 split_states=1288276 min_plain=0.000000000 min_split=-0.736310779
+STEP k=11 g_seconds=104.5 need=1249 plain_states=1514 split_states=1514 min_plain=1.141786935 min_split=1.082220676
+BODY 13b A cone feasible=True phi_ok=True plain=2.377982721 split=2.460099297 truth=3.141592654 excess_plain=-1.150e-02 excess_split=-1.068e-02
+BODY 13b A hull feasible=True phi_ok=True plain=1.326414215 split=1.366819449 truth=2.260874341 excess_plain=-5.917e-02 excess_split=-5.590e-02
+BODY 13b A radial feasible=True phi_ok=True plain=1.700052409 split=1.762300267 truth=2.650718801 excess_plain=-2.663e-02 excess_split=-1.453e-02
+RUN 13b A value_plain=1.141786935 value_split=1.082220676 floor=1.141786933 gain=-0.059566260 known_plain=1.1417869353329575 seconds=313
+SUMMARY {"floors": {"A": 1.1417869331911705}, "gates": {"M1_13b_A_bodies_feasible_cells_below_truth": true, "M2_13b_A_values_below_body_charges_and_record": true, "M3_13b_A_plain_reproduces_graded_value": true}, "old_floor": 1.4179, "pi_over_2": 1.5707963267948966, "plain": {"A": 1.1417869353329575}, "record": 2.139803452352976, "split": {"A": 1.0822206756751434}, "variant": "13b"}

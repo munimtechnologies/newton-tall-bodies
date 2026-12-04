@@ -1,0 +1,19 @@
+{
+ "floors": {
+  "B": 1.1845858357680663
+ },
+ "gates": {
+  "M1_13c_B_bodies_feasible_cells_below_truth": true,
+  "M2_13c_B_values_below_body_charges_and_record": true
+ },
+ "old_floor": 1.4179,
+ "pi_over_2": 1.5707963267948966,
+ "plain": {
+  "B": 1.1845858379526522
+ },
+ "record": 2.139803452352976,
+ "split": {
+  "B": 1.003127639925917
+ },
+ "variant": "13c"
+}

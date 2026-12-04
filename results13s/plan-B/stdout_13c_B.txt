@@ -1,0 +1,24 @@
+LAWS 13c B built seconds=9
+STEP k=0 g_seconds=0.1 need=1 plain_states=1837 split_states=3674 min_plain=0.000000000 min_split=-0.122718463
+STEP k=1 g_seconds=0.4 need=25 plain_states=25341 split_states=50682 min_plain=0.000000000 min_split=-0.122998567
+STEP k=2 g_seconds=2.5 need=165 plain_states=69173 split_states=138346 min_plain=0.000000000 min_split=-0.245436926
+STEP k=3 g_seconds=6.1 need=328 plain_states=138158 split_states=276316 min_plain=0.000000000 min_split=-0.245717030
+STEP k=4 g_seconds=13.0 need=523 plain_states=236531 split_states=473062 min_plain=0.000000000 min_split=-0.368155390
+STEP k=5 g_seconds=24.6 need=750 plain_states=371837 split_states=743674 min_plain=0.000000000 min_split=-0.368435494
+STEP k=6 g_seconds=42.9 need=1018 plain_states=531064 split_states=1062128 min_plain=0.000000000 min_split=-0.490873853
+STEP k=7 g_seconds=69.7 need=1292 plain_states=87013 split_states=174026 min_plain=0.000000000 min_split=-0.491153957
+STEP k=8 g_seconds=11.1 need=193 plain_states=120046 split_states=240092 min_plain=-0.000000000 min_split=-0.613872420
+STEP k=9 g_seconds=11.0 need=193 plain_states=127573 split_states=255146 min_plain=-0.000000000 min_split=-0.614152524
+STEP k=10 g_seconds=12.0 need=193 plain_states=133942 split_states=267884 min_plain=-0.000000000 min_split=-0.736310779
+STEP k=11 g_seconds=12.0 need=193 plain_states=139153 split_states=278306 min_plain=-0.000000000 min_split=-0.736590883
+STEP k=12 g_seconds=13.1 need=193 plain_states=143206 split_states=286412 min_plain=-0.000000000 min_split=-0.859029242
+STEP k=13 g_seconds=15.0 need=193 plain_states=146101 split_states=292202 min_plain=-0.000000000 min_split=-0.859309346
+STEP k=14 g_seconds=15.3 need=193 plain_states=147838 split_states=295676 min_plain=-0.000000000 min_split=-0.981747705
+STEP k=15 g_seconds=25.1 need=193 plain_states=193 split_states=193 min_plain=1.184585838 min_split=1.003127640
+BODY 13c B cone feasible=True phi_ok=True plain=2.504849690 split=2.611510219 truth=3.141592654 excess_plain=-1.032e-02 excess_split=-8.181e-03
+BODY 13c B hull feasible=True phi_ok=True plain=1.367243145 split=1.426432405 truth=2.260874341 excess_plain=-4.040e-02 excess_split=-3.631e-02
+BODY 13c B radial feasible=True phi_ok=True plain=1.802443048 split=1.892479656 truth=2.650718801 excess_plain=-1.997e-02 excess_split=-8.540e-03
+BODY 13c B oblique_cone_e050 feasible=True phi_ok=True plain=2.653435198 split=2.755585597 truth=4.319689899 excess_plain=-1.492e-02 excess_split=-1.278e-02
+BODY 13c B oblique_cone_e100 feasible=True phi_ok=True plain=3.240827553 split=3.333217941 truth=7.853981634 excess_plain=-2.872e-02 excess_split=-2.659e-02
+RUN 13c B value_plain=1.184585838 value_split=1.003127640 floor=1.184585836 gain=-0.181458198 known_plain=None seconds=820
+SUMMARY {"floors": {"B": 1.1845858357680663}, "gates": {"M1_13c_B_bodies_feasible_cells_below_truth": true, "M2_13c_B_values_below_body_charges_and_record": true}, "old_floor": 1.4179, "pi_over_2": 1.5707963267948966, "plain": {"B": 1.1845858379526522}, "record": 2.139803452352976, "split": {"B": 1.003127639925917}, "variant": "13c"}

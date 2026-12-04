@@ -1,0 +1,15 @@
+test_regrouping_and_vertex_minimum (test_arm13s.TestLemma8Algebra.test_regrouping_and_vertex_minimum)
+sum_k c_k (d_k h - phi_k + phi_(k+1)) = sum_k c_k d_k h + sum_(k=1..n-1) phi_k (c_(k-1) - c_k) when ... ok
+test_bruteforce_tiny_13b (test_arm13s.TestProgramme.test_bruteforce_tiny_13b) ... ok
+test_bruteforce_tiny_13c (test_arm13s.TestProgramme.test_bruteforce_tiny_13c) ... ok
+test_known_bodies_quick (test_arm13s.TestProgramme.test_known_bodies_quick)
+Every known body (two of them outside C0 for 13c): admitted, phi in [0, h], every plain and split cell ... ok
+test_plain_equals_original_programmes (test_arm13s.TestProgramme.test_plain_equals_original_programmes)
+The plain value equals arm13b_dp.run_dp and arm13c_dp.run_dp_h on the same grid. ... ok
+test_tables_13b (test_arm13s.TestTables.test_tables_13b) ... ok
+test_tables_13c (test_arm13s.TestTables.test_tables_13c) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.367s
+
+OK
