@@ -15,7 +15,8 @@ abstract: >-
   (PREREG-COUPLED-SPLIT.md, GRADE-COUPLED-SPLIT.md, REVIEW-LEMMA7.md) adds a node-split tangent-line
   correction (Lemma 7) and gives 1.440 elementary and 1.459 assuming Bogosel's Theorem 6. Arm 10w
   (GRADE-FLOOR-VERIFY-SPLIT.md) confirmed both floors with directed rounding, and a re-run on a second
-  machine and software stack reproduced them bit for bit (NOTE-COMPETE-REPLICATION-10C.md). A two-term
+  machine and software stack reproduced them bit for bit (NOTE-COMPETE-REPLICATION-10C.md); arm 10v
+  (GRADE-FLOOR-VERIFY.md) confirmed the earlier 1.442 and 1.426 the same way. A two-term
   error model fitted before the runs predicted nine unseen grids within 0.0004 (GRADE-COUPLED-FINE-A.md,
   GRADE-COUPLED-FINER-F.md, GRADE-COUPLED-FINER-E.md): the coupled relaxation's infimum is about
   1.466-1.468, and NOTE-ARM10-CEILING.md proves the method cannot pass pi/2. Arms 13a-13s add the
@@ -25,7 +26,8 @@ abstract: >-
   height: arm 12 (FINITE-BOUND.md) and arm 12s (PREREG-FINITE-SPLIT.md, Lemma F7,
   GRADE-FINITE-SPLIT.md) give the first nontrivial lower bounds for the classical concave problem:
   with Bogosel's theorem 1.3969, 0.9310, 0.5137, 0.1512 at heights 0.7, 1, 1.5, 3 (self-contained
-  1.3561, 0.9078, 0.5016, 0.1478), against best known bodies 1.5455, 1.1377, 0.6999 (Wachsmuth). The
+  1.3561, 0.9078, 0.5016, 0.1478), against best known bodies 1.5455, 1.1377, 0.6999 (Wachsmuth). Arm
+  12w (PREREG-FLOOR-VERIFY-FINITE.md, floor_verify_finite.py) re-checks them with directed rounding. The
   only earlier lower bound found is Plakhov's single-impact infimum (arXiv:1405.0122), about 0.18,
   0.10, 0.05 at finite height and pi/24 at infinite height (NOTE-PLAKHOV-SIC-BOUND.md). Arm 7c found a
   body with certified J_inf about 2.1397761, not claimed while its test gate has not passed
@@ -60,4 +62,4 @@ license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
 date-released: "2026-12-04"
-version: "0.9.8"
+version: "0.9.9"

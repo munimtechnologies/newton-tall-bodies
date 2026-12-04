@@ -34,6 +34,12 @@ SPLIT_NEED = ["PREREG-COUPLED-SPLIT.md", "coupled_split.py", "test_coupled_split
 S13_NEED = ["PREREG-ARM13S.md", "NOTE-ARM13S-SPLIT.md", "arm13s_split.py", "test_arm13s.py", "arm13b_dp.py",
             "arm13c_dp.py", "lemma_b.py"]
 VERIFY_NEED = ["PREREG-FLOOR-VERIFY.md", "floor_verify.py", "test_floor_verify.py", "coupled_bound.py"]
+VERIFY_SPLIT_NEED = VERIFY_NEED + ["PREREG-FLOOR-VERIFY-SPLIT.md", "floor_verify_split.py",
+                                   "test_floor_verify_split.py", "coupled_split.py"]
+FSPLIT_NEED = ["PREREG-FINITE-SPLIT.md", "finite_split.py", "test_finite_split.py", "finite_bound.py",
+               "coupled_bound.py", "results12/finite_results.json"]
+FVERIFY_NEED = FSPLIT_NEED + ["PREREG-FLOOR-VERIFY-FINITE.md", "floor_verify_finite.py",
+                              "test_floor_verify_finite.py"]
 
 
 def _finer(plan):
@@ -42,6 +48,19 @@ def _finer(plan):
                       ("unittest_coupled_fine.txt", ["-m", "unittest", "-v", "test_coupled_fine"], True),
                       ("unittest_coupled_bound.txt", ["-m", "unittest", "-v", "test_coupled_bound"], True),
                       ("stdout.txt", ["coupled_finer.py", "{out}/finer_out", plan], False)]}
+
+
+def _fsplit(plan):
+    return {"need": FSPLIT_NEED,
+            "steps": [("unittest_finite_split.txt", ["-m", "unittest", "-v", "test_finite_split"], True),
+                      ("stdout.txt", ["finite_split.py", "{out}/fsplit_out", plan], False)]}
+
+
+def _fverify(plan):
+    return {"need": FVERIFY_NEED,
+            "steps": [("unittest_floor_verify_finite.txt", ["-m", "unittest", "-v", "test_floor_verify_finite"],
+                       True),
+                      ("stdout.txt", ["floor_verify_finite.py", "{out}/verify_finite_out", plan], False)]}
 
 
 PLANS = {
@@ -115,6 +134,21 @@ PLANS = {
         "need": VERIFY_NEED,
         "steps": [("unittest_floor_verify.txt", ["-m", "unittest", "-v", "test_floor_verify"], True),
                   ("stdout.txt", ["floor_verify.py", "{out}/verify_out", "V"], False)]},
+    # Arm 10w (PREREG-FLOOR-VERIFY-SPLIT.md): the node-split floor (1.459 / 1.440) re-evaluated with directed
+    # rounding; gate W0 runs its tests at the same commit, then plan W (its first run is S0).
+    "floor-verify-split": {
+        "need": VERIFY_SPLIT_NEED,
+        "steps": [("unittest_floor_verify_split.txt", ["-m", "unittest", "-v", "test_floor_verify_split"], True),
+                  ("stdout.txt", ["floor_verify_split.py", "{out}/verify_split_out", "W"], False)]},
+    # Arm 12s (PREREG-FINITE-SPLIT.md): the finite-height floors with the node-split charge (Lemma F7); gate Z0
+    # runs its tests at the same commit, then the plan (plan A starts with the X1 reproduction of arm 12).
+    "finite-split-A": _fsplit("A"),
+    "finite-split-B": _fsplit("B"),
+    # Arm 12w (PREREG-FLOOR-VERIFY-FINITE.md): the finite-height floors re-evaluated with directed rounding; gate
+    # Y0 runs its tests at the same commit, then plan E (elementary floors, S1, X1), B1 or B2 (Bogosel floors).
+    "finite-verify-E": _fverify("E"),
+    "finite-verify-B1": _fverify("B1"),
+    "finite-verify-B2": _fverify("B2"),
 }
 
 

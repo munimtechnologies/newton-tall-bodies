@@ -1,0 +1,160 @@
+{
+ "study": "newton-tall-bodies arm 10v, pre-registered in PREREG-FLOOR-VERIFY.md",
+ "theorem": "COUPLED-BOUND.md Theorem 2 and Lemma 6 (unchanged)",
+ "constants": {
+  "CAP_V": 2.0,
+  "SLACK": 1e-09,
+  "UP": 1.000000000001,
+  "record_hi": 2.139803452352976
+ },
+ "plan": "V",
+ "runs": [
+  {
+   "N": 100,
+   "M": 8000,
+   "coupling": true,
+   "constraints": true,
+   "cap": 2.0,
+   "value_directed": 1.4038054833041513,
+   "hit_cap": false,
+   "max_band": 510,
+   "U": "bogosel",
+   "seconds": 29.3,
+   "path_recomputed": 1.403805483304161,
+   "path_rel_diff": 6.959627051538306e-15,
+   "path_bad_steps": [],
+   "published_dp": 1.403805483304161,
+   "published_rel_diff": 6.959627051538258e-15,
+   "known_paths": {
+    "cone": {
+     "cost": 2.973954990206096,
+     "feasible": true
+    },
+    "radial": {
+     "cost": 2.1054159839280926,
+     "feasible": true
+    },
+    "ceiling": {
+     "cost": 1.4977347615550085,
+     "feasible": true
+    }
+   },
+   "checks": {
+    "path_recomputed_close": true,
+    "value_not_above_path": true,
+    "path_feasible": true,
+    "known_paths_feasible": true,
+    "below_known_paths": true,
+    "ceiling_S1": true,
+    "below_record": true,
+    "no_cap": true,
+    "matches_published_dp": true
+   },
+   "ok": true
+  },
+  {
+   "N": 400,
+   "M": 64000,
+   "coupling": true,
+   "constraints": true,
+   "cap": 2.0,
+   "value_directed": 1.4424579373036692,
+   "hit_cap": false,
+   "max_band": 1612,
+   "U": "bogosel",
+   "seconds": 2692.3,
+   "path_recomputed": 1.4424579373037005,
+   "path_rel_diff": 2.1704819589368955e-14,
+   "path_bad_steps": [],
+   "published_dp": 1.442457937303701,
+   "published_rel_diff": 2.2012689370777958e-14,
+   "known_paths": {
+    "cone": {
+     "cost": 3.079244423875762,
+     "feasible": true
+    },
+    "radial": {
+     "cost": 2.174844908664363,
+     "feasible": true
+    },
+    "ceiling": {
+     "cost": 1.5425131321749166,
+     "feasible": true
+    }
+   },
+   "checks": {
+    "path_recomputed_close": true,
+    "value_not_above_path": true,
+    "path_feasible": true,
+    "known_paths_feasible": true,
+    "below_known_paths": true,
+    "ceiling_S1": true,
+    "below_record": true,
+    "no_cap": true,
+    "matches_published_dp": true
+   },
+   "ok": true
+  },
+  {
+   "N": 200,
+   "M": 64000,
+   "coupling": true,
+   "constraints": true,
+   "cap": 2.0,
+   "value_directed": 1.4266600847335495,
+   "hit_cap": false,
+   "max_band": 2558,
+   "U": "elem",
+   "seconds": 2142.5,
+   "path_recomputed": 1.4266600847335675,
+   "path_rel_diff": 1.2606796244871898e-14,
+   "path_bad_steps": [],
+   "published_dp": 1.426660084733568,
+   "published_rel_diff": 1.2918075164498198e-14,
+   "known_paths": {
+    "cone": {
+     "cost": 3.0757612577944715,
+     "feasible": true
+    },
+    "radial": {
+     "cost": 2.1756293165992404,
+     "feasible": true
+    },
+    "ceiling": {
+     "cost": 1.5435663738420053,
+     "feasible": true
+    }
+   },
+   "checks": {
+    "path_recomputed_close": true,
+    "value_not_above_path": true,
+    "path_feasible": true,
+    "known_paths_feasible": true,
+    "below_known_paths": true,
+    "ceiling_S1": true,
+    "below_record": true,
+    "no_cap": true,
+    "matches_published_dp": true
+   },
+   "ok": true
+  }
+ ],
+ "summary": {
+  "plan": "V",
+  "gates": "ok",
+  "values_directed": {
+   "bogosel_100_8000": 1.4038054833041513,
+   "bogosel_400_64000": 1.4424579373036692,
+   "elem_200_64000": 1.4266600847335495
+  },
+  "bogosel_best": 1.4424579373036692,
+  "elem_best": 1.4266600847335495,
+  "floor_bogosel_3dp": 1.442,
+  "floor_elem_3dp": 1.426,
+  "confirms_1.442": true,
+  "confirms_1.426": true,
+  "max_rel_diff_vs_published_dp": 2.2012689370777958e-14,
+  "PV1_all_within_1e-12_of_published_dp": true
+ },
+ "elapsed_s": 4873.6
+}

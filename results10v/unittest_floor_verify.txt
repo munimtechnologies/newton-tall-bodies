@@ -1,0 +1,23 @@
+test_band_wider_than_published_programme (test_floor_verify.BandIsSound.test_band_wider_than_published_programme) ... ok
+test_transitions_just_outside_the_band_cost_at_least_the_cap (test_floor_verify.BandIsSound.test_transitions_just_outside_the_band_cost_at_least_the_cap) ... ok
+test_exact_brute_force_on_tiny_grids (test_floor_verify.BruteForce.test_exact_brute_force_on_tiny_grids) ... ok
+test_charge_is_a_tight_lower_bound (test_floor_verify.ChargeLowerBound.test_charge_is_a_tight_lower_bound) ... ok
+test_charge_vectorised_equals_scalar (test_floor_verify.ChargeLowerBound.test_charge_vectorised_equals_scalar) ... ok
+test_zero_and_negative_drops_cost_nothing (test_floor_verify.ChargeLowerBound.test_zero_and_negative_drops_cost_nothing) ... ok
+test_bracket_basic_operations (test_floor_verify.DirectedHelpers.test_bracket_basic_operations) ... ok
+test_dn_up_on_arrays (test_floor_verify.DirectedHelpers.test_dn_up_on_arrays) ... ok
+test_eight_settings_two_grids (test_floor_verify.MatchesPublishedProgramme.test_eight_settings_two_grids) ... ok
+test_uncoupled_unconstrained_below_continuum (test_floor_verify.MatchesPublishedProgramme.test_uncoupled_unconstrained_below_continuum) ... ok
+test_floor3_rounds_down (test_floor_verify.RunAndPath.test_floor3_rounds_down) ... ok
+test_main_quick_writes_results (test_floor_verify.RunAndPath.test_main_quick_writes_results) ... RUN bogosel 20 1000 value_directed=1.278575326220546 ok=True band=188 published_dp=None rel=None s=0.4
+CHECK bogosel 20 1000 {"path_recomputed_close": true, "value_not_above_path": true, "path_feasible": true, "known_paths_feasible": true, "below_known_paths": true, "ceiling_S1": true, "below_record": true, "no_cap": true, "matches_published_dp": true} path_rel=2.95e-15 cone=2.634885767 radial=1.882754342 ceiling=1.353230329
+RUN elem 20 2000 value_directed=1.280473302918129 ok=True band=373 published_dp=None rel=None s=1.4
+CHECK elem 20 2000 {"path_recomputed_close": true, "value_not_above_path": true, "path_feasible": true, "known_paths_feasible": true, "below_known_paths": true, "ceiling_S1": true, "below_record": true, "no_cap": true, "matches_published_dp": true} path_rel=2.77e-15 cone=2.683112823 radial=1.922273642 ceiling=1.380942062
+SUMMARY {"plan": "quick", "gates": "ok", "values_directed": {"bogosel_20_1000": 1.2785753262205464, "elem_20_2000": 1.280473302918129}, "bogosel_best": 1.2785753262205464, "elem_best": 1.280473302918129, "floor_bogosel_3dp": 1.278, "floor_elem_3dp": 1.28, "confirms_1.442": false, "confirms_1.426": false, "max_rel_diff_vs_published_dp": null, "PV1_all_within_1e-12_of_published_dp": null}
+ok
+test_quick_run_checks (test_floor_verify.RunAndPath.test_quick_run_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 13.239s
+
+OK

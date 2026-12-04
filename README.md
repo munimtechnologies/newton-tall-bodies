@@ -25,7 +25,8 @@ J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u
   Brunn-Minkowski coupling of neighbouring level sets (COUPLED-BOUND.md), evaluated by a dynamic programme with a
   node-split tangent-line correction (Lemma 7, PREREG-COUPLED-SPLIT.md, GRADE-COUPLED-SPLIT.md, REVIEW-LEMMA7.md).
   Confirmed by a second programme with directed rounding (arm 10w, GRADE-FLOOR-VERIFY-SPLIT.md) and re-run
-  bit-for-bit on a second machine and software stack (NOTE-COMPETE-REPLICATION-10C.md). The only earlier bound
+  bit-for-bit on a second machine and software stack (NOTE-COMPETE-REPLICATION-10C.md). The earlier floors 1.442
+  and 1.426 were confirmed the same way (arm 10v, GRADE-FLOOR-VERIFY.md, 2026-12-04). The only earlier bound
   that follows from published work is about pi/24 = 0.131 (NOTE-PLAKHOV-SIC-BOUND.md).
   Article: https://www.munimtech.com/research/newton-infinite-height-lower-bound
 - **Where this method stops.** A two-term error model fitted before the runs predicted nine unseen grids within
@@ -60,11 +61,15 @@ GRADE-FINITE-SPLIT.md). The only earlier lower bound we found is Plakhov's infim
 (arXiv:1405.0122), about 0.18, 0.10 and 0.05 at M = 0.7, 1, 1.5 (NOTE-PLAKHOV-SIC-BOUND.md).
 Article: https://www.munimtech.com/research/newton-finite-height-lower-bound
 
+**Arm 12w (pre-registered 2026-12-04, not yet run):** a second programme with directed rounding,
+`floor_verify_finite.py` (PREREG-FLOOR-VERIFY-FINITE.md), re-checks all eight finite-height floors without a
+safety factor, as arm 10w did at infinite height.
+
 ### Limits
 
-Floors other than arm 10w's are floating-point evaluations with a written rounding argument and a relative safety
-factor of 1e-9, not interval arithmetic. The sharper floors assume Bogosel's Theorem 6, an arXiv preprint. The
-manuscript in paper/ (full proofs, draft 4) has not been submitted or refereed.
+Floors other than those of arms 10v and 10w are floating-point evaluations with a written rounding argument and a
+relative safety factor of 1e-9, not interval arithmetic. The sharper floors assume Bogosel's Theorem 6, an arXiv
+preprint. The manuscript in paper/ (full proofs, draft 4) has not been submitted or refereed.
 
 ## Files
 
@@ -72,8 +77,9 @@ manuscript in paper/ (full proofs, draft 4) has not been submitted or refereed.
   `exact_hull.py` (60/90-digit exact rim walk), `certify.py` (rigorous enclosures), `job_*.py`.
 - Lower bounds: `lower_bound.py` (arm 9), `coupled_bound.py`, `coupled_fine.py`, `coupled_finer.py`,
   `coupled_split.py` (arm 10, 10b, 10d, 10c), `floor_verify.py` and `floor_verify_split.py` (directed rounding,
-  arms 10v and 10w), `finite_bound.py` and `finite_split.py` (arms 12 and 12s), `arm13*.py` (inradius programmes),
-  `matched_grid.py` (the matched-grid control for arm 13c).
+  arms 10v and 10w), `finite_bound.py` and `finite_split.py` (arms 12 and 12s), `floor_verify_finite.py`
+  (directed rounding, arm 12w), `arm13*.py` (inradius programmes), `matched_grid.py` (the matched-grid control
+  for arm 13c).
 - `run_from_repo.py <plan> <out-dir>` runs a plan's tests and then the plan, as the compete jobs do.
 - `results*/`: run logs and results JSON for each graded run. `paper/`: the manuscript.
 
