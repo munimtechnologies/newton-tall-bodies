@@ -1,0 +1,14 @@
+test_back_pointer_memory (test_coupled_finer.Grids.test_back_pointer_memory) ... ok
+test_band_argument_and_int16_on_every_planned_grid (test_coupled_finer.Grids.test_band_argument_and_int16_on_every_planned_grid) ... ok
+test_rounding_margin (test_coupled_finer.Grids.test_rounding_margin) ... ok
+test_out_of_sample_values_stated_in_the_preregistration (test_coupled_finer.Model.test_out_of_sample_values_stated_in_the_preregistration) ... ok
+test_predictions_table (test_coupled_finer.Model.test_predictions_table) ... ok
+test_reproduces_the_fitted_values (test_coupled_finer.Model.test_reproduces_the_fitted_values) ... ok
+test_h1_passes_and_fails (test_coupled_finer.SummaryGates.test_h1_passes_and_fails) ... ok
+test_h2_check_and_band (test_coupled_finer.SummaryGates.test_h2_check_and_band) ... ok
+test_quick_plan_runs_and_passes (test_coupled_finer.SummaryGates.test_quick_plan_runs_and_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.026s
+
+OK

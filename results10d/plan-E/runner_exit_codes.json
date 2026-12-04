@@ -1,0 +1,10 @@
+{
+ "commit": "d3403a7aef765308958f006edb14afbae7e7bdb6",
+ "plan": "coupled-finer-E",
+ "exit_codes": {
+  "unittest_coupled_finer.txt": 0,
+  "unittest_coupled_fine.txt": 0,
+  "unittest_coupled_bound.txt": 0,
+  "stdout.txt": 0
+ }
+}

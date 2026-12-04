@@ -1,0 +1,9 @@
+{
+ "commit": "4a824a472c866df22a77f82ea64b21045de01428",
+ "plan": "coupled-fine-A",
+ "exit_codes": {
+  "unittest_coupled_fine.txt": 0,
+  "unittest_coupled_bound.txt": 0,
+  "stdout.txt": 0
+ }
+}

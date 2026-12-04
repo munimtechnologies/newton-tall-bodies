@@ -8,7 +8,7 @@ height. By MV2 of Munim, Inc. (mv2@munimtech.com). Code Apache-2.0, text and dat
 All code, proofs, grades and reviews here were made by AI agents working in MV2's name. **No human expert has
 reviewed them yet.** Every study was pre-registered (PREREG-*.md, FINITE-BOUND.md, AMENDMENT-*.md) before its
 output was seen and graded by hand afterwards (GRADE-*.md); failed gates and failed predictions are reported in the
-grade files, not hidden. (This README was rewritten on 2026-12-04; the previous version described arms 1 to 8 only.)
+grade files, not hidden.
 
 ## Results so far
 
@@ -24,9 +24,20 @@ J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u
   (arXiv:2402.05648, Theorem 6), or below **1.440** with no outside theorem. Level-line Hoelder bound plus a
   Brunn-Minkowski coupling of neighbouring level sets (COUPLED-BOUND.md), evaluated by a dynamic programme with a
   node-split tangent-line correction (Lemma 7, PREREG-COUPLED-SPLIT.md, GRADE-COUPLED-SPLIT.md, REVIEW-LEMMA7.md).
-  Confirmed on 2026-12-03 by a second programme with directed rounding (arm 10w, GRADE-FLOOR-VERIFY-SPLIT.md).
-  The method cannot pass pi/2 (NOTE-ARM10-CEILING.md); the inradius programmes (arms 13s, 13c) aim past it.
+  Confirmed by a second programme with directed rounding (arm 10w, GRADE-FLOOR-VERIFY-SPLIT.md) and re-run
+  bit-for-bit on a second machine and software stack (NOTE-COMPETE-REPLICATION-10C.md). The only earlier bound
+  that follows from published work is about pi/24 = 0.131 (NOTE-PLAKHOV-SIC-BOUND.md).
   Article: https://www.munimtech.com/research/newton-infinite-height-lower-bound
+- **Where this method stops.** A two-term error model fitted before the runs predicted nine unseen grids within
+  0.0004, seven within 0.0002 (GRADE-COUPLED-FINE-A.md, GRADE-COUPLED-FINER-F.md, GRADE-COUPLED-FINER-E.md; all
+  five arm 10d predictions held). The coupled relaxation's infimum is about 1.466-1.468 (four estimates), and the
+  method can never pass pi/2 (NOTE-ARM10-CEILING.md).
+- **Inradius programmes (arms 13a-13s), graded 2026-12-04.** On the profile that holds the coupled method at
+  pi/2, the sound inradius-and-coupling charge is 1.5799 at N = 40 and 1.6239 at N = 80 (GRADE-ARM13A3.md): the
+  cell inequality beats pi/2 there. The programmes that minimise over every body are far below the published
+  floor on the grids run so far: 1.1557 (N = 12) and 1.1846 (N = 16) (GRADE-ARM13C.md). The node-split variant
+  lost value because of its pair choice (GRADE-ARM13S.md); NOTE-ARM13S-PAIR-CHOICE.md proves a choice that
+  cannot lose. A matched-grid control (PREREG-MATCHED-GRID.md, matched_grid.py) is queued.
 - Earlier arms: arm 1 (from a screwdriver body, 23 free points: 2.139937510758229), arm 5 (a sharp threshold: the
   straddle helps only when the ridge half-length a < 1/sqrt(3), with the gain scaling like (1 - 3a^2)^4), arms 3-4
   (certified small edits of the LZ body), arm 6 (exact rim evaluation; its first test gate failed on a sign error, see its
@@ -47,20 +58,22 @@ F(u) = int over the unit disk of dx / (1 + |grad u|^2), over concave u with 0 <=
 Arm 12 (FINITE-BOUND.md, GRADE-RUN12-FINAL.md, GRADE-F0C.md) and arm 12s (Lemma F7, PREREG-FINITE-SPLIT.md,
 GRADE-FINITE-SPLIT.md). The only earlier lower bound we found is Plakhov's infimum over all single-impact bodies
 (arXiv:1405.0122), about 0.18, 0.10 and 0.05 at M = 0.7, 1, 1.5 (NOTE-PLAKHOV-SIC-BOUND.md).
+Article: https://www.munimtech.com/research/newton-finite-height-lower-bound
 
 ### Limits
 
 Floors other than arm 10w's are floating-point evaluations with a written rounding argument and a relative safety
 factor of 1e-9, not interval arithmetic. The sharper floors assume Bogosel's Theorem 6, an arXiv preprint. The
-manuscript in paper/ (full proofs) has not been submitted or refereed.
+manuscript in paper/ (full proofs, draft 4) has not been submitted or refereed.
 
 ## Files
 
 - Upper bounds: `newton_hull.py` (main evaluator, torch), `verify_poly.py` (independent Qhull check),
   `exact_hull.py` (60/90-digit exact rim walk), `certify.py` (rigorous enclosures), `job_*.py`.
 - Lower bounds: `lower_bound.py` (arm 9), `coupled_bound.py`, `coupled_fine.py`, `coupled_finer.py`,
-  `coupled_split.py` (arm 10, 10b, 10c), `floor_verify.py` and `floor_verify_split.py` (directed rounding, arms 10v
-  and 10w), `finite_bound.py` and `finite_split.py` (arms 12 and 12s), `arm13*.py` (inradius programmes).
+  `coupled_split.py` (arm 10, 10b, 10d, 10c), `floor_verify.py` and `floor_verify_split.py` (directed rounding,
+  arms 10v and 10w), `finite_bound.py` and `finite_split.py` (arms 12 and 12s), `arm13*.py` (inradius programmes),
+  `matched_grid.py` (the matched-grid control for arm 13c).
 - `run_from_repo.py <plan> <out-dir>` runs a plan's tests and then the plan, as the compete jobs do.
 - `results*/`: run logs and results JSON for each graded run. `paper/`: the manuscript.
 

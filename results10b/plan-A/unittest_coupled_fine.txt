@@ -1,0 +1,13 @@
+test_band_argument_on_every_planned_grid (test_coupled_fine.BandAndCap.test_band_argument_on_every_planned_grid) ... ok
+test_cap_is_above_the_ceiling (test_coupled_fine.BandAndCap.test_cap_is_above_the_ceiling) ... ok
+test_smaller_cap_gives_same_value_below_it (test_coupled_fine.BandAndCap.test_smaller_cap_gives_same_value_below_it) ... ok
+test_keep_path_does_not_change_value (test_coupled_fine.MatchesPublishedProgramme.test_keep_path_does_not_change_value) ... ok
+test_matches_brute_force_all_settings (test_coupled_fine.MatchesPublishedProgramme.test_matches_brute_force_all_settings) ... ok
+test_matches_coupled_bound_dp_all_settings (test_coupled_fine.MatchesPublishedProgramme.test_matches_coupled_bound_dp_all_settings) ... ok
+test_path_costs_its_value_and_is_feasible (test_coupled_fine.PathRecovery.test_path_costs_its_value_and_is_feasible) ... ok
+test_quick_plan_runs_and_passes_its_checks (test_coupled_fine.Summary.test_quick_plan_runs_and_passes_its_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 22.396s
+
+OK

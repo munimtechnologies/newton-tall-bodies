@@ -14,20 +14,24 @@ abstract: >-
   P <= t(-A') + 2A between neighbouring level sets, evaluated by a dynamic programme). Arm 10c
   (PREREG-COUPLED-SPLIT.md, GRADE-COUPLED-SPLIT.md, REVIEW-LEMMA7.md) adds a node-split tangent-line
   correction (Lemma 7) and gives 1.440 elementary and 1.459 assuming Bogosel's Theorem 6. Arm 10w
-  (PREREG-FLOOR-VERIFY-SPLIT.md, floor_verify_split.py) recomputed both floors with a second programme
-  in which every floating-point step rounds in the safe direction and confirmed them (GRADE-FLOOR-VERIFY-SPLIT.md,
-  2026-12-04). Extrapolation puts the method's own limit near 1.467; NOTE-ARM10-CEILING.md proves it
-  cannot pass pi/2. Arms 13a-13c (NOTE-ARM13*.md, PREREG-ARM13*.md) add the inradius of each level set,
-  aimed at a floor above pi/2; pre-registered, running. Finite height: arm 12 (FINITE-BOUND.md,
-  finite_bound.py) and arm 12s (PREREG-FINITE-SPLIT.md, finite_split.py, Lemma F7, GRADE-FINITE-SPLIT.md)
-  give the first nontrivial lower bounds for the classical concave problem: with Bogosel's theorem
-  1.3969, 0.9310, 0.5137, 0.1512 at heights 0.7, 1, 1.5, 3 (self-contained 1.3561, 0.9078, 0.5016,
-  0.1478), against best known bodies 1.5455, 1.1377, 0.6999 (Wachsmuth). The only earlier lower bound
-  found is Plakhov's single-impact infimum (arXiv:1405.0122), about 0.18, 0.10, 0.05
-  (NOTE-PLAKHOV-SIC-BOUND.md). Arm 7c found a body with certified J_inf about 2.1397761, not claimed
-  while its test gate has not passed (GRADE-RUN7D.md, AMENDMENT-13.md). paper/ holds a manuscript with
-  full proofs (draft 3), not submitted. Made with AI agents working in the name of MV2 (Munim, Inc.);
-  no human expert has reviewed it yet.
+  (GRADE-FLOOR-VERIFY-SPLIT.md) confirmed both floors with directed rounding, and a re-run on a second
+  machine and software stack reproduced them bit for bit (NOTE-COMPETE-REPLICATION-10C.md). A two-term
+  error model fitted before the runs predicted nine unseen grids within 0.0004 (GRADE-COUPLED-FINE-A.md,
+  GRADE-COUPLED-FINER-F.md, GRADE-COUPLED-FINER-E.md): the coupled relaxation's infimum is about
+  1.466-1.468, and NOTE-ARM10-CEILING.md proves the method cannot pass pi/2. Arms 13a-13s add the
+  inradius of each level set: on the profile that holds the coupled method at pi/2 the inradius charge
+  reaches 1.6239 (GRADE-ARM13A3.md), but the all-bodies programmes give only 1.1557 and 1.1846 on the
+  coarse grids run so far (GRADE-ARM13C.md, GRADE-ARM13S.md, NOTE-ARM13S-PAIR-CHOICE.md). Finite
+  height: arm 12 (FINITE-BOUND.md) and arm 12s (PREREG-FINITE-SPLIT.md, Lemma F7,
+  GRADE-FINITE-SPLIT.md) give the first nontrivial lower bounds for the classical concave problem:
+  with Bogosel's theorem 1.3969, 0.9310, 0.5137, 0.1512 at heights 0.7, 1, 1.5, 3 (self-contained
+  1.3561, 0.9078, 0.5016, 0.1478), against best known bodies 1.5455, 1.1377, 0.6999 (Wachsmuth). The
+  only earlier lower bound found is Plakhov's single-impact infimum (arXiv:1405.0122), about 0.18,
+  0.10, 0.05 at finite height and pi/24 at infinite height (NOTE-PLAKHOV-SIC-BOUND.md). Arm 7c found a
+  body with certified J_inf about 2.1397761, not claimed while its test gate has not passed
+  (GRADE-RUN7D.md, AMENDMENT-13.md). paper/ holds a manuscript with full proofs (draft 4), not
+  submitted. Made with AI agents working in the name of MV2 (Munim, Inc.); no human expert has
+  reviewed it yet.
 authors:
   - name: "MV2, Munim, Inc."
     email: mv2@munimtech.com
@@ -56,4 +60,4 @@ license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
 date-released: "2026-12-04"
-version: "0.9.7"
+version: "0.9.8"
