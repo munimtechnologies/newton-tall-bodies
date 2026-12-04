@@ -1,0 +1,22 @@
+test_band_and_cap_do_not_change_value (test_finite_split.DPTests.test_band_and_cap_do_not_change_value) ... ok
+test_bruteforce_small (test_finite_split.DPTests.test_bruteforce_small) ... ok
+test_path_recompute (test_finite_split.DPTests.test_path_recompute) ... ok
+test_split_false_is_finite_bound_dp (test_finite_split.DPTests.test_split_false_is_finite_bound_dp) ... ok
+test_disk_split_below_radial (test_finite_split.LemmaTests.test_disk_split_below_radial)
+Soundness check S1 on a small grid: the disk relaxation with the correction stays below Newton's radial ... ok
+test_known_bodies (test_finite_split.LemmaTests.test_known_bodies)
+plain <= split <= jensen <= true F for Newton's radial body and the cone; the DP is below both. ... ok
+test_random_profiles_split_le_jensen (test_finite_split.LemmaTests.test_random_profiles_split_le_jensen)
+Lemma F7 on arbitrary nonincreasing area profiles (not only bodies): plain <= split <= jensen. ... ok
+test_band_lower_bound_on_charge (test_finite_split.SlopeTests.test_band_lower_bound_on_charge)
+phi(x) >= x - 1/2, so G(L, w) >= w - L/2 (the band's premise). ... ok
+test_slope_in_zero_one (test_finite_split.SlopeTests.test_slope_in_zero_one) ... ok
+test_slope_matches_central_difference (test_finite_split.SlopeTests.test_slope_matches_central_difference) ... ok
+test_tangent_line_lies_below (test_finite_split.SlopeTests.test_tangent_line_lies_below)
+The inequality Lemma F7 uses: Psi(w2) >= Psi(w1) + s(w1) (w2 - w1) for w2 >= w1 >= 0, ties included. ... ok
+test_value_is_finite_bound_psi (test_finite_split.SlopeTests.test_value_is_finite_bound_psi) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 50.334s
+
+OK

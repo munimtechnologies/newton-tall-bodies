@@ -1,0 +1,28 @@
+test_exact_brute_force_on_tiny_grids (test_floor_verify_split.BruteForce.test_exact_brute_force_on_tiny_grids) ... ok
+test_hc (test_floor_verify_split.HcIsBelowEverySpacing.test_hc) ... ok
+test_eight_settings_two_grids_vs_coupled_split (test_floor_verify_split.MatchesOtherProgrammes.test_eight_settings_two_grids_vs_coupled_split) ... ok
+test_split_never_below_uncorrected_directed (test_floor_verify_split.MatchesOtherProgrammes.test_split_never_below_uncorrected_directed) ... ok
+test_split_off_reproduces_floor_verify (test_floor_verify_split.MatchesOtherProgrammes.test_split_off_reproduces_floor_verify) ... ok
+test_uncoupled_unconstrained_below_continuum (test_floor_verify_split.MatchesOtherProgrammes.test_uncoupled_unconstrained_below_continuum) ... ok
+test_every_plan_has_a_soundness_run_and_known_dp_values (test_floor_verify_split.RunAndPath.test_every_plan_has_a_soundness_run_and_known_dp_values) ... ok
+test_floor3_rounds_down (test_floor_verify_split.RunAndPath.test_floor3_rounds_down) ... ok
+test_main_quick_writes_results (test_floor_verify_split.RunAndPath.test_main_quick_writes_results) ... RUN elem_30_1500_unc value_directed=0.906940902551415 ok=True band=215 hc=2.094395e-03 bits1=15 published_dp=None rel=None s=1.6
+CHECK elem_30_1500_unc {"path_recomputed_close": true, "value_not_above_path": true, "path_feasible": true, "known_paths_feasible": true, "below_known_paths": true, "known_plain_le_split_le_jensen": true, "known_below_truth": true, "ceiling_S1": true, "below_record": true, "no_cap": true, "S0_below_closed_form": true} path_rel=6.11e-15 cone=1.561803447/1.621669890/1.630134427 radial=1.068090395/1.121126583/1.127517107 ceiling=0.875078153/0.925287699/0.929543417
+RUN bogosel_20_1000 value_directed=1.324032791961491 ok=True band=188 hc=3.141593e-03 bits1=6 published_dp=None rel=None s=1.0
+CHECK bogosel_20_1000 {"path_recomputed_close": true, "value_not_above_path": true, "path_feasible": true, "known_paths_feasible": true, "below_known_paths": true, "known_plain_le_split_le_jensen": true, "known_below_truth": true, "ceiling_S1": true, "below_record": true, "no_cap": true} path_rel=3.69e-15 cone=2.634885767/2.735900415/2.746736406 radial=1.882754342/1.961018170/1.967686464 ceiling=1.353230329/1.406328309/1.410421938
+RUN elem_40_2000 value_directed=1.370422448023641 ok=True band=236 hc=1.570796e-03 bits1=17 published_dp=None rel=None s=3.7
+CHECK elem_40_2000 {"path_recomputed_close": true, "value_not_above_path": true, "path_feasible": true, "known_paths_feasible": true, "below_known_paths": true, "known_plain_le_split_le_jensen": true, "known_below_truth": true, "ceiling_S1": true, "below_record": true, "no_cap": true} path_rel=5.83e-15 cone=2.804283593/2.915333175/2.921807173 radial=1.994326329/2.079003843/2.083004126 ceiling=1.426742379/1.483820323/1.486248061
+SUMMARY {"plan": "quick", "gates": "ok", "S0": true, "values_directed": {"elem_30_1500_unc": 0.9069409025514148, "bogosel_20_1000": 1.3240327919614914, "elem_40_2000": 1.3704224480236407}, "bogosel_best": 1.3240327919614914, "elem_best": 1.3704224480236407, "floor_bogosel_3dp": 1.324, "floor_elem_3dp": 1.37, "confirms_1.459": false, "confirms_1.440": false, "max_abs_rel_diff_vs_published_dp": null, "PW1_all_within_1e-12_of_published_dp": null, "PW2_directed_below_published_in_every_run": null}
+ok
+test_path_and_bits_cost_the_value (test_floor_verify_split.RunAndPath.test_path_and_bits_cost_the_value) ... ok
+test_quick_plan_runs_and_passes_its_checks (test_floor_verify_split.RunAndPath.test_quick_plan_runs_and_passes_its_checks) ... ok
+test_slope_below_exact_subgradient_and_tight (test_floor_verify_split.SlopeLowerBound.test_slope_below_exact_subgradient_and_tight) ... ok
+test_slope_matches_coupled_split_reference (test_floor_verify_split.SlopeLowerBound.test_slope_matches_coupled_split_reference) ... ok
+test_slope_vectorised_equals_scalar (test_floor_verify_split.SlopeLowerBound.test_slope_vectorised_equals_scalar) ... ok
+test_zero_and_negative_drops_cost_nothing (test_floor_verify_split.SlopeLowerBound.test_zero_and_negative_drops_cost_nothing) ... ok
+test_directed_tangent_line_below_exact_cell_cost (test_floor_verify_split.TangentInequality.test_directed_tangent_line_below_exact_cell_cost) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 88.806s
+
+OK

@@ -1,0 +1,322 @@
+{
+ "study": "newton-tall-bodies arm 10w, pre-registered in PREREG-FLOOR-VERIFY-SPLIT.md",
+ "theorem": "COUPLED-BOUND.md Theorem 2 and Lemma 6; Lemma 7 of PREREG-COUPLED-SPLIT.md (unchanged)",
+ "constants": {
+  "CAP_W": 2.0,
+  "SLACK": 1e-09,
+  "UP": 1.000000000001,
+  "record_hi": 2.139803452352976,
+  "closed_form": 0.9244982507377683
+ },
+ "plan": "W",
+ "runs": [
+  {
+   "N": 100,
+   "M": 8000,
+   "coupling": false,
+   "constraints": false,
+   "cap": 2.0,
+   "split": true,
+   "hc": 0.00039269908169808497,
+   "value_directed": 0.9191693530132751,
+   "hit_cap": false,
+   "max_band": 510,
+   "U": "elem",
+   "key": "elem_100_8000_unc",
+   "seconds": 44.6,
+   "path_recomputed": 0.9191693530132918,
+   "path_rel_diff": 1.6764367671839864e-14,
+   "path_bad_steps": [],
+   "published_dp": 0.919169353013291,
+   "published_signed_rel_diff": -1.7272322233213288e-14,
+   "known_paths": {
+    "cone": {
+     "plain": 1.5947362556126725,
+     "split": 1.6355060015777998,
+     "jensen": 1.6374961366775793,
+     "feasible": true,
+     "upper_truth": 3.141592653589793
+    },
+    "radial": {
+     "plain": 1.097383178317714,
+     "split": 1.1328056798015231,
+     "jensen": 1.134176892031788,
+     "feasible": true,
+     "upper_truth": 2.650718801466388
+    },
+    "ceiling": {
+     "plain": 0.9077776175702333,
+     "split": 0.9415442362006643,
+     "jensen": 0.9425560753272569,
+     "feasible": true,
+     "upper_truth": 1.5707963267948966
+    }
+   },
+   "checks": {
+    "path_recomputed_close": true,
+    "value_not_above_path": true,
+    "path_feasible": true,
+    "known_paths_feasible": true,
+    "below_known_paths": true,
+    "known_plain_le_split_le_jensen": true,
+    "known_below_truth": true,
+    "ceiling_S1": true,
+    "below_record": true,
+    "no_cap": true,
+    "S0_below_closed_form": true
+   },
+   "ok": true,
+   "bits_to_next": 51
+  },
+  {
+   "N": 100,
+   "M": 8000,
+   "coupling": true,
+   "constraints": true,
+   "cap": 2.0,
+   "split": true,
+   "hc": 0.00039269908169808497,
+   "value_directed": 1.4357196227590052,
+   "hit_cap": false,
+   "max_band": 510,
+   "U": "bogosel",
+   "key": "bogosel_100_8000",
+   "seconds": 69.6,
+   "path_recomputed": 1.4357196227590232,
+   "path_rel_diff": 1.2527246067978648e-14,
+   "path_bad_steps": [],
+   "published_dp": 1.435719622759023,
+   "published_signed_rel_diff": -1.2372588709114562e-14,
+   "known_paths": {
+    "cone": {
+     "plain": 2.973954990206096,
+     "split": 3.048137335178286,
+     "jensen": 3.0503048354455964,
+     "feasible": true,
+     "upper_truth": 3.141592653589793
+    },
+    "radial": {
+     "plain": 2.1054159839280926,
+     "split": 2.161614060065797,
+     "jensen": 2.1627600548709953,
+     "feasible": true,
+     "upper_truth": 2.650718801466388
+    },
+    "ceiling": {
+     "plain": 1.4977347615550085,
+     "split": 1.535357496779211,
+     "jensen": 1.5360754204316025,
+     "feasible": true,
+     "upper_truth": 1.5707963267948966
+    }
+   },
+   "checks": {
+    "path_recomputed_close": true,
+    "value_not_above_path": true,
+    "path_feasible": true,
+    "known_paths_feasible": true,
+    "below_known_paths": true,
+    "known_plain_le_split_le_jensen": true,
+    "known_below_truth": true,
+    "ceiling_S1": true,
+    "below_record": true,
+    "no_cap": true
+   },
+   "ok": true,
+   "bits_to_next": 46
+  },
+  {
+   "N": 400,
+   "M": 32000,
+   "coupling": true,
+   "constraints": true,
+   "cap": 2.0,
+   "split": true,
+   "hc": 9.817477042418818e-05,
+   "value_directed": 1.4579367899968934,
+   "hit_cap": false,
+   "max_band": 807,
+   "U": "bogosel",
+   "key": "bogosel_400_32000",
+   "seconds": 1837.0,
+   "path_recomputed": 1.4579367899969562,
+   "path_rel_diff": 4.310106146228586e-14,
+   "path_bad_steps": [],
+   "published_dp": 1.457936789996956,
+   "published_signed_rel_diff": -4.294876089174591e-14,
+   "known_paths": {
+    "cone": {
+     "plain": 3.040637219695672,
+     "split": 3.116779682332314,
+     "jensen": 3.118099026780016,
+     "feasible": true,
+     "upper_truth": 3.141592653589793
+    },
+    "radial": {
+     "plain": 2.1457559372900765,
+     "split": 2.2033722827968814,
+     "jensen": 2.2039831966006664,
+     "feasible": true,
+     "upper_truth": 2.650718801466388
+    },
+    "ceiling": {
+     "plain": 1.523144424704929,
+     "split": 1.5616276878393445,
+     "jensen": 1.5619901258564368,
+     "feasible": true,
+     "upper_truth": 1.5707963267948966
+    }
+   },
+   "checks": {
+    "path_recomputed_close": true,
+    "value_not_above_path": true,
+    "path_feasible": true,
+    "known_paths_feasible": true,
+    "below_known_paths": true,
+    "known_plain_le_split_le_jensen": true,
+    "known_below_truth": true,
+    "ceiling_S1": true,
+    "below_record": true,
+    "no_cap": true
+   },
+   "ok": true,
+   "bits_to_next": 228
+  },
+  {
+   "N": 400,
+   "M": 32000,
+   "coupling": true,
+   "constraints": true,
+   "cap": 2.0,
+   "split": true,
+   "hc": 9.817477042418818e-05,
+   "value_directed": 1.4408527883787363,
+   "hit_cap": false,
+   "max_band": 807,
+   "U": "elem",
+   "key": "elem_400_32000",
+   "seconds": 1691.0,
+   "path_recomputed": 1.4408527883787938,
+   "path_rel_diff": 3.99135519877041e-14,
+   "path_bad_steps": [],
+   "published_dp": 1.440852788378794,
+   "published_signed_rel_diff": -4.00676583660334e-14,
+   "known_paths": {
+    "cone": {
+     "plain": 3.0405988075667993,
+     "split": 3.116741270203441,
+     "jensen": 3.118060324018326,
+     "feasible": true,
+     "upper_truth": 3.141592653589793
+    },
+    "radial": {
+     "plain": 2.1457438941897022,
+     "split": 2.2033598273054253,
+     "jensen": 2.2039707977742697,
+     "feasible": true,
+     "upper_truth": 2.650718801466388
+    },
+    "ceiling": {
+     "plain": 1.523142175852579,
+     "split": 1.5616252029461788,
+     "jensen": 1.5619876622156266,
+     "feasible": true,
+     "upper_truth": 1.5707963267948966
+    }
+   },
+   "checks": {
+    "path_recomputed_close": true,
+    "value_not_above_path": true,
+    "path_feasible": true,
+    "known_paths_feasible": true,
+    "below_known_paths": true,
+    "known_plain_le_split_le_jensen": true,
+    "known_below_truth": true,
+    "ceiling_S1": true,
+    "below_record": true,
+    "no_cap": true
+   },
+   "ok": true,
+   "bits_to_next": 215
+  },
+  {
+   "N": 800,
+   "M": 32000,
+   "coupling": true,
+   "constraints": true,
+   "cap": 2.0,
+   "split": true,
+   "hc": 9.817477042418818e-05,
+   "value_directed": 1.45958112762072,
+   "hit_cap": false,
+   "max_band": 510,
+   "U": "bogosel",
+   "key": "bogosel_800_32000",
+   "seconds": 2459.2,
+   "path_recomputed": 1.4595811276208408,
+   "path_rel_diff": 8.275817136394596e-14,
+   "path_bad_steps": [],
+   "published_dp": 1.459581127620843,
+   "published_signed_rel_diff": -8.427946127871728e-14,
+   "known_paths": {
+    "cone": {
+     "plain": 2.97542538601531,
+     "split": 3.1261006180597932,
+     "jensen": 3.129642297298205,
+     "feasible": true,
+     "upper_truth": 3.141592653589793
+    },
+    "radial": {
+     "plain": 2.0949197692969914,
+     "split": 2.20909687244594,
+     "jensen": 2.2109565854142392,
+     "feasible": true,
+     "upper_truth": 2.650718801466388
+    },
+    "ceiling": {
+     "plain": 1.489001901742649,
+     "split": 1.5652697706550296,
+     "jensen": 1.5663740883551536,
+     "feasible": true,
+     "upper_truth": 1.5707963267948966
+    }
+   },
+   "checks": {
+    "path_recomputed_close": true,
+    "value_not_above_path": true,
+    "path_feasible": true,
+    "known_paths_feasible": true,
+    "below_known_paths": true,
+    "known_plain_le_split_le_jensen": true,
+    "known_below_truth": true,
+    "ceiling_S1": true,
+    "below_record": true,
+    "no_cap": true
+   },
+   "ok": true,
+   "bits_to_next": 440
+  }
+ ],
+ "summary": {
+  "plan": "W",
+  "gates": "ok",
+  "S0": true,
+  "values_directed": {
+   "elem_100_8000_unc": 0.9191693530132751,
+   "bogosel_100_8000": 1.4357196227590052,
+   "bogosel_400_32000": 1.4579367899968934,
+   "elem_400_32000": 1.4408527883787363,
+   "bogosel_800_32000": 1.45958112762072
+  },
+  "bogosel_best": 1.45958112762072,
+  "elem_best": 1.4408527883787363,
+  "floor_bogosel_3dp": 1.459,
+  "floor_elem_3dp": 1.44,
+  "confirms_1.459": true,
+  "confirms_1.440": true,
+  "max_abs_rel_diff_vs_published_dp": 8.427946127871728e-14,
+  "PW1_all_within_1e-12_of_published_dp": true,
+  "PW2_directed_below_published_in_every_run": true
+ },
+ "elapsed_s": 6106.4
+}
