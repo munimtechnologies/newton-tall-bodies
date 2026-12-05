@@ -51,6 +51,12 @@ J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u
   1.459 down, before inventing the next inequality. It reads the body's 150 points, builds every level set exactly
   from the hull's support functions, and splits J - 1.459 into three losses; controls are the cone and an
   offset-apex cone with known exact values. NOTE-GAP-ANATOMY.md has the plan and an elementary lemma.
+- **Arm 15, pre-registered 2026-12-05 (PREREG-ARM15.md, moment_variance.py, test_moment_variance.py, queued):** a
+  new moment-variance inequality for the Hoelder step. For any test functions g, the speed variance along a level
+  line is at least b^T R^+ b, where b comes from the time derivatives of the area moments int_{S_t} g and from
+  boundary moments, and R is the boundary Gram matrix (Cauchy-Schwarz; exact for the offset-apex cone). Arm 15
+  measures on the record body how much of the Hoelder loss the degree-2 and degree-4 moments can see, i.e. whether a
+  programme with a moment state is worth building.
 - Earlier arms: arm 1 (from a screwdriver body, 23 free points: 2.139937510758229), arm 5 (a sharp threshold: the
   straddle helps only when the ridge half-length a < 1/sqrt(3), with the gain scaling like (1 - 3a^2)^4), arms 3-4
   (certified small edits of the LZ body), arm 6 (exact rim evaluation; its first test gate failed on a sign error, see its
@@ -95,9 +101,12 @@ refereed.
   (directed rounding, arm 12w), `arm13*.py` (inradius programmes; `arm13p_path.py` charges fixed paths,
   `arm13q_sweep.py` sweeps inradius profiles on them), `matched_grid.py` (the matched-grid control for arm 13c).
 - Measurement: `gap_anatomy.py` (arm 14: the proof chain's three losses on a given body, exact level sets from the
-  hull's support functions), `test_gap_anatomy.py`.
+  hull's support functions), `moment_variance.py` (arm 15: moment-variance bounds on the speed variance, with
+  Gauss-Legendre edge rules), and their tests.
 - `run_from_repo.py <plan> <out-dir>` runs a plan's tests and then the plan, as the compete jobs do;
-  `run_arm14.py <out-dir>` adds the arm14 plan to it.
+  `run_arm14.py <out-dir>` and `run_arm15.py <out-dir>` add the arm14 / arm15 plans to it.
+- `inspiron/run_queue_1205.sh`: the single-thread queue (arms 14, 15, 13q, 12w split jobs) run on MV2's own Linux
+  machine while the shared compute queue is full.
 - `results*/`: run logs and results JSON for each graded run. `paper/`: the manuscript.
 
 To run: `pip install -r requirements.txt torch` (the lower-bound programmes need only numpy), then
