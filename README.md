@@ -46,8 +46,11 @@ J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u
   from the per-cell table we decided not to build the planned tube programme: the route as built can lift the
   1.459 floor by a few hundredths at most. Arm 13q (PREREG-ARM13Q.md, arm13q_sweep.py, queued) sweeps 20
   concave profiles to put a number on the adversary's best.
-- **Next (NOTE-GAP-ANATOMY.md, a plan):** measure on the record body which step of the chain (frame, Hoelder,
-  perimeter bounds, path minimisation) holds the floor down, before inventing the next inequality.
+- **Arm 14, pre-registered 2026-12-05 (PREREG-ARM14.md, gap_anatomy.py, test_gap_anatomy.py, queued):** measure on
+  the record body which step of the proof chain (Hoelder, perimeter bounds, path minimisation) holds the floor
+  1.459 down, before inventing the next inequality. It reads the body's 150 points, builds every level set exactly
+  from the hull's support functions, and splits J - 1.459 into three losses; controls are the cone and an
+  offset-apex cone with known exact values. NOTE-GAP-ANATOMY.md has the plan and an elementary lemma.
 - Earlier arms: arm 1 (from a screwdriver body, 23 free points: 2.139937510758229), arm 5 (a sharp threshold: the
   straddle helps only when the ridge half-length a < 1/sqrt(3), with the gain scaling like (1 - 3a^2)^4), arms 3-4
   (certified small edits of the LZ body), arm 6 (exact rim evaluation; its first test gate failed on a sign error, see its
@@ -91,7 +94,10 @@ refereed.
   arms 10v and 10w), `finite_bound.py` and `finite_split.py` (arms 12 and 12s), `floor_verify_finite.py`
   (directed rounding, arm 12w), `arm13*.py` (inradius programmes; `arm13p_path.py` charges fixed paths,
   `arm13q_sweep.py` sweeps inradius profiles on them), `matched_grid.py` (the matched-grid control for arm 13c).
-- `run_from_repo.py <plan> <out-dir>` runs a plan's tests and then the plan, as the compete jobs do.
+- Measurement: `gap_anatomy.py` (arm 14: the proof chain's three losses on a given body, exact level sets from the
+  hull's support functions), `test_gap_anatomy.py`.
+- `run_from_repo.py <plan> <out-dir>` runs a plan's tests and then the plan, as the compete jobs do;
+  `run_arm14.py <out-dir>` adds the arm14 plan to it.
 - `results*/`: run logs and results JSON for each graded run. `paper/`: the manuscript.
 
 To run: `pip install -r requirements.txt torch` (the lower-bound programmes need only numpy), then
