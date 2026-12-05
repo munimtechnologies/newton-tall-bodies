@@ -39,6 +39,10 @@ J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u
   floor on the grids run so far: 1.1557 (N = 12) and 1.1846 (N = 16) (GRADE-ARM13C.md). The node-split variant
   lost value because of its pair choice (GRADE-ARM13S.md); NOTE-ARM13S-PAIR-CHOICE.md proves a choice that
   cannot lose. A matched-grid control (PREREG-MATCHED-GRID.md, matched_grid.py) is queued.
+- **Arm 13p (pre-registered 2026-12-04, not yet run):** the decisive cheap test of the inradius route.
+  `arm13p_path.py` (PREREG-ARM13P.md) charges the two-dimensional programme's own cheapest area path with the
+  inradius cell bound for four inradius profiles, next to the two-dimensional charge of the same cells. If some
+  profile leaves the gain below 0.01 at N = 100, the route cannot lift the 1.459 floor in its present form.
 - Earlier arms: arm 1 (from a screwdriver body, 23 free points: 2.139937510758229), arm 5 (a sharp threshold: the
   straddle helps only when the ridge half-length a < 1/sqrt(3), with the gain scaling like (1 - 3a^2)^4), arms 3-4
   (certified small edits of the LZ body), arm 6 (exact rim evaluation; its first test gate failed on a sign error, see its
@@ -61,7 +65,7 @@ GRADE-FINITE-SPLIT.md). The only earlier lower bound we found is Plakhov's infim
 (arXiv:1405.0122), about 0.18, 0.10 and 0.05 at M = 0.7, 1, 1.5 (NOTE-PLAKHOV-SIC-BOUND.md).
 Article: https://www.munimtech.com/research/newton-finite-height-lower-bound
 
-**Arm 12w (pre-registered 2026-12-04, not yet run):** a second programme with directed rounding,
+**Arm 12w (pre-registered 2026-12-04, queued):** a second programme with directed rounding,
 `floor_verify_finite.py` (PREREG-FLOOR-VERIFY-FINITE.md), re-checks all eight finite-height floors without a
 safety factor, as arm 10w did at infinite height.
 
@@ -78,13 +82,13 @@ preprint. The manuscript in paper/ (full proofs, draft 4) has not been submitted
 - Lower bounds: `lower_bound.py` (arm 9), `coupled_bound.py`, `coupled_fine.py`, `coupled_finer.py`,
   `coupled_split.py` (arm 10, 10b, 10d, 10c), `floor_verify.py` and `floor_verify_split.py` (directed rounding,
   arms 10v and 10w), `finite_bound.py` and `finite_split.py` (arms 12 and 12s), `floor_verify_finite.py`
-  (directed rounding, arm 12w), `arm13*.py` (inradius programmes), `matched_grid.py` (the matched-grid control
-  for arm 13c).
+  (directed rounding, arm 12w), `arm13*.py` (inradius programmes; `arm13p_path.py` charges fixed paths),
+  `matched_grid.py` (the matched-grid control for arm 13c).
 - `run_from_repo.py <plan> <out-dir>` runs a plan's tests and then the plan, as the compete jobs do.
 - `results*/`: run logs and results JSON for each graded run. `paper/`: the manuscript.
 
 To run: `pip install -r requirements.txt torch` (the lower-bound programmes need only numpy), then
-`python -m unittest -v`, then a plan, for example `python run_from_repo.py floor-verify-split out`.
+`python -m unittest -v`, then a plan, for example `python run_from_repo.py arm13p out`.
 
 ## Citing
 

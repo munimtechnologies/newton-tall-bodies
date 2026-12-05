@@ -40,6 +40,8 @@ FSPLIT_NEED = ["PREREG-FINITE-SPLIT.md", "finite_split.py", "test_finite_split.p
                "coupled_bound.py", "results12/finite_results.json"]
 FVERIFY_NEED = FSPLIT_NEED + ["PREREG-FLOOR-VERIFY-FINITE.md", "floor_verify_finite.py",
                               "test_floor_verify_finite.py"]
+P13_NEED = ["PREREG-ARM13P.md", "arm13p_path.py", "test_arm13p.py", "arm13a3_coupled.py", "arm13a2_diag.py",
+            "arm13a_paths.py", "lemma_b.py", "results10c/plan-D/split_out/coupled_split_results.json"]
 
 
 def _finer(plan):
@@ -84,6 +86,12 @@ PLANS = {
         "need": ["PREREG-ARM13C.md", "NOTE-ARM13C.md", "arm13c_dp.py", "test_arm13c.py"],
         "steps": [("unittest_arm13c.txt", ["-m", "unittest", "-v", "test_arm13c"], True),
                   ("stdout.txt", ["arm13c_dp.py", "{out}/arm13c_out", "B"], False)]},
+    # Arm 13p (PREREG-ARM13P.md): the inradius cell charge on the two-dimensional optimum's own path; gate P0 runs
+    # its tests at the same commit, then the plan (its first runs are the P1 reproductions of arm 13a3).
+    "arm13p": {
+        "need": P13_NEED,
+        "steps": [("unittest_arm13p.txt", ["-m", "unittest", "-v", "test_arm13p"], True),
+                  ("stdout.txt", ["arm13p_path.py", "{out}/arm13p_out"], False)]},
     # Gate F0c of arm 12 (AMENDMENT-11.md): random non-radial bodies, then gate F0b again at the same commit.
     "finite-random": {
         "need": ["AMENDMENT-11.md", "test_finite_bound_random.py", "test_finite_bound_b.py", "finite_bound.py"],

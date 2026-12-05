@@ -22,7 +22,9 @@ abstract: >-
   1.466-1.468, and NOTE-ARM10-CEILING.md proves the method cannot pass pi/2. Arms 13a-13s add the
   inradius of each level set: on the profile that holds the coupled method at pi/2 the inradius charge
   reaches 1.6239 (GRADE-ARM13A3.md), but the all-bodies programmes give only 1.1557 and 1.1846 on the
-  coarse grids run so far (GRADE-ARM13C.md, GRADE-ARM13S.md, NOTE-ARM13S-PAIR-CHOICE.md). Finite
+  coarse grids run so far (GRADE-ARM13C.md, GRADE-ARM13S.md, NOTE-ARM13S-PAIR-CHOICE.md). Arm 13p
+  (PREREG-ARM13P.md, arm13p_path.py) tests whether the inradius charge adds anything on the
+  two-dimensional programme's own cheapest path. Finite
   height: arm 12 (FINITE-BOUND.md) and arm 12s (PREREG-FINITE-SPLIT.md, Lemma F7,
   GRADE-FINITE-SPLIT.md) give the first nontrivial lower bounds for the classical concave problem:
   with Bogosel's theorem 1.3969, 0.9310, 0.5137, 0.1512 at heights 0.7, 1, 1.5, 3 (self-contained
@@ -62,4 +64,4 @@ license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
 date-released: "2026-12-04"
-version: "0.9.9"
+version: "0.9.10"
