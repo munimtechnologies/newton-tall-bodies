@@ -23,13 +23,16 @@ abstract: >-
   inradius of each level set: on the profile that holds the coupled method at pi/2 the inradius charge
   reaches 1.6239 (GRADE-ARM13A3.md), but the all-bodies programmes give only 1.1557 and 1.1846 on the
   coarse grids run so far (GRADE-ARM13C.md, GRADE-ARM13S.md, NOTE-ARM13S-PAIR-CHOICE.md). Arm 13p
-  (PREREG-ARM13P.md, arm13p_path.py) tests whether the inradius charge adds anything on the
-  two-dimensional programme's own cheapest path. Finite
+  (GRADE-ARM13P.md) found that on the two-dimensional programme's own cheapest path the inradius charge
+  adds only 0.018 for one admissible inradius profile at N = 100, so the route as built can lift the
+  floor by a few hundredths at most; arm 13q (PREREG-ARM13Q.md) sweeps 20 profiles to pin that down,
+  and NOTE-GAP-ANATOMY.md plans a measurement of where the gap to the record body lives. Finite
   height: arm 12 (FINITE-BOUND.md) and arm 12s (PREREG-FINITE-SPLIT.md, Lemma F7,
   GRADE-FINITE-SPLIT.md) give the first nontrivial lower bounds for the classical concave problem:
   with Bogosel's theorem 1.3969, 0.9310, 0.5137, 0.1512 at heights 0.7, 1, 1.5, 3 (self-contained
   1.3561, 0.9078, 0.5016, 0.1478), against best known bodies 1.5455, 1.1377, 0.6999 (Wachsmuth). Arm
-  12w (PREREG-FLOOR-VERIFY-FINITE.md, floor_verify_finite.py) re-checks them with directed rounding. The
+  12w (PREREG-FLOOR-VERIFY-FINITE.md, floor_verify_finite.py, AMENDMENT-12W-SPLIT-JOBS.md) re-checks
+  them with directed rounding; the M = 0.7 floor is confirmed so far. The
   only earlier lower bound found is Plakhov's single-impact infimum (arXiv:1405.0122), about 0.18,
   0.10, 0.05 at finite height and pi/24 at infinite height (NOTE-PLAKHOV-SIC-BOUND.md). Arm 7c found a
   body with certified J_inf about 2.1397761, not claimed while its test gate has not passed
@@ -63,5 +66,5 @@ keywords:
 license: Apache-2.0
 repository-code: "https://github.com/munimtechnologies/newton-tall-bodies"
 type: software
-date-released: "2026-12-04"
-version: "0.9.10"
+date-released: "2026-12-05"
+version: "0.9.11"

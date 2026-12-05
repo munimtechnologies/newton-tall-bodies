@@ -38,11 +38,16 @@ J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u
   cell inequality beats pi/2 there. The programmes that minimise over every body are far below the published
   floor on the grids run so far: 1.1557 (N = 12) and 1.1846 (N = 16) (GRADE-ARM13C.md). The node-split variant
   lost value because of its pair choice (GRADE-ARM13S.md); NOTE-ARM13S-PAIR-CHOICE.md proves a choice that
-  cannot lose. A matched-grid control (PREREG-MATCHED-GRID.md, matched_grid.py) is queued.
-- **Arm 13p (pre-registered 2026-12-04, not yet run):** the decisive cheap test of the inradius route.
-  `arm13p_path.py` (PREREG-ARM13P.md) charges the two-dimensional programme's own cheapest area path with the
-  inradius cell bound for four inradius profiles, next to the two-dimensional charge of the same cells. If some
-  profile leaves the gain below 0.01 at N = 100, the route cannot lift the 1.459 floor in its present form.
+  cannot lose. A matched-grid control (PREREG-MATCHED-GRID.md, matched_grid.py) is queued again (2026-12-05).
+- **Arm 13p, graded 2026-12-05 (GRADE-ARM13P.md, results13p/): the inradius route adds little.** All four gates
+  passed. On the two-dimensional programme's own cheapest path, the inradius charge adds 0.159 over the
+  two-dimensional charge at N = 100 if the inscribed radius is 1 - t, but only **0.018** for the profile
+  1 - t + t(1 - t)/2 (0.020 at N = 50). Outcome "unclear" under the pre-registered rule (between 0.01 and 0.03);
+  from the per-cell table we decided not to build the planned tube programme: the route as built can lift the
+  1.459 floor by a few hundredths at most. Arm 13q (PREREG-ARM13Q.md, arm13q_sweep.py, queued) sweeps 20
+  concave profiles to put a number on the adversary's best.
+- **Next (NOTE-GAP-ANATOMY.md, a plan):** measure on the record body which step of the chain (frame, Hoelder,
+  perimeter bounds, path minimisation) holds the floor down, before inventing the next inequality.
 - Earlier arms: arm 1 (from a screwdriver body, 23 free points: 2.139937510758229), arm 5 (a sharp threshold: the
   straddle helps only when the ridge half-length a < 1/sqrt(3), with the gain scaling like (1 - 3a^2)^4), arms 3-4
   (certified small edits of the LZ body), arm 6 (exact rim evaluation; its first test gate failed on a sign error, see its
@@ -65,15 +70,17 @@ GRADE-FINITE-SPLIT.md). The only earlier lower bound we found is Plakhov's infim
 (arXiv:1405.0122), about 0.18, 0.10 and 0.05 at M = 0.7, 1, 1.5 (NOTE-PLAKHOV-SIC-BOUND.md).
 Article: https://www.munimtech.com/research/newton-finite-height-lower-bound
 
-**Arm 12w (pre-registered 2026-12-04, queued):** a second programme with directed rounding,
-`floor_verify_finite.py` (PREREG-FLOOR-VERIFY-FINITE.md), re-checks all eight finite-height floors without a
-safety factor, as arm 10w did at infinite height.
+**Arm 12w (directed-rounding re-check, PREREG-FLOOR-VERIFY-FINITE.md, in progress):** the M = 0.7 Bogosel floor
+1.3969 is confirmed by `floor_verify_finite.py` (directed value 1.396976267205689, 2.5e-14 below the published dp
+value, every check passed). The two Bogosel jobs were cut off from outside on 2026-12-05; the remaining heights
+are re-queued one per job (AMENDMENT-12W-SPLIT-JOBS.md), and the elementary-floor job is still queued.
 
 ### Limits
 
-Floors other than those of arms 10v and 10w are floating-point evaluations with a written rounding argument and a
-relative safety factor of 1e-9, not interval arithmetic. The sharper floors assume Bogosel's Theorem 6, an arXiv
-preprint. The manuscript in paper/ (full proofs, draft 4) has not been submitted or refereed.
+Floors other than those of arms 10v, 10w and (so far, M = 0.7) 12w are floating-point evaluations with a written
+rounding argument and a relative safety factor of 1e-9, not interval arithmetic. The sharper floors assume
+Bogosel's Theorem 6, an arXiv preprint. The manuscript in paper/ (full proofs, draft 4) has not been submitted or
+refereed.
 
 ## Files
 
@@ -82,13 +89,13 @@ preprint. The manuscript in paper/ (full proofs, draft 4) has not been submitted
 - Lower bounds: `lower_bound.py` (arm 9), `coupled_bound.py`, `coupled_fine.py`, `coupled_finer.py`,
   `coupled_split.py` (arm 10, 10b, 10d, 10c), `floor_verify.py` and `floor_verify_split.py` (directed rounding,
   arms 10v and 10w), `finite_bound.py` and `finite_split.py` (arms 12 and 12s), `floor_verify_finite.py`
-  (directed rounding, arm 12w), `arm13*.py` (inradius programmes; `arm13p_path.py` charges fixed paths),
-  `matched_grid.py` (the matched-grid control for arm 13c).
+  (directed rounding, arm 12w), `arm13*.py` (inradius programmes; `arm13p_path.py` charges fixed paths,
+  `arm13q_sweep.py` sweeps inradius profiles on them), `matched_grid.py` (the matched-grid control for arm 13c).
 - `run_from_repo.py <plan> <out-dir>` runs a plan's tests and then the plan, as the compete jobs do.
 - `results*/`: run logs and results JSON for each graded run. `paper/`: the manuscript.
 
 To run: `pip install -r requirements.txt torch` (the lower-bound programmes need only numpy), then
-`python -m unittest -v`, then a plan, for example `python run_from_repo.py arm13p out`.
+`python -m unittest -v`, then a plan, for example `python run_from_repo.py arm13q out`.
 
 ## Citing
 

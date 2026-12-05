@@ -1,0 +1,27 @@
+test_stored_paths (test_arm13p.Paths.test_stored_paths) ... ok
+test_table_fn (test_arm13p.Paths.test_table_fn) ... ok
+test_rho_profiles (test_arm13p.Profiles.test_rho_profiles) ... ok
+test_cell_args_match_path_cell (test_arm13p.SameAsArm13a3.test_cell_args_match_path_cell) ... ok
+test_run_matches_arm13a3_run (test_arm13p.SameAsArm13a3.test_run_matches_arm13a3_run) ... ok
+test_cone_cells_below_truth (test_arm13p.Soundness.test_cone_cells_below_truth) ... ok
+test_outcome_rule (test_arm13p.Summary.test_outcome_rule) ... ok
+test_quick_main_writes_results (test_arm13p.Summary.test_quick_main_writes_results) ... PATHINFO Aelem key=elem_400_32000 dp=1.440852788379 continuum_2d=1.454776125 A(0.5)=1.799445
+PATHINFO Abog key=bogosel_800_32000 dp=1.459581127621 continuum_2d=1.465071490 A(0.5)=1.764790
+PATHINFO ceiling continuum_2d=1.570796326
+PATHINFO cone continuum_2d=3.141592646
+RUN H8 path=ceiling rho=line N=8 inradius=1.327619640 two_d=1.218562272 combined=1.327619640 gain=0.109057368 wins=7/8 finite=True concavity_defect=0.00e+00 max_excess_over_truth=-8.811e-02 seconds=2
+RUN K8 path=cone rho=line N=8 inradius=2.430815853 two_d=2.327725986 combined=2.430828160 gain=0.103102174 wins=7/8 finite=True concavity_defect=0.00e+00 max_excess_over_truth=-1.560e-02 seconds=2
+RUN E10 path=Aelem rho=c0 N=10 inradius=1.343756008 two_d=1.207516445 combined=1.343805588 gain=0.136289143 wins=9/10 finite=True concavity_defect=1.11e-16 seconds=2
+RUN E10max path=Aelem rho=max N=10 inradius=2.109230365 two_d=1.207516445 combined=2.109279946 gain=0.901763500 wins=9/10 finite=True concavity_defect=-2.39e-03 seconds=2
+RUN B10 path=Abog rho=c0 N=10 inradius=1.330621647 two_d=1.191642053 combined=1.330629300 gain=0.138987247 wins=9/10 finite=True concavity_defect=1.11e-16 seconds=2
+SUMMARY {"combined": {"B10": 1.3306293002450897, "E10": 1.3438055884728464, "E10max": 2.109279945541096, "H8": 1.3276196403896157, "K8": 2.430828160476227}, "inradius": {"B10": 1.3306216472970858, "E10": 1.3437560075193682, "E10max": 2.1092303645876176, "H8": 1.3276196398985454, "K8": 2.4308158530813153}, "quick": true}
+ok
+test_charge_2d_on_ceiling (test_arm13p.TwoD.test_charge_2d_on_ceiling) ... ok
+test_charge_2d_zero_drop (test_arm13p.TwoD.test_charge_2d_zero_drop) ... ok
+test_combined_and_gain (test_arm13p.TwoD.test_combined_and_gain) ... ok
+test_cone_continuum (test_arm13p.TwoD.test_cone_continuum) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 10.224s
+
+OK

@@ -42,6 +42,7 @@ FVERIFY_NEED = FSPLIT_NEED + ["PREREG-FLOOR-VERIFY-FINITE.md", "floor_verify_fin
                               "test_floor_verify_finite.py"]
 P13_NEED = ["PREREG-ARM13P.md", "arm13p_path.py", "test_arm13p.py", "arm13a3_coupled.py", "arm13a2_diag.py",
             "arm13a_paths.py", "lemma_b.py", "results10c/plan-D/split_out/coupled_split_results.json"]
+Q13_NEED = P13_NEED + ["GRADE-ARM13P.md", "PREREG-ARM13Q.md", "arm13q_sweep.py", "test_arm13q.py"]
 
 
 def _finer(plan):
@@ -63,6 +64,17 @@ def _fverify(plan):
             "steps": [("unittest_floor_verify_finite.txt", ["-m", "unittest", "-v", "test_floor_verify_finite"],
                        True),
                       ("stdout.txt", ["floor_verify_finite.py", "{out}/verify_finite_out", plan], False)]}
+
+
+def _fverify_one(base, idx, name):
+    """One run of a pre-registered arm 12w plan (AMENDMENT-12W-SPLIT-JOBS.md): floor_verify_finite.py itself is
+    not changed; the one-run plan is added to its PLANS table in memory and its main() is called as usual."""
+    code = ("import sys, floor_verify_finite as f; f.PLANS[%r] = [f.PLANS[%r][%d]]; "
+            "sys.exit(f.main(['floor_verify_finite.py', sys.argv[1], %r]))" % (name, base, idx, name))
+    return {"need": FVERIFY_NEED + ["AMENDMENT-12W-SPLIT-JOBS.md"],
+            "steps": [("unittest_floor_verify_finite.txt", ["-m", "unittest", "-v", "test_floor_verify_finite"],
+                       True),
+                      ("stdout.txt", ["-c", code, "{out}/verify_finite_out"], False)]}
 
 
 PLANS = {
@@ -92,6 +104,13 @@ PLANS = {
         "need": P13_NEED,
         "steps": [("unittest_arm13p.txt", ["-m", "unittest", "-v", "test_arm13p"], True),
                   ("stdout.txt", ["arm13p_path.py", "{out}/arm13p_out"], False)]},
+    # Arm 13q (PREREG-ARM13Q.md): the adversary's best inradius profile on the same path; gate R0 runs its tests
+    # and arm 13p's at the same commit, then the sweep (gate R1 reproduces three arm 13p totals).
+    "arm13q": {
+        "need": Q13_NEED,
+        "steps": [("unittest_arm13q.txt", ["-m", "unittest", "-v", "test_arm13q"], True),
+                  ("unittest_arm13p.txt", ["-m", "unittest", "-v", "test_arm13p"], True),
+                  ("stdout.txt", ["arm13q_sweep.py", "{out}/arm13q_out"], False)]},
     # Gate F0c of arm 12 (AMENDMENT-11.md): random non-radial bodies, then gate F0b again at the same commit.
     "finite-random": {
         "need": ["AMENDMENT-11.md", "test_finite_bound_random.py", "test_finite_bound_b.py", "finite_bound.py"],
@@ -157,6 +176,10 @@ PLANS = {
     "finite-verify-E": _fverify("E"),
     "finite-verify-B1": _fverify("B1"),
     "finite-verify-B2": _fverify("B2"),
+    # The same runs one at a time (AMENDMENT-12W-SPLIT-JOBS.md: the B1 and B2 jobs were cut off from outside).
+    "finite-verify-B1b": _fverify_one("B1", 1, "B1b"),     # Bogosel (200, 16000), M = 1
+    "finite-verify-B2a": _fverify_one("B2", 0, "B2a"),     # Bogosel (200, 16000), M = 1.5
+    "finite-verify-B2b": _fverify_one("B2", 1, "B2b"),     # Bogosel (200, 16000), M = 3
 }
 
 
@@ -231,7 +254,7 @@ def run_plan(name, plan, out, sha, data, tmp):
                 with open(os.path.join(out, fname[:-4] + "_stderr.txt"), "w") as fe:
                     rc = subprocess.call([sys.executable] + args, cwd=repo, env=env, stdout=fo, stderr=fe)
         codes[fname] = rc
-        print("STEP %s exit=%d seconds=%.0f" % (" ".join(args), rc, time.time() - t0))
+        print("STEP %s exit=%d seconds=%.0f" % (" ".join(args)[:300], rc, time.time() - t0))
         with open(os.path.join(out, fname)) as fh:
             for line in fh:
                 if line.startswith(KEYS) or " ... FAIL" in line or " ... ERROR" in line:

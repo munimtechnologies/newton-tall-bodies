@@ -1,0 +1,83 @@
+{
+ "study": "newton-tall-bodies arm 12w, pre-registered in PREREG-FLOOR-VERIFY-FINITE.md",
+ "theorem": "FINITE-BOUND.md Theorem F1 and Lemmas F2-F3; Lemma F7 of PREREG-FINITE-SPLIT.md (unchanged)",
+ "constants": {
+  "CAP_MARGIN": 0.1,
+  "A_PAD": 1e-13,
+  "UP": 1.000000000001
+ },
+ "plan": "B1",
+ "runs": [
+  {
+   "Mh": 0.7,
+   "N": 200,
+   "Mg": 16000,
+   "coupling": true,
+   "split": true,
+   "cap": 1.6454606470000002,
+   "hc": 0.00019634954084882044,
+   "value_directed": 1.3969762672056891,
+   "hit_cap": false,
+   "max_band": 8439,
+   "top_cell": 199,
+   "U": "bogosel",
+   "key": "M0.7_bogosel_200_16000",
+   "seconds": 8939.1,
+   "radial_F": 1.5685044143645075,
+   "upper_ref": 1.545460647,
+   "published_dp": 1.396976267205724,
+   "published_signed_rel_diff": -2.495461361198354e-14,
+   "path_recomputed": 1.3969762672057229,
+   "path_rel_diff": 2.415988069440505e-14,
+   "bits_to_next": 110,
+   "known_paths": {
+    "radial": {
+     "plain": 1.4982146520289579,
+     "split": 1.5232797988264453,
+     "jensen": 1.5236523024792463,
+     "monotone": true,
+     "start_index": 16000,
+     "true_F": 1.5685044143645075
+    },
+    "cone": {
+     "plain": 2.001407940677412,
+     "split": 2.0333203370272592,
+     "jensen": 2.0337991550176637,
+     "monotone": true,
+     "start_index": 16000,
+     "true_F": 2.1084514453622774
+    }
+   },
+   "checks": {
+    "path_recomputed_close": true,
+    "value_not_above_path": true,
+    "path_ok": true,
+    "known_paths_monotone": true,
+    "known_plain_le_split_le_jensen_le_F": true,
+    "below_known_paths": true,
+    "no_cap": true,
+    "matches_published_dp": true,
+    "below_upper_reference": true
+   },
+   "ok": true
+  }
+ ],
+ "summary": {
+  "plan": "B1",
+  "gates": "ok",
+  "values_directed": {
+   "M0.7_bogosel_200_16000": 1.3969762672056891
+  },
+  "floors_4dp": {
+   "M0.7_bogosel_200_16000": 1.3969
+  },
+  "confirms": {
+   "bogosel_M0.7": true
+  },
+  "all_confirmed": true,
+  "max_abs_rel_diff_vs_published_dp": 2.495461361198354e-14,
+  "PF1_all_within_1e-12_of_published_dp": true,
+  "PF2_directed_below_published_in_every_run": true
+ },
+ "elapsed_s": 8941.1
+}
