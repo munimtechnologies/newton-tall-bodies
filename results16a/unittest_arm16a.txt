@@ -1,0 +1,17 @@
+test_cap_binds (test_arm16a.TestCharge.test_cap_binds) ... ok
+test_closed_form_vs_brute (test_arm16a.TestCharge.test_closed_form_vs_brute) ... ok
+test_infeasible_when_4J_above_P (test_arm16a.TestCharge.test_infeasible_when_4J_above_P) ... ok
+test_m5_disk_path_has_no_moment_term (test_arm16a.TestCharge.test_m5_disk_path_has_no_moment_term) ... ok
+test_monotone_in_P (test_arm16a.TestCharge.test_monotone_in_P) ... ok
+test_baseline_is_arm13p_continuum (test_arm16a.TestDP.test_baseline_is_arm13p_continuum) ... ok
+test_cone_gain_zero (test_arm16a.TestDP.test_cone_gain_zero) ... ok
+test_dp_matches_brute_force (test_arm16a.TestDP.test_dp_matches_brute_force) ... ok
+test_dp_never_worse_than_disk_path (test_arm16a.TestDP.test_dp_never_worse_than_disk_path) ... ok
+test_m1_m2_m3 (test_arm16a.TestLemmasOnPolygons.test_m1_m2_m3) ... ok
+test_tent_variance (test_arm16a.TestLemmasOnPolygons.test_tent_variance) ... ok
+test_unit_disk_equalities (test_arm16a.TestLemmasOnPolygons.test_unit_disk_equalities) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 7.349s
+
+OK

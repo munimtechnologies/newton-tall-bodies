@@ -32,36 +32,38 @@ J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u
 - **Where this method stops.** A two-term error model fitted before the runs predicted nine unseen grids within
   0.0004, seven within 0.0002 (GRADE-COUPLED-FINE-A.md, GRADE-COUPLED-FINER-F.md, GRADE-COUPLED-FINER-E.md; all
   five arm 10d predictions held). The coupled relaxation's infimum is about 1.466-1.468 (four estimates), and the
-  method can never pass pi/2 (NOTE-ARM10-CEILING.md).
+  method can never pass pi/2 (NOTE-ARM10-CEILING.md). NOTE-ARM17-RIDGE.md (2026-12-07, by hand, being computed in
+  arm 17a) lowers that ceiling to about **1.483** for every floor that charges levels by Hoelder's inequality: the
+  hull of the disk and a full diameter at height 1 is a real body whose Hoelder cost is about 1.483, while its true
+  cost is 2.5207.
+- **Arm 14, graded 2026-12-07 (GRADE-ARM14.md, results14/): where the gap lives.** All gates passed and all seven
+  predictions held. On the record body the gap 0.681 between its cost and the floor splits into a Hoelder loss of
+  0.363 (53 %), a perimeter-bound loss of 0.009 (1 %) and a path loss of 0.309 (45 %). The perimeter bounds are not
+  the problem; the elementary lemma F_t >= H_t + 2 m V_t sees 67 % of the Hoelder loss.
+- **Arm 16a, graded 2026-12-07 (GRADE-ARM16A.md, results16a/): dead.** A programme that also carries each level
+  set's polar moment about the disk centre (NOTE-ARM16-MOMENT-STATE.md, Lemmas M1 to M5) gains exactly 0 on the
+  floor's own optimal paths, with every gate passed.
+- **Arm 13q, graded 2026-12-07 (GRADE-ARM13Q.md, results13q/): capped.** Over 20 inradius profiles, the smallest
+  gain of the inradius charge on the two-dimensional optimum's path is 0.018 at N = 100 (0.013 on the Bogosel
+  path at N = 200), so the route can lift the floor by a hundredth or two at most. It is closed.
+- **Arm 17a, pre-registered 2026-12-07 (PREREG-ARM17A.md, ridge_shape.py, test_ridge_shape.py, queued):** computes
+  the ridge ceiling, checks the published floors against the ridge family, and measures on the record body and on
+  the ridges how much of the Hoelder loss the lemma term and the pointwise charge of NOTE-ARM11-POINTWISE.md see.
+- **Arm 15, pre-registered 2026-12-05 (PREREG-ARM15.md, moment_variance.py, test_moment_variance.py):** a
+  moment-variance inequality for the Hoelder step, measured on the record body. Its run on MV2's Linux machine never
+  started; it was re-filed as a compute job on 2026-12-07.
 - **Inradius programmes (arms 13a-13s), graded 2026-12-04.** On the profile that holds the coupled method at
-  pi/2, the sound inradius-and-coupling charge is 1.5799 at N = 40 and 1.6239 at N = 80 (GRADE-ARM13A3.md): the
-  cell inequality beats pi/2 there. The programmes that minimise over every body are far below the published
-  floor on the grids run so far: 1.1557 (N = 12) and 1.1846 (N = 16) (GRADE-ARM13C.md). The node-split variant
-  lost value because of its pair choice (GRADE-ARM13S.md); NOTE-ARM13S-PAIR-CHOICE.md proves a choice that
-  cannot lose. A matched-grid control (PREREG-MATCHED-GRID.md, matched_grid.py) is queued again (2026-12-05).
-- **Arm 13p, graded 2026-12-05 (GRADE-ARM13P.md, results13p/): the inradius route adds little.** All four gates
-  passed. On the two-dimensional programme's own cheapest path, the inradius charge adds 0.159 over the
-  two-dimensional charge at N = 100 if the inscribed radius is 1 - t, but only **0.018** for the profile
-  1 - t + t(1 - t)/2 (0.020 at N = 50). Outcome "unclear" under the pre-registered rule (between 0.01 and 0.03);
-  from the per-cell table we decided not to build the planned tube programme: the route as built can lift the
-  1.459 floor by a few hundredths at most. Arm 13q (PREREG-ARM13Q.md, arm13q_sweep.py, queued) sweeps 20
-  concave profiles to put a number on the adversary's best.
-- **Arm 14, pre-registered 2026-12-05 (PREREG-ARM14.md, gap_anatomy.py, test_gap_anatomy.py, queued):** measure on
-  the record body which step of the proof chain (Hoelder, perimeter bounds, path minimisation) holds the floor
-  1.459 down, before inventing the next inequality. It reads the body's 150 points, builds every level set exactly
-  from the hull's support functions, and splits J - 1.459 into three losses; controls are the cone and an
-  offset-apex cone with known exact values. NOTE-GAP-ANATOMY.md has the plan and an elementary lemma.
-- **Arm 15, pre-registered 2026-12-05 (PREREG-ARM15.md, moment_variance.py, test_moment_variance.py, queued):** a
-  new moment-variance inequality for the Hoelder step. For any test functions g, the speed variance along a level
-  line is at least b^T R^+ b, where b comes from the time derivatives of the area moments int_{S_t} g and from
-  boundary moments, and R is the boundary Gram matrix (Cauchy-Schwarz; exact for the offset-apex cone). Arm 15
-  measures on the record body how much of the Hoelder loss the degree-2 and degree-4 moments can see, i.e. whether a
-  programme with a moment state is worth building.
+  pi/2, the sound inradius-and-coupling charge is 1.5799 at N = 40 and 1.6239 at N = 80 (GRADE-ARM13A3.md). The
+  programmes that minimise over every body are far below the published floor on the grids run so far: 1.1557
+  (N = 12) and 1.1846 (N = 16) (GRADE-ARM13C.md). The node-split variant lost value because of its pair choice
+  (GRADE-ARM13S.md); NOTE-ARM13S-PAIR-CHOICE.md proves a choice that cannot lose. Arm 13p (GRADE-ARM13P.md): on
+  the two-dimensional programme's own cheapest path the inradius charge adds 0.159 for the inscribed radius 1 - t
+  but only 0.018 for the profile 1 - t + t(1 - t)/2.
 - Earlier arms: arm 1 (from a screwdriver body, 23 free points: 2.139937510758229), arm 5 (a sharp threshold: the
   straddle helps only when the ridge half-length a < 1/sqrt(3), with the gain scaling like (1 - 3a^2)^4), arms 3-4
-  (certified small edits of the LZ body), arm 6 (exact rim evaluation; its first test gate failed on a sign error, see its
-  grade file; the record was then certified independently in arm 8). Arm 7c/7e: a body near 2.1397761, not claimed until its gate passes (GRADE-RUN7D.md,
-  AMENDMENT-13.md).
+  (certified small edits of the LZ body), arm 6 (exact rim evaluation; its first test gate failed on a sign error,
+  see its grade file; the record was then certified independently in arm 8). Arm 7c/7e: a body near 2.1397761, not
+  claimed until its gate passes (GRADE-RUN7D.md, AMENDMENT-13.md).
 
 ### Finite height: the first nontrivial floors for the classical problem
 
@@ -79,17 +81,16 @@ GRADE-FINITE-SPLIT.md). The only earlier lower bound we found is Plakhov's infim
 (arXiv:1405.0122), about 0.18, 0.10 and 0.05 at M = 0.7, 1, 1.5 (NOTE-PLAKHOV-SIC-BOUND.md).
 Article: https://www.munimtech.com/research/newton-finite-height-lower-bound
 
-**Arm 12w (directed-rounding re-check, PREREG-FLOOR-VERIFY-FINITE.md, in progress):** the M = 0.7 Bogosel floor
-1.3969 is confirmed by `floor_verify_finite.py` (directed value 1.396976267205689, 2.5e-14 below the published dp
-value, every check passed). The two Bogosel jobs were cut off from outside on 2026-12-05; the remaining heights
-are re-queued one per job (AMENDMENT-12W-SPLIT-JOBS.md), and the elementary-floor job is still queued.
+**Arm 12w, graded 2026-12-07 (GRADE-FLOOR-VERIFY-FINITE.md, results12w/): all eight floors confirmed** by a second
+programme with directed rounding and no safety factor (`floor_verify_finite.py`). Every directed value agrees with
+the published one to 2.5e-14 and lies below it; the floor values do not change.
 
 ### Limits
 
-Floors other than those of arms 10v, 10w and (so far, M = 0.7) 12w are floating-point evaluations with a written
-rounding argument and a relative safety factor of 1e-9, not interval arithmetic. The sharper floors assume
-Bogosel's Theorem 6, an arXiv preprint. The manuscript in paper/ (full proofs, draft 4) has not been submitted or
-refereed.
+The floors of arms 10v, 10w and 12w are confirmed with directed rounding; the other floating-point evaluations
+carry a written rounding argument and a relative safety factor of 1e-9, not interval arithmetic. The sharper floors
+assume Bogosel's Theorem 6, an arXiv preprint. The manuscript in paper/ (full proofs, draft 4) has not been
+submitted or refereed.
 
 ## Files
 
@@ -99,18 +100,20 @@ refereed.
   `coupled_split.py` (arm 10, 10b, 10d, 10c), `floor_verify.py` and `floor_verify_split.py` (directed rounding,
   arms 10v and 10w), `finite_bound.py` and `finite_split.py` (arms 12 and 12s), `floor_verify_finite.py`
   (directed rounding, arm 12w), `arm13*.py` (inradius programmes; `arm13p_path.py` charges fixed paths,
-  `arm13q_sweep.py` sweeps inradius profiles on them), `matched_grid.py` (the matched-grid control for arm 13c).
+  `arm13q_sweep.py` sweeps inradius profiles on them), `matched_grid.py` (the matched-grid control for arm 13c),
+  `arm16a_moment_path.py` (arm 16a: the adversary's best polar-moment path).
 - Measurement: `gap_anatomy.py` (arm 14: the proof chain's three losses on a given body, exact level sets from the
   hull's support functions), `moment_variance.py` (arm 15: moment-variance bounds on the speed variance, with
-  Gauss-Legendre edge rules), and their tests.
+  Gauss-Legendre edge rules), `ridge_shape.py` (arm 17a: top-segment hulls in closed form, the lemma term and the
+  pointwise water-filling charge on real bodies), and their tests.
 - `run_from_repo.py <plan> <out-dir>` runs a plan's tests and then the plan, as the compete jobs do;
-  `run_arm14.py <out-dir>` and `run_arm15.py <out-dir>` add the arm14 / arm15 plans to it.
-- `inspiron/run_queue_1205.sh`: the single-thread queue (arms 14, 15, 13q, 12w split jobs) run on MV2's own Linux
-  machine while the shared compute queue is full.
+  `run_arm14.py`, `run_arm15.py`, `run_arm16a.py` and `run_arm17a.py <out-dir>` add their plans to it.
+- `inspiron/run_queue_1205.sh`: a single-thread queue written for MV2's own Linux machine; it was never started
+  there, and its plans ran or are queued as compute jobs instead.
 - `results*/`: run logs and results JSON for each graded run. `paper/`: the manuscript.
 
 To run: `pip install -r requirements.txt torch` (the lower-bound programmes need only numpy), then
-`python -m unittest -v`, then a plan, for example `python run_from_repo.py arm13q out`.
+`python -m unittest -v`, then a plan, for example `python run_arm17a.py out`.
 
 ## Citing
 

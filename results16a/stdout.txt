@@ -1,0 +1,46 @@
+RUN cone_n100_NJ2001 base=3.141278572 disk=3.141278606 dp=3.141278606 gain_disk=0.000000034 gain_dp=0.000000034 gain_upper=0.000000034 relaxed=0 base_check=0.0e+00 seconds=0.9
+RUN cone_n200_NJ4001 base=3.141514119 disk=3.141514122 dp=3.141514122 gain_disk=0.000000002 gain_dp=0.000000002 gain_upper=0.000000002 relaxed=0 base_check=0.0e+00 seconds=2.6
+RUN cone_n400_NJ8001 base=3.141573019 disk=3.141573019 dp=3.141573019 gain_disk=0.000000000 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=9.4
+RUN cone_n400_NJ16001 base=3.141573019 disk=3.141573019 dp=3.141573019 gain_disk=0.000000000 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=37.2
+RUN ceiling_n100_NJ2001 base=1.570773420 disk=2.318492898 dp=1.570773420 gain_disk=0.747719477 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=0.8
+RUN ceiling_n200_NJ4001 base=1.570790600 disk=2.542139827 dp=1.570790600 gain_disk=0.971349227 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=2.7
+RUN ceiling_n400_NJ8001 base=1.570794895 disk=2.765971272 dp=1.570794895 gain_disk=1.195176377 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=10.7
+RUN ceiling_n400_NJ16001 base=1.570794895 disk=2.765971272 dp=1.570794895 gain_disk=1.195176377 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=44.7
+RUN Aelem_n100_NJ2001 base=1.454599304 disk=3.017501761 dp=1.454599304 gain_disk=1.562902456 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=1.0
+RUN Aelem_n200_NJ4001 base=1.454680969 disk=3.391786037 dp=1.454680969 gain_disk=1.937105068 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=6.2
+RUN Aelem_n400_NJ8001 base=1.454756621 disk=3.763854426 dp=1.454756621 gain_disk=2.309097806 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=10.3
+RUN Aelem_n400_NJ16001 base=1.454756621 disk=3.763854426 dp=1.454756621 gain_disk=2.309097806 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=49.6
+RUN Abog_n100_NJ2001 base=1.465041957 disk=2.851149723 dp=1.465041957 gain_disk=1.386107766 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=0.9
+RUN Abog_n200_NJ4001 base=1.465060699 disk=3.222044943 dp=1.465060699 gain_disk=1.756984244 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=2.4
+RUN Abog_n400_NJ8001 base=1.465065385 disk=3.593103825 dp=1.465065385 gain_disk=2.128038440 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=7.3
+RUN Abog_n400_NJ16001 base=1.465065385 disk=3.593103825 dp=1.465065385 gain_disk=2.128038440 gain_dp=0.000000000 gain_upper=0.000000000 relaxed=0 base_check=0.0e+00 seconds=43.8
+PATH Aelem J0 path (fine): 0.00:1.57080 0.10:1.31781 0.20:1.08457 0.30:0.87403 0.40:0.68443 0.50:0.51534 0.60:0.36593 0.70:0.23545 0.80:0.12801 0.90:0.05187 1.00:0.00000
+BIN Aelem t=[0.0,0.1] base=0.048703 charge=0.048703 cap_part=0.000000 moment_part=0.000000
+BIN Aelem t=[0.1,0.2] base=0.054944 charge=0.054944 cap_part=0.000000 moment_part=0.000000
+BIN Aelem t=[0.2,0.3] base=0.060290 charge=0.060290 cap_part=0.000000 moment_part=0.000000
+BIN Aelem t=[0.3,0.4] base=0.068289 charge=0.068289 cap_part=0.000000 moment_part=0.000000
+BIN Aelem t=[0.4,0.5] base=0.079167 charge=0.079167 cap_part=0.000000 moment_part=0.000000
+BIN Aelem t=[0.5,0.6] base=0.095649 charge=0.095649 cap_part=0.000000 moment_part=0.000000
+BIN Aelem t=[0.6,0.7] base=0.123219 charge=0.123219 cap_part=0.000000 moment_part=0.000000
+BIN Aelem t=[0.7,0.8] base=0.184901 charge=0.184901 cap_part=0.000000 moment_part=0.000000
+BIN Aelem t=[0.8,0.9] base=0.348265 charge=0.348265 cap_part=0.000000 moment_part=0.000000
+BIN Aelem t=[0.9,1.0] base=0.391329 charge=0.391329 cap_part=0.000000 moment_part=0.000000
+PATH Abog J0 path (fine): 0.00:1.57080 0.10:1.31152 0.20:1.07261 0.30:0.85748 0.40:0.66641 0.50:0.49569 0.60:0.34584 0.70:0.21566 0.80:0.10269 0.90:0.04124 1.00:0.00000
+BIN Abog t=[0.0,0.1] base=0.052664 charge=0.052664 cap_part=0.000000 moment_part=0.000000
+BIN Abog t=[0.1,0.2] base=0.059949 charge=0.059949 cap_part=0.000000 moment_part=0.000000
+BIN Abog t=[0.2,0.3] base=0.066172 charge=0.066172 cap_part=0.000000 moment_part=0.000000
+BIN Abog t=[0.3,0.4] base=0.073179 charge=0.073179 cap_part=0.000000 moment_part=0.000000
+BIN Abog t=[0.4,0.5] base=0.086555 charge=0.086555 cap_part=0.000000 moment_part=0.000000
+BIN Abog t=[0.5,0.6] base=0.105043 charge=0.105043 cap_part=0.000000 moment_part=0.000000
+BIN Abog t=[0.6,0.7] base=0.137690 charge=0.137690 cap_part=0.000000 moment_part=0.000000
+BIN Abog t=[0.7,0.8] base=0.214779 charge=0.214779 cap_part=0.000000 moment_part=0.000000
+BIN Abog t=[0.8,0.9] base=0.302190 charge=0.302190 cap_part=0.000000 moment_part=0.000000
+BIN Abog t=[0.9,1.0] base=0.366844 charge=0.366844 cap_part=0.000000 moment_part=0.000000
+CHECK Q1_base_equals_continuum_2d_1e-12 pass
+CHECK Q1_Aelem_read_right pass
+CHECK Q2_cone_base_pi_1e-3 pass
+CHECK Q3_cone_gain_dp_1e-6 pass
+CHECK Q4_gains_nonnegative_dp_le_disk pass
+CHECK Q5_no_relaxed_nodes pass
+CHECK Q6_finer_delta_grid_not_worse pass
+SUMMARY {"G_star": 0.0, "abog_convergence_200_vs_fine": 0.0, "checks_all_pass": true, "gain_disk_Abog": 2.1280384400031993, "gain_dp_Abog": 0.0, "gain_upper_Abog": 0.0, "gain_upper_Aelem": 0.0, "outcome": "dead", "share_of_Abog_gain_from_t_ge_0_8": null}

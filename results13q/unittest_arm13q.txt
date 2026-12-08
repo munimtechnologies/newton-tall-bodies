@@ -1,0 +1,17 @@
+test_admissibility_accepts_and_rejects (test_arm13q.Family.test_admissibility_accepts_and_rejects) ... ok
+test_base_values (test_arm13q.Family.test_base_values) ... ok
+test_family_on_elem_path_mostly_admissible (test_arm13q.Family.test_family_on_elem_path_mostly_admissible) ... ok
+test_names (test_arm13q.Family.test_names) ... ok
+test_profiles_equal_arm13p (test_arm13q.SameAsArm13p.test_profiles_equal_arm13p) ... ok
+test_small_run_equals_arm13p (test_arm13q.SameAsArm13p.test_small_run_equals_arm13p) ... ok
+test_outcome_and_lowest (test_arm13q.Summary.test_outcome_and_lowest) ... ok
+test_quick_main_writes_results (test_arm13q.Summary.test_quick_main_writes_results) ... RUN Sq0.0 profile=q0.0 N=8 inradius=1.294192531537 two_d=1.160217463113 combined=1.294240643587 gain=0.134023180 wins=7/8 seconds=4 admissible=True concavity_defect=1.11e-16
+RUN Sq0.5 profile=q0.5 N=8 inradius=1.207850669640 two_d=1.160217463113 combined=1.207898781690 gain=0.047681319 wins=7/8 seconds=4 admissible=True concavity_defect=-6.25e-04
+RUN Sq1.0 profile=q1.0 N=8 inradius=1.420423007488 two_d=1.160217463113 combined=1.420471119538 gain=0.260253656 wins=7/8 seconds=4 admissible=True concavity_defect=-6.70e-05
+SUMMARY {"admissible": ["q0.0", "q0.5", "q1.0"], "gain_100": {"q0.0": 0.13402318047377326, "q0.5": 0.04768131857742475, "q1.0": 0.2602536564254765}, "inadmissible": [], "quick": true}
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 12.425s
+
+OK

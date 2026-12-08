@@ -1,0 +1,16 @@
+test_upper_hull (test_gap_anatomy.TestHull.test_upper_hull) ... ok
+test_axis_and_generic_counts (test_gap_anatomy.TestImages.test_axis_and_generic_counts) ... ok
+test_images_are_d2_symmetric (test_gap_anatomy.TestImages.test_images_are_d2_symmetric) ... ok
+test_record_has_150_images (test_gap_anatomy.TestImages.test_record_has_150_images) ... ok
+test_cone (test_gap_anatomy.TestKnownBodies.test_cone) ... ok
+test_offset_apex_exact_values (test_gap_anatomy.TestKnownBodies.test_offset_apex_exact_values) ... ok
+test_symmetric_two_point_body_chain_order (test_gap_anatomy.TestKnownBodies.test_symmetric_two_point_body_chain_order) ... ok
+test_w_is_minus_area_derivative (test_gap_anatomy.TestKnownBodies.test_w_is_minus_area_derivative) ... ok
+test_disk_and_tiny_area (test_gap_anatomy.TestPerimeterBound.test_disk_and_tiny_area) ... ok
+test_monotone_and_below_two_pi (test_gap_anatomy.TestPerimeterBound.test_monotone_and_below_two_pi) ... ok
+test_random_inscribed_polygons_below_bound (test_gap_anatomy.TestPerimeterBound.test_random_inscribed_polygons_below_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.582s
+
+OK
