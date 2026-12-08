@@ -49,6 +49,13 @@ J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u
 - **Arm 17a, pre-registered 2026-12-07 (PREREG-ARM17A.md, ridge_shape.py, test_ridge_shape.py, queued):** computes
   the ridge ceiling, checks the published floors against the ridge family, and measures on the record body and on
   the ridges how much of the Hoelder loss the lemma term and the pointwise charge of NOTE-ARM11-POINTWISE.md see.
+- **Arm 17s, desk note and pre-registered check 2026-12-08 (NOTE-ARM17-SPLIT.md, PREREG-ARM17S.md,
+  split_identity.py, test_split_identity.py, queued):** an exact splitting of J into a "hull part"
+  4 intint h v^3 - (3/2) int v(.,1)^2 (1 - |x(.,1)|^2) plus an acceleration term that is never negative and is zero
+  on every hull body. It gives the cost of any hull body from its top set's support function and boundary radius
+  alone (recovering the known segment formula by a second route). Two directions for the next floor are closed:
+  per-direction relaxations of the splitting are unbounded below, and a K-direction programme is expected to fall
+  back to Hoelder.
 - **Arm 15, pre-registered 2026-12-05 (PREREG-ARM15.md, moment_variance.py, test_moment_variance.py):** a
   moment-variance inequality for the Hoelder step, measured on the record body. Its run on MV2's Linux machine never
   started; it was re-filed as a compute job on 2026-12-07.
@@ -105,7 +112,8 @@ submitted or refereed.
 - Measurement: `gap_anatomy.py` (arm 14: the proof chain's three losses on a given body, exact level sets from the
   hull's support functions), `moment_variance.py` (arm 15: moment-variance bounds on the speed variance, with
   Gauss-Legendre edge rules), `ridge_shape.py` (arm 17a: top-segment hulls in closed form, the lemma term and the
-  pointwise water-filling charge on real bodies), and their tests.
+  pointwise water-filling charge on real bodies), `split_identity.py` (arm 17s: the splittings (A)-(C) checked on
+  smooth bodies with spectral derivatives, and the hull formula), and their tests.
 - `run_from_repo.py <plan> <out-dir>` runs a plan's tests and then the plan, as the compete jobs do;
   `run_arm14.py`, `run_arm15.py`, `run_arm16a.py` and `run_arm17a.py <out-dir>` add their plans to it.
 - `inspiron/run_queue_1205.sh`: a single-thread queue written for MV2's own Linux machine; it was never started
@@ -113,7 +121,8 @@ submitted or refereed.
 - `results*/`: run logs and results JSON for each graded run. `paper/`: the manuscript.
 
 To run: `pip install -r requirements.txt torch` (the lower-bound programmes need only numpy), then
-`python -m unittest -v`, then a plan, for example `python run_arm17a.py out`.
+`python -m unittest -v`, then a plan, for example `python run_arm17a.py out` or
+`python split_identity.py --out out17s`.
 
 ## Citing
 
