@@ -1,0 +1,74 @@
+===== setup-01-pip: pip install --no-cache-dir numpy==2.1.3 scipy==1.14.1
+Collecting numpy==2.1.3
+  Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting scipy==1.14.1
+  Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.0/16.0 MB 36.6 MB/s eta 0:00:00
+Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (40.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.8/40.8 MB 37.0 MB/s eta 0:00:00
+Installing collected packages: numpy, scipy
+Successfully installed numpy-2.1.3 scipy-1.14.1
+
+===== run-01-python: python fetch19a.py
+FETCH url=https://raw.githubusercontent.com/munimtechnologies/newton-tall-bodies/v0.9.18/arm19a.py bytes=22228 sha256=d9d4d274842f969370f7c6be118286ef79214a4e1a0048812731b8dc6acad766
+FETCH sha256_expected=d9d4d274842f969370f7c6be118286ef79214a4e1a0048812731b8dc6acad766 MATCH
+
+===== run-02-python: python -m unittest -v test_arm19a
+
+===== run-03-python: python arm19a.py --out /out/results-arm19a
+GATE G1_two_schedule_exact PASS
+GATE G2_piecewise PASS
+GATE G3_ruffle PASS
+GATE G4_power PASS
+GATE G5_dJdq PASS
+GATE G6_lemmaU PASS
+GATE all_pass True
+CHECK G1 E1 J=2.297787143782142 J_closed=2.2977871437821378 T2=0.7429386821875243 T2_closed=0.7429386821875202 l=0.5 T2_hull=0.7517283229146832 T2_minus_hull=-0.00878964072715882 J_hull=2.153023232019299 JF=1.3170891795605284 cj_floor=2.068817502475212 valid=True pass=True
+CHECK G1 E2 J=2.352110471625729 J_closed=2.352110471625724 T2=0.44424063817909515 T2_closed=0.44424063817908993 l=0.4 T2_hull=0.5281415263360125 T2_minus_hull=-0.08390088815691737 J_hull=2.2102415571180103 JF=1.5742960540789528 cj_floor=2.102437580414965 valid=True pass=True
+CHECK G1 E3 J=3.1123889803847034 J_closed=3.1123889803846896 T2=-0.26666666666666783 T2_closed=-0.26666666666666666 l=0.0 T2_hull=0.0 T2_minus_hull=-0.26666666666666783 J_hull=3.141592653589793 JF=2.650718801466388 cj_floor=2.650718801466388 valid=True pass=True
+CHECK G1 hull_0.300000 J=2.3297076618244152 T2=0.3256575959199011 pass=True
+CHECK G1 hull_0.555271 J=2.145187586918426 T2=0.8801283439711686 pass=True
+CHECK G1 hull_0.800000 J=2.2748549343693276 T2=1.450477579037594 pass=True
+CHECK G3 k3_eps0.050000 J_quad=2.646666146943245 J_closed=2.646666146943257 admissible=True pass=True
+CHECK G3 k3_eps0.100000 J_quad=2.6344728404564997 J_closed=2.6344728404565116 admissible=True pass=True
+CHECK G3 k3_eps0.125000 J_quad=2.6252930699071704 J_closed=2.6252930699071833 admissible=True pass=True
+CHECK G3 k4_eps0.066667 J_quad=2.6297573971499233 J_closed=2.6297573971499357 admissible=True pass=True
+CHECK G3 k2_eps0.125000 J_quad=2.6598795429840294 J_closed=2.6598795429840423 admissible=True pass=True
+CHECK G5 l0.200000 fd=-1.1290993271186878 formula=-1.1290995457536068 pass=True
+CHECK G5 l0.555271 fd=0.04152676123148069 formula=0.041530925169525335 pass=True
+CHECK G5 l0.800000 fd=0.458947405346688 formula=0.4589539105291487 pass=True
+MEASURE M1 two_schedule_min J=2.145187587 l=0.555271 T2=0.880128 gap_to_hull=-8.882e-16 start=warp1.35
+MEASURE M2 power_best J=2.145243171 q=1.0000 l=0.56
+MEASURE M2 D(l=0.100000)=-1.815429
+MEASURE M2 D(l=0.200000)=-1.129100
+MEASURE M2 D(l=0.300000)=-0.668929
+MEASURE M2 D(l=0.400000)=-0.334729
+MEASURE M2 D(l=0.500000)=-0.077906
+MEASURE M2 D(l=0.555271)=0.041531
+MEASURE M2 D(l=0.600000)=0.129455
+MEASURE M2 D(l=0.700000)=0.304687
+MEASURE M2 D(l=0.800000)=0.458954
+MEASURE M3 l=0.1 cj_floor=2.487490570660913 two_schedule_min=2.4426596396567426 power_min=2.575835038915091 margin_two_schedule=-0.04483093100417035 margin_power=0.08834446825417785
+MEASURE M3 l=0.2 cj_floor=2.3167336832543355 two_schedule_min=2.313024612668374 power_min=2.4342624040045804 margin_two_schedule=-0.0037090705859617046 margin_power=0.1175287207502449
+MEASURE M3 l=0.3 cj_floor=2.185331116179852 two_schedule_min=2.224934048471914 power_min=2.3029764466517952 margin_two_schedule=0.03960293229206169 margin_power=0.11764533047194314
+MEASURE M3 l=0.4 cj_floor=2.102437580414965 two_schedule_min=2.172138450706177 power_min=2.2046176633688446 margin_two_schedule=0.06970087029121208 margin_power=0.10218008295387948
+MEASURE M3 l=0.5 cj_floor=2.068817502475212 two_schedule_min=2.148243042659773 power_min=2.153023232019299 margin_two_schedule=0.07942554018456116 margin_power=0.08420572954408723
+MEASURE M3 l=0.55 cj_floor=2.0696535919999324 two_schedule_min=2.1452124832793635 power_min=2.1452569868228286 margin_two_schedule=0.07555889127943116 margin_power=0.07560339482289624
+MEASURE M3 l=0.6 cj_floor=2.081520888697914 two_schedule_min=2.150052686528282 power_min=2.150052686528282 margin_two_schedule=0.06853179783036767 margin_power=0.06853179783036767
+MEASURE M3 l=0.7 cj_floor=2.1355900503942813 two_schedule_min=2.193329920644954 power_min=2.193329920644958 margin_two_schedule=0.05773987025067262 margin_power=0.05773987025067662
+MEASURE M3 l=0.8 cj_floor=2.2248753557473724 two_schedule_min=2.2748549343693276 power_min=2.274854934369328 margin_two_schedule=0.049979578621955234 margin_power=0.04997957862195568
+MEASURE M3 l=0.0_ruffle_k3 cj_floor=2.650718801466388 J=2.6252930699071833 margin=-0.02542573155920458
+MEASURE M4 cj_floor_min=2.067789 at l=0.52
+MEASURE M5 k=2 eps=0.125000 J=2.659879543 admissible=True
+MEASURE M5 k=3 eps=0.125000 J=2.625293070 admissible=True
+MEASURE M5 k=4 eps=0.066667 J=2.629757397 admissible=True
+MEASURE M5 k=5 eps=0.041667 J=2.635630396 admissible=True
+MEASURE M5 k=6 eps=0.028571 J=2.639657739 admissible=True
+PRED D1_gates HELD
+PRED D2_two_schedule_no_gain HELD
+PRED D3_power_q1_best_and_D HELD
+PRED D4_cj_floor_min HELD
+PRED D5_cj_margins_positive FAILED
+PRED D6_ruffle_k3_best HELD
+SUMMARY seconds=5.6
