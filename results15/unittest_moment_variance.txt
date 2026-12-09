@@ -1,0 +1,15 @@
+test_disk_polar_moment (test_moment_variance.TestBasics.test_disk_polar_moment) ... ok
+test_gauss_legendre_weights (test_moment_variance.TestBasics.test_gauss_legendre_weights) ... ok
+test_monomials_and_families (test_moment_variance.TestBasics.test_monomials_and_families) ... ok
+test_quad_form_projection (test_moment_variance.TestBasics.test_quad_form_projection) ... ok
+test_square_moments_exact (test_moment_variance.TestBasics.test_square_moments_exact) ... ok
+test_agrees_with_arm14_code (test_moment_variance.TestKnownBodies.test_agrees_with_arm14_code) ... ok
+test_cone_has_no_variance (test_moment_variance.TestKnownBodies.test_cone_has_no_variance) ... ok
+test_offset_apex_moments_capture_everything (test_moment_variance.TestKnownBodies.test_offset_apex_moments_capture_everything) ... ok
+test_polar_moment_transport_identity (test_moment_variance.TestKnownBodies.test_polar_moment_transport_identity) ... ok
+test_two_point_body_order_and_identity (test_moment_variance.TestKnownBodies.test_two_point_body_order_and_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 902.507s
+
+OK

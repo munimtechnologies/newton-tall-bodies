@@ -1,0 +1,26 @@
+===== setup-01-pip: pip install --no-cache-dir numpy==2.1.3
+
+===== run-01-python: python -m unittest -v test_anatomy18
+test_cone_and_apex (test_anatomy18.ClosedForms.test_cone_and_apex) ... ok
+test_hull_split_sums (test_anatomy18.ClosedForms.test_hull_split_sums) ... ok
+test_l_hull_is_stationary (test_anatomy18.ClosedForms.test_l_hull_is_stationary) ... ok
+test_l_star (test_anatomy18.ClosedForms.test_l_star) ... ok
+test_ridge_values (test_anatomy18.ClosedForms.test_ridge_values) ... ok
+test_warp_M_power_mean (test_anatomy18.ClosedForms.test_warp_M_power_mean) ... ok
+test_warp_s_endpoints_and_convexity (test_anatomy18.ClosedForms.test_warp_s_endpoints_and_convexity) ... ok
+test_apex (test_anatomy18.Controls.test_apex) ... ok
+test_cone (test_anatomy18.Controls.test_cone) ... ok
+test_sectors_sum_to_J (test_anatomy18.Controls.test_sectors_sum_to_J) ... ok
+test_segment_hulls (test_anatomy18.Controls.test_segment_hulls) ... ok
+test_warp_matches_lemma_w (test_anatomy18.Controls.test_warp_matches_lemma_w) ... ok
+test_cone_support_exact (test_anatomy18.Geometry.test_cone_support_exact) ... ok
+test_images_d2_counts (test_anatomy18.Geometry.test_images_d2_counts) ... ok
+test_segment_hull_support_exact (test_anatomy18.Geometry.test_segment_hull_support_exact) ... ok
+test_upper_hull (test_anatomy18.Geometry.test_upper_hull) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.353s
+
+OK
+
+===== run-02-python: python anatomy18.py --out /out/results-arm18a

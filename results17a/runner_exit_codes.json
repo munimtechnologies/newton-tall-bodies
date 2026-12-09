@@ -1,0 +1,8 @@
+{
+ "commit": "182d3e9a6b3a3a23c2532d4532e22bc75d98215b",
+ "plan": "arm17a",
+ "exit_codes": {
+  "unittest_ridge_shape.txt": 0,
+  "stdout.txt": 0
+ }
+}

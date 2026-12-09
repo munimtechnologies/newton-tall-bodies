@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Written by AI agents working in MV2's name.
-"""Fast unit tests for arm19a.py (exact cases only)."""
+"""Fast unit tests for arm19a.py (exact cases only).
+
+Version 2 (AMENDMENT-19A-1.md): the only change from the file published in v0.9.18 is the constant in
+test_hull_min. The first version compared J_HULL_MIN with a hand-typed 2.145185; the closed form at l_h gives
+2.1451875869184254 (the same value arms 17a, 17s and 18a computed)."""
 import math
 import unittest
 
@@ -14,7 +18,11 @@ PI = math.pi
 class TestClosedForms(unittest.TestCase):
     def test_hull_min(self):
         self.assertAlmostEqual(A.L_HULL, 0.555271, places=6)
-        self.assertAlmostEqual(A.J_HULL_MIN, 2.145185, places=6)
+        self.assertAlmostEqual(A.J_HULL_MIN, 2.1451875869, places=9)
+        # independent of the constant: l_h is the stationary point of pi - 4l + 1.5 pi l^2 - (4/3) l^3
+        self.assertAlmostEqual(-4 + 3 * PI * A.L_HULL - 4 * A.L_HULL ** 2, 0.0, places=12)
+        self.assertAlmostEqual(A.J_HULL_MIN, PI - 4 * A.L_HULL + 1.5 * PI * A.L_HULL ** 2
+                               - (4.0 / 3.0) * A.L_HULL ** 3, places=12)
 
     def test_I1(self):
         self.assertAlmostEqual(A.I1(0.0), 2 * PI, places=14)

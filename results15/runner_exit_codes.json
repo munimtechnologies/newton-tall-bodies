@@ -1,0 +1,8 @@
+{
+ "commit": "182d3e9a6b3a3a23c2532d4532e22bc75d98215b",
+ "plan": "arm15",
+ "exit_codes": {
+  "unittest_moment_variance.txt": 0,
+  "stdout.txt": 0
+ }
+}

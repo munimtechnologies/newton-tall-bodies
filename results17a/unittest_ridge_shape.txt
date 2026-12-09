@@ -1,0 +1,21 @@
+test_area_rate_integrates_to_pi (test_ridge_shape.TestClosedForms.test_area_rate_integrates_to_pi) ... ok
+test_best_segment_is_stationary_and_matches_literature (test_ridge_shape.TestClosedForms.test_best_segment_is_stationary_and_matches_literature) ... ok
+test_cone_and_ridge_values (test_ridge_shape.TestClosedForms.test_cone_and_ridge_values) ... ok
+test_hoelder_cost_below_cost_for_every_segment (test_ridge_shape.TestClosedForms.test_hoelder_cost_below_cost_for_every_segment) ... ok
+test_ridge_hoelder_cost_is_near_1_48_and_above_the_floors (test_ridge_shape.TestClosedForms.test_ridge_hoelder_cost_is_near_1_48_and_above_the_floors) ... ok
+test_height_must_be_one (test_ridge_shape.TestKnownBodies.test_height_must_be_one) ... ok
+test_offset_apex (test_ridge_shape.TestKnownBodies.test_offset_apex) ... ok
+test_scan_body_runs (test_ridge_shape.TestKnownBodies.test_scan_body_runs) ... ok
+test_segment_hulls (test_ridge_shape.TestKnownBodies.test_segment_hulls) ... ok
+test_two_level_body_chain (test_ridge_shape.TestKnownBodies.test_two_level_body_chain) ... ok
+test_speed_is_at_least_g_everywhere (test_ridge_shape.TestLevelArrays.test_speed_is_at_least_g_everywhere) ... ok
+test_sums_agree_with_gap_anatomy (test_ridge_shape.TestLevelArrays.test_sums_agree_with_gap_anatomy) ... ok
+test_against_sorted_brute_force (test_ridge_shape.TestWaterfill.test_against_sorted_brute_force) ... ok
+test_never_above_feasible_speeds_and_never_below_both_bounds (test_ridge_shape.TestWaterfill.test_never_above_feasible_speeds_and_never_below_both_bounds) ... ok
+test_no_floor_gives_hoelder (test_ridge_shape.TestWaterfill.test_no_floor_gives_hoelder) ... ok
+test_tight_floor_gives_shape_charge (test_ridge_shape.TestWaterfill.test_tight_floor_gives_shape_charge) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.224s
+
+OK

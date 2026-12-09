@@ -1,0 +1,19 @@
+===== setup-01-pip: pip install --no-cache-dir numpy==2.1.3
+
+===== run-01-python: python -m unittest -v test_split_identity
+test_cone (test_split_identity.TestSplitIdentity.test_cone) ... ok
+test_ellipse_support_disk (test_split_identity.TestSplitIdentity.test_ellipse_support_disk) ... ok
+test_hull_closed_forms (test_split_identity.TestSplitIdentity.test_hull_closed_forms) ... ok
+test_identities_small_grid (test_split_identity.TestSplitIdentity.test_identities_small_grid) ... ok
+test_offset_cone (test_split_identity.TestSplitIdentity.test_offset_cone) ... ok
+test_ridge (test_split_identity.TestSplitIdentity.test_ridge) ... ok
+test_spectral_derivative (test_split_identity.TestSplitIdentity.test_spectral_derivative) ... ok
+test_validity (test_split_identity.TestSplitIdentity.test_validity) ... ok
+test_warped_cone_closed (test_split_identity.TestSplitIdentity.test_warped_cone_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.357s
+
+OK
+
+===== run-02-python: python split_identity.py --out /out/results-arm17s

@@ -1,0 +1,36 @@
+RUN hull_a0.00000 K=4096 Nt=2000 J=3.141593270 H=3.141593270 W=3.141593270 SC=3.141593270 lemma=-0.000000000 C_bog=3.141593270 C_elem=3.141593270 capW=None capSC=None capLemma=None nonhull=0.0000 seconds=4.7
+RUN hull_a0.25000 K=4096 Nt=2000 J=2.415284301 H=2.345073294 W=2.415284301 SC=2.415284301 lemma=0.046504293 C_bog=2.345073294 C_elem=2.345073294 capW=1.000000 capSC=1.000000 capLemma=0.662350 nonhull=0.0000 seconds=4.0
+RUN hull_a0.50000 K=4096 Nt=2000 J=2.153024046 H=1.860977979 W=2.153024046 SC=2.153024046 lemma=0.195159800 C_bog=1.860977979 C_elem=1.860977979 capW=1.000000 capSC=1.000000 capLemma=0.668250 nonhull=0.0000 seconds=3.9
+RUN hull_a0.55527 K=4096 Nt=2000 J=2.145188443 H=1.785922818 W=2.145188443 SC=2.145188443 lemma=0.241045778 C_bog=1.785922818 C_elem=1.785922818 capW=1.000000 capSC=1.000000 capLemma=0.670940 nonhull=0.0000 seconds=3.3
+RUN hull_a0.75000 K=4096 Nt=2000 J=2.229812481 H=1.594778826 W=2.229812481 SC=2.229812481 lemma=0.434873633 C_bog=1.594778826 C_elem=1.594778826 capW=1.000000 capSC=1.000000 capLemma=0.684804 nonhull=0.0000 seconds=4.0
+RUN hull_a0.90000 K=4096 Nt=2000 J=2.386628902 H=1.512479227 W=2.386628902 SC=2.386628902 lemma=0.612633968 C_bog=1.512479227 C_elem=1.512479227 capW=1.000000 capSC=1.000000 capLemma=0.700834 nonhull=0.0000 seconds=3.3
+RUN hull_a1.00000 K=4096 Nt=2000 J=2.520649579 H=1.483003257 W=2.520649579 SC=2.520649579 lemma=0.741575564 C_bog=1.483003257 C_elem=1.483003257 capW=1.000000 capSC=1.000000 capLemma=0.714671 nonhull=0.0000 seconds=3.1
+RUN ridge_coarse K=2048 Nt=1000 J=2.520653415 H=1.483003975 W=2.520653415 SC=2.520653415 lemma=0.741577415 C_bog=1.483003975 C_elem=1.483003975 capW=1.000000 capSC=1.000000 capLemma=0.714670 nonhull=0.0000 seconds=0.7
+RUN apex_a0.40 K=4096 Nt=2000 J=3.895575654 H=3.141593270 W=3.895575654 SC=3.895575654 lemma=0.502654923 C_bog=None C_elem=3.141593270 capW=1.000000 capSC=1.000000 capLemma=0.666667 nonhull=0.0000 seconds=2.5
+BODY images=150 zmax=1 source_best_value=2.139803452352976
+RUN record K=4096 Nt=2000 J=2.139795932 H=1.776645956 W=2.125046655 SC=2.116698584 lemma=0.243436285 C_bog=1.768107788 C_elem=1.768107788 capW=0.959385 capSC=0.936397 capLemma=0.670346 nonhull=0.2663 seconds=3.1
+RUN record_coarse K=2048 Nt=1000 J=2.139808111 H=1.776656143 W=2.125011346 SC=2.116648302 lemma=0.243437575 C_bog=1.768109147 C_elem=1.768109147 capW=0.959255 capSC=0.936226 capLemma=0.670346 nonhull=0.2535 seconds=1.0
+PATH record t=[0.0,0.1] J=0.199011 H=0.154662 W=0.199003 SC=0.199002 lemma=0.029118
+PATH record t=[0.1,0.2] J=0.205157 H=0.158696 W=0.205027 SC=0.204999 lemma=0.030446
+PATH record t=[0.2,0.3] J=0.209021 H=0.162080 W=0.208771 SC=0.208712 lemma=0.030821
+PATH record t=[0.3,0.4] J=0.211817 H=0.165654 W=0.211491 SC=0.211405 lemma=0.030480
+PATH record t=[0.4,0.5] J=0.213753 H=0.169676 W=0.213406 SC=0.213304 lemma=0.029366
+PATH record t=[0.5,0.6] J=0.216656 H=0.175379 W=0.215072 SC=0.214665 lemma=0.027819
+PATH record t=[0.6,0.7] J=0.217709 H=0.181528 W=0.216196 SC=0.215750 lemma=0.024764
+PATH record t=[0.7,0.8] J=0.222201 H=0.191979 W=0.218257 SC=0.216695 lemma=0.021050
+PATH record t=[0.8,0.9] J=0.223741 H=0.203250 W=0.219658 SC=0.217449 lemma=0.014549
+PATH record t=[0.9,1.0] J=0.220730 H=0.213741 W=0.218163 SC=0.214718 lemma=0.005021
+RUN scan bodies=49 K=1024 Nt=400 min_H=1.483006 at a=1.0 z1=0.3 (J=2.520669) min_H_plus_lemma=2.020129 at a=0.7 z1=0.3 min_C_elem=1.483006
+CHECK T1a_hull_J_matches_closed_form pass
+CHECK T1b_hull_H_matches_closed_form pass
+CHECK T1c_area_integral_pi_1e-3 pass
+CHECK T2_shape_charge_exact_on_hulls_1e-8 pass
+CHECK T3a_speed_at_least_g pass
+CHECK T3b_H_le_W_le_F_and_SC_le_W_per_level pass
+CHECK T4a_record_J_reproduced_1e-3 pass
+CHECK T4b_record_H_matches_arm14 pass
+CHECK T4c_apex_J_exact pass
+CHECK T5a_C_bogosel_at_least_floor pass
+CHECK T5b_C_elementary_at_least_floor pass
+CHECK T6_grid_convergence pass
+SUMMARY {"best_segment_hull": {"H": 1.7859228183724598, "H_plus_lemma": 2.0269685961995174, "J": 2.1451884431397197, "J_exact": 2.1451875869184254, "a": 0.55527052850223}, "gates_all_pass": true, "min_H_plus_lemma_all_bodies": 2.0200822411947423, "outcome_ceiling": "exhausted", "outcome_shape": "sees", "record_H_plus_lemma": 2.0200822411947423, "record_W": 2.1250466553175666, "record_capture_SC": 0.9363972205029109, "record_capture_W": 0.959385164421299, "record_capture_lemma": 0.6703464171266176, "record_nonhull_boundary_fraction": 0.26634099115332166, "ridge_H_plus_lemma": 2.2245788204795494, "ridge_J": 2.5206495793009367, "ridge_J_exact": 2.5206483006411498, "ridge_ceiling_H": 1.483003256961972, "ridge_hoelder_loss": 1.0376463223389647, "ridge_lemma_capture": 0.7146708349006504, "room_left_for_hoelder_only_floors": 0.02400325696197192, "scan_min_H": {"C_elementary": 1.483006018168449, "H": 1.4830060181684488, "H_plus_lemma": 2.224591545816471, "J": 2.5206687589867705, "a": 1.0, "lemma_2mV": 0.7415855276480221, "z1": 0.3}, "scan_min_H_plus_lemma": {"C_elementary": 1.623358032441968, "H": 1.6236708016493617, "H_plus_lemma": 2.020129250490722, "J": 2.201562145025077, "a": 0.7, "lemma_2mV": 0.3964584488413601, "z1": 0.3}}
