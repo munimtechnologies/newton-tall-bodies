@@ -1,0 +1,84 @@
+===== setup-01-pip: pip install --no-cache-dir numpy==2.1.3 scipy==1.14.1
+Collecting numpy==2.1.3
+  Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting scipy==1.14.1
+  Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.0/16.0 MB 34.7 MB/s eta 0:00:00
+Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (40.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.8/40.8 MB 36.6 MB/s eta 0:00:00
+Installing collected packages: numpy, scipy
+Successfully installed numpy-2.1.3 scipy-1.14.1
+
+===== run-01-python: python fetch21a.py
+FETCH url=https://raw.githubusercontent.com/munimtechnologies/newton-tall-bodies/v0.9.19/zonoid20.py bytes=31506 sha256=6538a3df8a97107f54c55f4b69d708fc982952ece364b7b681dc84bd9144c22b
+FETCH ok
+
+===== run-02-python: python -m unittest -v test_arm21a
+RUN smoke start=hull IW_start=2.153023232 IW=1.893003472963954 slack=-4.440892098500626e-16 nit=5 status=9 seconds=0.0
+RUN smoke start=eshape IW_start=2.204041081 IW=1.9124627234875615 slack=-5.551115123125783e-16 nit=5 status=9 seconds=0.0
+
+===== run-03-python: python arm21a.py --out /out/results-arm21a --budget-minutes 100
+RUN M1 start=hull_l0.30 IW_start=2.329707662 IW=1.8645609520427895 slack=-1.6053824936079764e-13 nit=126 status=0 seconds=0.8
+RUN M1 start=eshape_l0.30 IW_start=2.250338111 IW=1.8645609520427366 slack=-9.14823772291129e-14 nit=127 status=0 seconds=0.8
+RUN M1 start=warp_l0.30 IW_start=2.236243686 IW=1.8645609520429303 slack=-1.2501111257279263e-13 nit=120 status=0 seconds=1.7
+RUN M1 start=random0_l0.30 IW_start=2.249854858 IW=1.864560952042782 slack=-7.793765632868599e-14 nit=129 status=0 seconds=1.3
+RUN M1 start=random1_l0.30 IW_start=2.327498145 IW=1.8645609520427553 slack=-4.063416270128073e-14 nit=125 status=0 seconds=1.3
+RUN M1 start=random2_l0.30 IW_start=2.249723560 IW=1.8645609520433775 slack=-2.1582735598713043e-13 nit=128 status=0 seconds=2.0
+RUN M1 start=hull_l0.45 IW_start=2.174351422 IW=1.8645609520427553 slack=-4.773959005888173e-15 nit=121 status=0 seconds=0.9
+RUN M1 start=eshape_l0.45 IW_start=2.180964634 IW=1.864560952042861 slack=-2.1538326677728037e-14 nit=131 status=0 seconds=1.0
+RUN M1 start=warp_l0.45 IW_start=2.055674758 IW=1.8645609520433262 slack=-7.771561172376096e-15 nit=111 status=0 seconds=0.7
+RUN M1 start=random0_l0.45 IW_start=2.146481546 IW=1.8645609520427384 slack=-5.917488721252084e-14 nit=117 status=0 seconds=0.7
+RUN M1 start=random1_l0.45 IW_start=2.154123446 IW=1.864560952042782 slack=-2.531308496145357e-14 nit=122 status=0 seconds=0.5
+RUN M1 start=random2_l0.45 IW_start=2.187369879 IW=1.8645609520428712 slack=-1.9984014443252818e-15 nit=128 status=0 seconds=0.7
+RUN M1 start=hull_l0.56 IW_start=2.145187587 IW=1.8645609520428987 slack=-3.941291737419306e-14 nit=115 status=0 seconds=0.7
+RUN M1 start=eshape_l0.56 IW_start=2.188843285 IW=1.8645609520428081 slack=-6.661338147750939e-15 nit=128 status=0 seconds=0.6
+RUN M1 start=warp_l0.56 IW_start=1.985050300 IW=1.8645609520427437 slack=-6.039613253960852e-14 nit=105 status=0 seconds=0.5
+RUN M1 start=random0_l0.56 IW_start=2.163162746 IW=1.8645609520427868 slack=-4.829470157119431e-14 nit=128 status=0 seconds=0.7
+RUN M1 start=random1_l0.56 IW_start=2.142001722 IW=1.864560952042912 slack=-6.272760089132134e-14 nit=113 status=0 seconds=0.6
+RUN M1 start=random2_l0.56 IW_start=2.134354977 IW=1.8645609520427486 slack=-3.497202527569243e-14 nit=119 status=0 seconds=0.7
+RUN M1 start=hull_l0.70 IW_start=2.193329921 IW=1.8645609520430901 slack=-6.228351168147128e-14 nit=97 status=0 seconds=0.5
+RUN M1 start=eshape_l0.70 IW_start=2.224140338 IW=1.8645609520427409 slack=-2.220446049250313e-14 nit=117 status=0 seconds=0.6
+RUN M1 start=warp_l0.70 IW_start=1.957500408 IW=1.8645609520436615 slack=-1.1102230246251565e-15 nit=32 status=0 seconds=0.2
+RUN M1 start=random0_l0.70 IW_start=2.192908076 IW=1.86456095204315 slack=-2.55351295663786e-15 nit=102 status=0 seconds=0.6
+RUN M1 start=random1_l0.70 IW_start=2.210144140 IW=1.8645609520427853 slack=-2.3425705819590803e-14 nit=112 status=0 seconds=0.5
+RUN M1 start=random2_l0.70 IW_start=2.218409782 IW=1.8645609520432043 slack=-1.226796442210798e-13 nit=115 status=0 seconds=0.5
+STAGE M=1 N=40 best IW=1.864560952 J=2.396721550 H=1.780571 SC=1.514784 l=0.702782 accel(0,90)=0.9999999999997706,2.435570225703544 slack=-9.15e-14 start=eshape_l0.30/slsqp
+RUN M2 start=embedded IW_start=1.864560952 IW=1.8629306680453235 slack=-3.776102556515373e-15 nit=138 status=0 seconds=10.1
+RUN M2 start=hull_l0.56 IW_start=2.145187587 IW=1.8629306680453253 slack=-4.424613507351276e-15 nit=203 status=0 seconds=14.3
+RUN M2 start=eshape_l0.56 IW_start=2.188843285 IW=1.8629306680453244 slack=-2.1454442581824444e-15 nit=212 status=0 seconds=18.1
+RUN M2 start=warp_l0.56 IW_start=1.985050300 IW=1.8629306680453248 slack=-3.291341412434312e-15 nit=187 status=0 seconds=28.6
+RUN M2 start=random0_l0.56 IW_start=2.051118211 IW=1.8629306680453241 slack=-7.608370389426558e-15 nit=222 status=0 seconds=16.7
+RUN M2 start=random1_l0.56 IW_start=2.033973323 IW=1.8629306680453261 slack=-9.703402314817782e-15 nit=197 status=0 seconds=16.2
+RUN M2 start=random2_l0.56 IW_start=2.010672297 IW=1.8629306680453304 slack=-3.528631865624454e-15 nit=204 status=0 seconds=15.5
+RUN M2 start=random3_l0.56 IW_start=2.056463208 IW=1.862930668045326 slack=-8.244449626927425e-15 nit=232 status=0 seconds=25.8
+STAGE M=2 N=40 best IW=1.862930668 J=2.405871297 H=1.780430 SC=1.514370 l=0.689203 accel(0,90)=1.017010457215998,2.4161896106415 slack=-3.78e-15 start=embedded/slsqp
+RUN M4 start=embedded IW_start=1.862930668 IW=1.8455973036590105 slack=-7.250216479828072e-15 nit=300 status=9 seconds=43.3
+RUN M4 start=hull_l0.56 IW_start=2.145187587 IW=1.8455937774689695 slack=-7.842197691598644e-15 nit=297 status=0 seconds=57.5
+RUN M4 start=eshape_l0.56 IW_start=2.188843285 IW=1.8455937774701876 slack=-1.94978230172345e-15 nit=270 status=0 seconds=25.1
+RUN M4 start=warp_l0.56 IW_start=1.985050300 IW=1.845593777469459 slack=-1.5871413712797767e-14 nit=281 status=0 seconds=34.1
+RUN M4 start=random0_l0.56 IW_start=2.031738570 IW=1.8455937774689763 slack=-1.4642578712113055e-14 nit=298 status=0 seconds=38.7
+RUN M4 start=random1_l0.56 IW_start=2.077396675 IW=1.845593777469008 slack=-2.304025387898122e-14 nit=292 status=0 seconds=45.7
+STAGE M=4 N=40 best IW=1.845593777 J=2.420770526 H=1.766253 SC=1.506527 l=0.709569 accel(0,90)=2.579487401717043,2.7557489695021045 slack=-7.84e-15 start=hull_l0.56/slsqp
+RUN M8 start=embedded IW_start=1.845593777 IW=1.830471130203802 slack=-2.13399756167831e-08 nit=200 status=9 seconds=57.6
+STAGE M=8 N=40 best IW=1.845593777 J=2.420770526 H=1.766253 SC=1.506527 l=0.709569 accel(0,90)=2.579487401717043,2.7557489695021045 slack=-7.84e-15 start=embedded/start
+CHECK G4 M=4 IW=1.845593777 fine_theta=1.845593786 N2=1.845774655 N4=1.845816215 J=2.420770526 J_2N=2.420770526
+GATE G1_exact_cases PASS
+GATE G2_inequalities PASS
+GATE G3_gradient PASS
+GATE G4_discretisation PASS
+GATE G5_reported PASS
+GATE all_pass True
+CHECK G2 bodies=27 worst={"H_le_W": 4.440892098500626e-15, "SC_le_W": 0.0, "W_le_F": 1.7763568394002505e-15, "g_le_v": 8.709699628184353e-14, "waterfill_identity": 4.440892098500626e-15, "F_is_J": 4.440892098500626e-16}
+CHECK G3 worst_abs_error=1.819e-09
+MEASURE M=1 IW=1.864560952 J=2.396721550 H=1.780571 SC=1.514784 gap_J_minus_IW=0.532161
+MEASURE M=2 IW=1.862930668 J=2.405871297 H=1.780430 SC=1.514370 gap_J_minus_IW=0.542941
+MEASURE M=4 IW=1.845593777 J=2.420770526 H=1.766253 SC=1.506527 gap_J_minus_IW=0.575177
+MEASURE M=8 IW=1.845593777 J=2.420770526 H=1.766253 SC=1.506527 gap_J_minus_IW=0.575177
+PRED D1_gates HELD
+PRED D2_min_IW_ge_2.0 FAILED
+PRED D3_min_IW_ge_1.8 HELD
+PRED D4_IW_below_hull_1e-3 HELD
+PRED D5_minimiser_J_ge_2.16 HELD
+OUTCOME in between
+SUMMARY {"min_IW": 1.8455937774689695, "its_J": 2.4207705260860544, "its_H": 1.7662529767379969, "its_SC": 1.5065274953442733, "IW_by_M": {"1": 1.8645609520427366, "2": 1.8629306680453235, "4": 1.8455937774689695, "8": 1.8455937774689697}, "outcome": "in between"} seconds=469

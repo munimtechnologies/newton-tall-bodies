@@ -1,0 +1,97 @@
+===== setup-01-pip: pip install --no-cache-dir numpy==2.1.3 scipy==1.14.1
+Collecting numpy==2.1.3
+  Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting scipy==1.14.1
+  Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.0/16.0 MB 38.9 MB/s eta 0:00:00
+Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (40.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.8/40.8 MB 33.7 MB/s eta 0:00:00
+Installing collected packages: numpy, scipy
+Successfully installed numpy-2.1.3 scipy-1.14.1
+
+===== run-01-python: python -m unittest -v test_zonoid20
+RUN  start=hull J_start=2.153023232 J=2.145187586918425 slack=-2.1754097175150257e-31 nit=25 seconds=0.0
+RUN  start=eshape J_start=2.237130863 J=2.145187586918526 slack=0.0 nit=23 seconds=0.0
+RUN  start=warp J_start=2.282356986 J=2.145187586918431 slack=-4.8107283303102165e-24 nit=32 seconds=0.0
+RUN  start=random0 J_start=2.213952539 J=2.145187586918426 slack=-3.195133022600194e-31 nit=24 seconds=0.0
+
+===== run-02-python: python zonoid20.py --out /out/results-arm20a --budget-minutes 170
+RUN M0_lemmaU start=hull J_start=2.153023232 J=2.1460207317293207 slack=-1.9534499078161051e-19 nit=10 seconds=0.0
+RUN M0_lemmaU start=eshape J_start=2.242062184 J=2.236574969270836 slack=-2.3880612583373204e-18 nit=6 seconds=0.0
+RUN M0_lemmaU start=random0 J_start=2.183257076 J=2.182451222378794 slack=-1.530012353913911e-18 nit=5 seconds=0.0
+RUN M0_lemmaU start=random1 J_start=2.177121260 J=2.1766932668913617 slack=-1.4078649410818598e-18 nit=5 seconds=0.0
+RUN M1 start=hull_l0.45 J_start=2.174351422 J=2.1451875963445115 slack=-3.3306690738754696e-15 nit=82 seconds=0.3
+RUN M1 start=eshape_l0.45 J_start=2.219311652 J=2.145187586918802 slack=-1.1102230246251565e-16 nit=93 seconds=0.2
+RUN M1 start=warp_l0.45 J_start=2.288521200 J=2.1451875912854064 slack=-5.551115123125783e-16 nit=99 seconds=0.3
+RUN M1 start=random0_l0.45 J_start=2.165502786 J=2.145187636448742 slack=-2.220446049250313e-15 nit=78 seconds=0.2
+RUN M1 start=random1_l0.45 J_start=2.165618691 J=2.1451876374668553 slack=-1.887379141862766e-15 nit=77 seconds=0.2
+RUN M1 start=random2_l0.45 J_start=2.221612805 J=2.145187586918838 slack=-5.551115123125783e-16 nit=88 seconds=0.2
+RUN M1 start=hull_l0.56 J_start=2.145187587 J=2.145187586918425 slack=-9.214851104388799e-14 nit=1 seconds=0.0
+RUN M1 start=eshape_l0.56 J_start=2.232772293 J=2.145187698113419 slack=-1.1102230246251565e-16 nit=75 seconds=0.2
+RUN M1 start=warp_l0.56 J_start=2.326755514 J=2.1451875884206957 slack=-3.3306690738754696e-16 nit=91 seconds=0.2
+RUN M1 start=random0_l0.56 J_start=2.148514076 J=2.1451875903410045 slack=-1.1102230246251565e-16 nit=80 seconds=0.2
+RUN M1 start=random1_l0.56 J_start=2.147861389 J=2.145187589655526 slack=-1.1102230246251565e-16 nit=77 seconds=0.2
+RUN M1 start=random2_l0.56 J_start=2.145188886 J=2.145187587160877 slack=-1.1102230246251565e-16 nit=50 seconds=0.1
+RUN M1 start=hull_l0.65 J_start=2.166410331 J=2.145187586918485 slack=-1.1102230261415062e-16 nit=26 seconds=0.1
+RUN M1 start=eshape_l0.65 J_start=2.242464551 J=2.1451876078239023 slack=-2.220446049250313e-16 nit=75 seconds=0.2
+RUN M1 start=warp_l0.65 J_start=2.405036460 J=2.1451875888417917 slack=-4.440892098500626e-16 nit=79 seconds=0.2
+RUN M1 start=random0_l0.65 J_start=2.175776477 J=2.145187586918426 slack=-1.110223029900068e-16 nit=27 seconds=0.1
+RUN M1 start=random1_l0.65 J_start=2.169508738 J=2.145187586918428 slack=-1.1102230246251565e-16 nit=27 seconds=0.1
+RUN M1 start=random2_l0.65 J_start=2.174949922 J=2.1451875869185772 slack=-1.110223109978796e-16 nit=29 seconds=0.1
+STAGE M=1 N=40 best J=2.145187587 below_hull=4.441e-16 above_record=5.384e-03 l=0.555271 T1=1.265059 T2=0.880128 accel(0,45,90)=0.9999999999998043,0.9999999999998987,1.0 slack=-9.21e-14 split_err=0.0e+00 kkt=2.1092342070091634e-15 start=hull_l0.56
+RUN M2 start=embedded J_start=2.145187587 J=2.145187586918425 slack=-9.214851104388799e-14 nit=5 seconds=0.4
+RUN M2 start=hull_l0.56 J_start=2.145187587 J=2.145187586918425 slack=-9.214851104388799e-14 nit=5 seconds=0.3
+RUN M2 start=eshape_l0.56 J_start=2.232772293 J=2.145187658729634 slack=-1.5933477912646901e-15 nit=167 seconds=15.2
+RUN M2 start=warp_l0.56 J_start=2.326755514 J=2.1451875878317614 slack=-8.881784197001252e-16 nit=140 seconds=13.9
+RUN M2 start=random0_l0.56 J_start=2.277252169 J=2.145187611953782 slack=-2.55351295663786e-15 nit=197 seconds=14.6
+RUN M2 start=random1_l0.56 J_start=2.255949593 J=2.145187614530505 slack=-1.5543122344752192e-15 nit=180 seconds=11.8
+RUN M2 start=random2_l0.56 J_start=2.316184597 J=2.1451876142780852 slack=-1.887379141862766e-15 nit=202 seconds=13.1
+RUN M2 start=random3_l0.56 J_start=2.336489661 J=2.145187616408372 slack=-1.2908420649430828e-15 nit=206 seconds=12.8
+RUN M2 start=random4_l0.56 J_start=2.234901991 J=2.1451876469634965 slack=-1.3351105281629386e-15 nit=178 seconds=12.1
+RUN M2 start=random5_l0.56 J_start=2.202357164 J=2.1451876161880206 slack=-1.4432899320127035e-15 nit=165 seconds=12.0
+STAGE M=2 N=40 best J=2.145187587 below_hull=4.441e-16 above_record=5.384e-03 l=0.555271 T1=1.265059 T2=0.880128 accel(0,45,90)=0.9999999999998043,0.9999999999998987,1.0 slack=-9.21e-14 split_err=0.0e+00 kkt=5.979262406941194e-14 start=embedded
+RUN M4 start=embedded J_start=2.145187587 J=2.1431721621935043 slack=-7.984946626528424e-15 nit=441 seconds=62.8
+RUN M4 start=hull_l0.56 J_start=2.145187587 J=2.1431721621935043 slack=-7.984946626528424e-15 nit=441 seconds=68.2
+RUN M4 start=eshape_l0.56 J_start=2.232772293 J=2.1431730018487674 slack=-4.63519579435053e-15 nit=500 seconds=63.3
+RUN M4 start=warp_l0.56 J_start=2.326755514 J=2.1431748585360406 slack=-3.422157584247294e-16 nit=500 seconds=67.9
+RUN M4 start=random0_l0.56 J_start=2.252246283 J=2.143173453745354 slack=-1.0911884886539293e-15 nit=500 seconds=75.4
+RUN M4 start=random1_l0.56 J_start=2.169795778 J=2.1431726212449425 slack=-5.494062807441115e-16 nit=500 seconds=74.0
+RUN M4 start=random2_l0.56 J_start=2.307656803 J=2.1431741290127553 slack=-4.545959680155764e-15 nit=500 seconds=78.9
+RUN M4 start=random3_l0.56 J_start=2.193312796 J=2.143172925217383 slack=-2.968571429505907e-15 nit=500 seconds=77.5
+STAGE M=4 N=40 best J=2.143172162 below_hull=2.015e-03 above_record=3.369e-03 l=0.531380 T1=1.335477 T2=0.807695 accel(0,45,90)=2.122278931635776,0.9999999999999976,1.0028741432839872 slack=-7.98e-15 split_err=4.4e-16 kkt=2.457735961355031e-08 start=embedded
+RUN M8 start=embedded J_start=2.143172162 J=2.141813198473249 slack=-5.505165099042339e-10 nit=400 seconds=192.9
+RUN M8 start=hull_l0.56 J_start=2.145187587 J=2.1418239512271136 slack=-2.894286860316564e-07 nit=400 seconds=163.3
+RUN M8 start=eshape_l0.56 J_start=2.232772293 J=2.1418246875820133 slack=-4.8382511685822015e-15 nit=400 seconds=197.1
+RUN M8 start=warp_l0.56 J_start=2.326755514 J=2.141818406863984 slack=-3.243738821592123e-15 nit=400 seconds=144.6
+RUN M8 start=random0_l0.56 J_start=2.174126942 J=2.1418237560235553 slack=-9.957312752106873e-16 nit=400 seconds=172.8
+RUN M8 start=random1_l0.56 J_start=2.268203189 J=2.141820602360743 slack=-5.392821691560312e-08 nit=400 seconds=201.5
+STAGE M=8 N=40 best J=2.141813198 below_hull=3.374e-03 above_record=2.010e-03 l=0.528973 T1=1.442150 T2=0.699663 accel(0,45,90)=7.053773510822313,3.256900718124962,1.008963131586272 slack=-5.51e-10 split_err=0.0e+00 kkt=2.97061168587058e-05 start=embedded
+RUN M16 start=embedded J_start=2.141813198 J=2.140864098102403 slack=-3.3223418929710126e-14 nit=200 seconds=376.7
+STAGE M=16 N=40 best J=2.140864098 below_hull=4.323e-03 above_record=1.061e-03 l=0.522730 T1=1.470030 T2=0.670834 accel(0,45,90)=7.680834756167795,3.262330391695202,1.0137408737919813 slack=-3.32e-14 split_err=0.0e+00 kkt=7.270677649654117e-05 start=embedded
+RUN refine_M8 start=refined J_start=2.141813198 J=2.1417880039876396 slack=-5.9020831733437e-10 nit=300 seconds=1663.6
+STAGE refine M=8 N=80 best J=2.141788004 below_hull=3.400e-03 above_record=1.985e-03 slack=-5.90e-10
+GATE G1_evaluator PASS
+GATE G2_gradient PASS
+GATE G3_theta_minimum PASS
+GATE G4_radial_control PASS
+GATE G5_reported_bodies PASS
+GATE G6_nested PASS
+GATE all_pass True
+CHECK G2 worst_abs_error=4.349e-10
+CHECK G3 worst_exact_vs_brute=8.432e-09 worst_conservative_slack=-8.882e-16
+CHECK G4 radial J_half=2.654277680 J=2.651751531 exact=2.650718801 gap=1.033e-03
+MEASURE M0 lemmaU J=2.146020732 l=0.542031 hull_min=2.145187587
+MEASURE M=1 J=2.145187587 below_hull=4.441e-16 above_record=5.384e-03
+MEASURE M=2 J=2.145187587 below_hull=4.441e-16 above_record=5.384e-03
+MEASURE M=4 J=2.143172162 below_hull=2.015e-03 above_record=3.369e-03
+MEASURE M=8 J=2.141813198 below_hull=3.374e-03 above_record=2.010e-03
+MEASURE M=16 J=2.140864098 below_hull=4.323e-03 above_record=1.061e-03
+PRED D1_gates HELD
+PRED D2_M1_no_gain HELD
+PRED D3_M2_beats_hull_1e-4 FAILED
+PRED D4a_M8_at_most_2.1430 HELD
+PRED D4b_below_record FAILED
+PRED D5_record_like_acceleration HELD
+PRED D6_lemmaU FAILED
+SUMMARY {"best_J": 2.140864098102403, "best_below_hull_by": 0.004323488816022181, "best_above_record_by": 0.0010606457494271027, "J_by_M": {"1": 2.145187586918425, "2": 2.145187586918425, "4": 2.1431721621935043, "8": 2.141813198473249, "16": 2.140864098102403}, "lemmaU_J": 2.1460207317293207} seconds=3818
