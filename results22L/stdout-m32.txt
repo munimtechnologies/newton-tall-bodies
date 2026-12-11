@@ -1,0 +1,21 @@
+CHECK G1 J=2.140864098102403 expected=2.140864098102403 slack=-3.32e-14 mesh_err=0.0e+00
+RUN M16_continue J_start=2.140864098 J=2.140826133749 slack=-3.864680164251246e-15 iterations=63 deadline=False seconds=277 status=0
+STAGE M16_continue J=2.140826133749 below_record=-1.023e-03 below_M16=3.796e-05 l=0.522239 T1=1.471792 T2=0.669034 accel(0,45,90)=7.701,3.266,1.013 disk_gone_at=0.84 slack=-3.86e-15 split_err=0.0e+00
+CHECK G2 embed J32=2.140826133749381 J16=2.140826133749381 slack=-3.86e-15
+CHECK G4 gradient M32 worst_abs_error=2.452e-10
+RUN M32 J_start=2.140826134 J=2.140576121704 slack=-3.2751579226442118e-15 iterations=58 deadline=False seconds=1156 status=0
+STAGE M32 J=2.140576121704 below_record=-7.727e-04 below_M16=2.880e-04 l=0.522632 T1=1.472659 T2=0.667917 accel(0,45,90)=7.703,3.250,1.009 disk_gone_at=0.84 slack=-3.28e-15 split_err=4.4e-16 repaired_J=2.14057612170365 repaired_slack=-3.2751579226442118e-15 blend=0.0 quad=0.0e+00
+GATE G1_reproduce PASS
+GATE G2_embed PASS
+GATE G4_gradient_M32 PASS
+GATE G3_reported PASS
+GATE all_pass True
+MEASURE M16_continue J=2.140826133749 below_record=-1.023e-03 below_M16=3.796e-05 l=0.522239 T1=1.471792 T2=0.669034 accel(0,45,90)=7.701,3.266,1.013 disk_gone_at=0.84 slack=-3.86e-15 split_err=0.0e+00
+MEASURE M32 J=2.140576121704 below_record=-7.727e-04 below_M16=2.880e-04 l=0.522632 T1=1.472659 T2=0.667917 accel(0,45,90)=7.703,3.250,1.009 disk_gone_at=0.84 slack=-3.28e-15 split_err=4.4e-16
+PRED E1_gates HELD
+PRED E2_M16_continue_gain_1e-4 FAILED
+PRED E3_M32_at_most_2.1403 FAILED
+PRED E6_anatomy_towards_record HELD
+PRED E4_below_record_this_job FAILED
+OUTCOME progress
+SUMMARY {"best_label": "M32", "best_J": 2.14057612170365, "below_record_by": -0.0007726693506739934, "below_M16_by": 0.0002879763987531092, "outcome_this_job": "progress"} seconds=1439

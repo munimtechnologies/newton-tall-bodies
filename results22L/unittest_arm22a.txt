@@ -1,0 +1,13 @@
+test_describe_hull (test_arm22a.TestNew.test_describe_hull) ... ok
+test_driver_deadline (test_arm22a.TestNew.test_driver_deadline) ... RUN deadline J_start=2.153023232 J=2.153023232019 slack=0.0 iterations=1 deadline=True seconds=0 status=99
+ok
+test_driver_improves_and_stays_admissible (test_arm22a.TestNew.test_driver_improves_and_stays_admissible) ... RUN smoke J_start=2.174351422 J=2.145187586918 slack=-5.034034049437114e-29 iterations=31 deadline=False seconds=0 status=0
+ok
+test_load_body (test_arm22a.TestNew.test_load_body) ... ok
+test_quad_check_small (test_arm22a.TestNew.test_quad_check_small) ... ok
+test_repair (test_arm22a.TestNew.test_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.304s
+
+OK

@@ -1,0 +1,41 @@
+{
+ "study": "newton-tall-bodies arm 7e (AMENDMENT-13.md), grade of the arm 7c record push",
+ "note": "Values copied by hand from the grading output of arm 7e (grade7d.json, lines 190-267, not published because it holds machine paths). The same numbers are in results7e/results7e-stdout.txt (RUN and VERDICT lines).",
+ "grade_commit": "e067ca902096b0f7ea24ebcdb2d95568a3148e91",
+ "code_commit": "710b81e24d05925d3955ba67a1802b6a70c10f94",
+ "ran": {"started": "2026-12-02T23:41:57Z", "grade_started": "2026-12-02T23:53:59Z", "ended": "2026-12-03T10:28:10Z"},
+ "tests": {"modules": {"test_exact_hull": {"ran": 11, "seconds": 38038.9}, "test_push": {"ran": 8, "seconds": 0.8}, "test_push_resume": {"ran": 10, "seconds": 2.0}, "test_certify": {"ran": 20, "seconds": 8.3}}, "ran": 49, "failures": 0, "errors": 0, "skipped": 0, "timed_out": []},
+ "previous_record_hi": "2.13980345235297630",
+ "lz_published": "2.140225047120",
+ "bodies": {
+  "push-s0": {
+   "exact_value_str": "2.1397761001653411302596663068251389924554976356972731102058561889312591546790823",
+   "certified_lo": "2.139776100165341130259666306825138992455115368",
+   "certified_hi": "2.139776100165341130259666306825138992455879904",
+   "certified_width": 7.64534854039324e-40,
+   "gain_over_previous_record": 2.7352187634832603e-05,
+   "gain_over_lz": 0.00044894695465869106,
+   "free_parameters": 96,
+   "points_all_images": 252,
+   "verify_poly_minus_exact": -3.552713678800501e-15,
+   "verdict": "pass"
+  },
+  "push-s1": {
+   "exact_value_str": "2.1397797166368539887157966376202184818431412327669382171259542234219093591182856",
+   "certified_lo": "2.139779716636853988715796637620218481842940395",
+   "certified_hi": "2.139779716636853988715796637620218481843342071",
+   "certified_width": 4.016754171514798e-40,
+   "gain_over_previous_record": 2.3735716121908723e-05,
+   "gain_over_lz": 0.0004453304831457672,
+   "verify_poly_minus_exact": -3.1086244689504383e-15,
+   "verdict": "pass"
+  }
+ },
+ "verdict": {"record_claimed": true, "run": "push-s0", "hi": "2.139776100165341130259666306825138992455879904"},
+ "record_history": [
+  {"what": "Lokutsievskiy-Zelikin body (published)", "J_inf": 2.140225047120},
+  {"what": "arm 8 certified record (lz-free-s0, 150 points)", "J_inf": 2.13980345235297630},
+  {"what": "arm 7e certified record (push-s0)", "J_inf": 2.13977610016534113}
+ ],
+ "diag7e_timing_seconds_one_verify_poly_call": {"256": 0.02, "512": 0.05, "1024": 0.19, "2048": 1.26, "4096": 4.45, "8192": 21.30, "16384": 117.95, "32768": 574.45}
+}

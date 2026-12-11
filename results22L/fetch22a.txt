@@ -1,0 +1,4 @@
+FETCH url=https://raw.githubusercontent.com/munimtechnologies/newton-tall-bodies/v0.9.19/zonoid20.py bytes=31506 sha256=6538a3df8a97107f54c55f4b69d708fc982952ece364b7b681dc84bd9144c22b
+FETCH url=https://raw.githubusercontent.com/munimtechnologies/newton-tall-bodies/main/results20a/arm20a_results.json bytes=70491 sha256=e64c0b318da8813f1665da6e4caa68b669417e9e51722689a87342ba04e09d33 attempt=1
+FETCH arm20a M16 body J=2.140864098102403 M=16 N=40
+FETCH ok
