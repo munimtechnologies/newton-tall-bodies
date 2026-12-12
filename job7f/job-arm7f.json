@@ -1,0 +1,14 @@
+{
+ "name": "newton-arm7f-v1",
+ "kind": "compete",
+ "workdir": "job7f",
+ "image": "python:3.12",
+ "setup": ["pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu", "pip install --no-cache-dir numpy scipy mpmath"],
+ "run": ["python -m unittest -v test_arm7f", "python arm7f.py --out /out --budget-minutes 270"],
+ "network": true,
+ "data_urls": [],
+ "data_key": "newton-arm7f",
+ "cpu": 3,
+ "memory_gb": 2.5,
+ "timeout_minutes": 720
+}

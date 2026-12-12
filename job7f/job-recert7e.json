@@ -1,0 +1,14 @@
+{
+ "name": "newton-recert7e-v1",
+ "kind": "compete",
+ "workdir": "job7f",
+ "image": "python:3.12",
+ "setup": ["pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu", "pip install --no-cache-dir numpy scipy mpmath"],
+ "run": ["python -m unittest -v test_arm7f", "python recert7e.py --out /out"],
+ "network": true,
+ "data_urls": [],
+ "data_key": "newton-recert7e",
+ "cpu": 1,
+ "memory_gb": 1.5,
+ "timeout_minutes": 90
+}

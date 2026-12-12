@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Munim, Inc. (MV2). Written by AI agents working in MV2's name.
+"""Second-machine repeat of the arm 7e certificate (pre-registered in PREREG-ARM7F.md, section R).
+
+Fetches the unchanged code of commit 710b81e and the published record body (results7c/runs/push-s0.json at
+bba0cd0), then runs certify.certify on its dihedral images and exact_hull at 60 and 90 digits, exactly as
+job_push_resume.real_certify / job_push.exact_check did on Inspiron in arm 7c. Pass (R1): the certified
+interval [lo, hi] is string-identical to the published one. R2: the exact value agrees with the published
+exact value to 1e-40.
+
+Usage: python recert7e.py --out OUT
+"""
+import argparse
+import json
+import os
+import sys
+import tempfile
+import time
+from fractions import Fraction
+
+import arm7f as A
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args(argv)
+    out = os.path.abspath(args.out)
+    os.makedirs(out, exist_ok=True)
+    res = {"study": "arm 7e certificate repeated on a second machine (PREREG-ARM7F.md, section R)",
+           "code_commit": A.CODE_COMMIT, "state_commit": A.STATE_COMMIT, "python": sys.version.split()[0]}
+    path = os.path.join(out, "recert7e_results.json")
+
+    def save():
+        with open(path, "w") as fh:
+            json.dump(res, fh, indent=1, default=str)
+
+    with tempfile.TemporaryDirectory(prefix="ntb7e-") as tmp:
+        repo, missing = A.fetch_code(tmp, out)
+        raw = A.get_retry("https://raw.githubusercontent.com/%s/%s/%s" % (A.REPO, A.STATE_COMMIT, A.STATE_PATH))
+        state = json.loads(raw.decode("utf-8"))
+        problems = A.check_state(state) + ["missing code file %s" % f for f in missing]
+        res["R0"] = {"pass": not problems, "problems": problems}
+        A.say("CHECK R0 pass=%s problems=%s" % (not problems, problems))
+        save()
+        if problems:
+            A.say("OUTCOME gate-failed R0")
+            return 1
+        sys.path.insert(0, repo)
+        import certify as ce
+        import exact_hull as eh
+        import job_push as jp
+        t0 = time.time()
+        c = ce.certify(eh.dihedral_images(state["best_params"], 2))
+        c.pop("lo_frac", None)
+        c.pop("hi_frac", None)
+        c["seconds"] = round(time.time() - t0, 1)
+        res["certify"] = c
+        save()
+        r1 = c.get("lo") == A.RECORD_LO and c.get("hi") == A.RECORD_HI
+        A.say("RUN certify lo=%s hi=%s seconds=%s max_height_le_1=%s" % (c.get("lo"), c.get("hi"), c["seconds"],
+                                                                         c.get("max_height_le_1")))
+        A.say("GATE R1 interval identical to the published arm 7e interval: %s" % r1)
+        ex = jp.exact_check(state["best_params"], 2)
+        res["exact"] = {k: ex.get(k) for k in ("value_str", "value_float", "precision_diff_float", "same_structure",
+                                                "max_support_violation", "max_height", "max_radius", "seconds")}
+        pub = (state.get("exact") or {}).get("value_str")
+        r2 = None
+        if ex.get("value_str") and pub:
+            r2 = abs(Fraction(ex["value_str"]) - Fraction(pub)) <= Fraction(1, 10 ** 40)
+        res["R1"], res["R2"] = r1, r2
+        A.say("RUN exact value=%s published=%s seconds=%s" % (ex.get("value_str"), pub, ex.get("seconds")))
+        A.say("GATE R2 exact value within 1e-40 of the published one: %s" % r2)
+        res["outcome"] = "repeated" if (r1 and r2) else "differs"
+        save()
+        A.say("OUTCOME %s" % res["outcome"])
+        A.say("SUMMARY " + json.dumps({"R0": True, "R1": r1, "R2": r2, "certify_seconds": c["seconds"],
+                                       "exact_seconds": ex.get("seconds")}))
+        return 0 if (r1 and r2) else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
