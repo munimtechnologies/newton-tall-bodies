@@ -12,14 +12,18 @@ grade files, not hidden.
 
 ## Results so far
 
-### Infinite height: 1.459 <= min J_inf <= 2.13980345235297630
+### Infinite height: 1.459 <= min J_inf <= 2.13976606
+
+**Current certified record (arm 7f, graded in GRADE-ARM7F.md):** J_inf <= 2.13976606. The body push7f-b (state in `results7f/runs/push7f-b.json`, the hull of the unit disk and 198 points counting its D_2 images) has J_inf in the certified interval [2.139766050955856505142850671363823709769981095, 2.139766050955856505142850671363823709770100705], 1.0e-5 below the arm 7e record, 3.7e-5 below the arm 8 record and 4.59e-4 below the best published body (Lokutsievskiy-Zelikin, 2.140225047120). Values and the interval: `results7f/certified_7f.json`. It was found by restarting the unchanged arm 7c optimiser from the arm 7e body with a new random stream. The arm 7e certificate (J_inf <= 2.1397762, `results7e/certified_7e.json`) was repeated string-identically on a second machine (`results-recert7e/`); the arm 7f certificate has run on one machine so far, and its repeat is pre-registered in PREREG-ARM7G.md together with the next restart (arm 7g).
+
+The zonoid-schedule family (level sets: a shrinking disk plus segments in M directions) reaches 2.140241752 at M = 32 (GRADE-ARM22A.md), 1.7e-5 above the published LZ body; its earlier "plateau" reading is withdrawn. At M = 16 a finer height mesh gains only 1.9e-6 (GRADE-ARM22B.md). The M = 64 job was lost before it saved a body (GRADE-ARM22D.md).
 
 J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u <= 1.
 
-- **Upper bound (record body).** The hull of the unit disk and 150 points with D_2 symmetry has
-  J_inf = 2.13980345235297630, about 4.2e-4 below the best published body (Lokutsievskiy-Zelikin, 2.140225047120).
-  Certified with exact integer arithmetic for the faces and interval arithmetic for the rim (arm 8,
-  GRADE-RUN8.md). Article: https://www.munimtech.com/research/newton-bodies-below-lz
+- **Upper bound (record body).** Record history: Lokutsievskiy-Zelikin 2.140225047120 (published); arm 8
+  2.13980345235297630 (hull of the disk and 150 points, GRADE-RUN8.md); arm 7e 2.13977610016534114
+  (GRADE-ARM7E.md); arm 7f 2.13976605095585651 (GRADE-ARM7F.md). Each is certified with exact integer arithmetic
+  for the faces and interval arithmetic for the rim. Article: https://www.munimtech.com/research/newton-bodies-below-lz
 - **Lower bound.** No admissible body has J_inf below **1.459** assuming Bogosel's maximal-perimeter theorem
   (arXiv:2402.05648, Theorem 6), or below **1.440** with no outside theorem. Level-line Hoelder bound plus a
   Brunn-Minkowski coupling of neighbouring level sets (COUPLED-BOUND.md), evaluated by a dynamic programme with a
@@ -69,8 +73,8 @@ J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u
 - Earlier arms: arm 1 (from a screwdriver body, 23 free points: 2.139937510758229), arm 5 (a sharp threshold: the
   straddle helps only when the ridge half-length a < 1/sqrt(3), with the gain scaling like (1 - 3a^2)^4), arms 3-4
   (certified small edits of the LZ body), arm 6 (exact rim evaluation; its first test gate failed on a sign error,
-  see its grade file; the record was then certified independently in arm 8). Arm 7c/7e: a body near 2.1397761, not
-  claimed until its gate passes (GRADE-RUN7D.md, AMENDMENT-13.md).
+  see its grade file; the record was then certified independently in arm 8). Arms 7c/7e/7f: the record pushes
+  above (GRADE-RUN7D.md, AMENDMENT-13.md, GRADE-ARM7E.md, GRADE-ARM7F.md).
 
 ### Finite height: the first nontrivial floors for the classical problem
 
@@ -96,13 +100,17 @@ the published one to 2.5e-14 and lies below it; the floor values do not change.
 
 The floors of arms 10v, 10w and 12w are confirmed with directed rounding; the other floating-point evaluations
 carry a written rounding argument and a relative safety factor of 1e-9, not interval arithmetic. The sharper floors
-assume Bogosel's Theorem 6, an arXiv preprint. The manuscript in paper/ (full proofs, draft 4) has not been
-submitted or refereed.
+assume Bogosel's Theorem 6, an arXiv preprint. The record certificates assume Python's integer and fraction
+arithmetic and mpmath's interval arithmetic are correct. The manuscript in paper/ (full proofs, draft 4) has not
+been submitted or refereed.
 
 ## Files
 
 - Upper bounds: `newton_hull.py` (main evaluator, torch), `verify_poly.py` (independent Qhull check),
-  `exact_hull.py` (60/90-digit exact rim walk), `certify.py` (rigorous enclosures), `job_*.py`.
+  `exact_hull.py` (60/90-digit exact rim walk), `certify.py` (rigorous enclosures), `job_*.py`. Record pushes:
+  `job7f/arm7f.py` and `job7g/arm7g.py` (restarts of the unchanged commit 710b81e code), `job7f/recert7e.py` and
+  `job7g/recert7f.py` (second-machine repeats of the certificates). Zonoid-schedule family: `zonoid20.py`,
+  `job22a/`, `job22c/`.
 - Lower bounds: `lower_bound.py` (arm 9), `coupled_bound.py`, `coupled_fine.py`, `coupled_finer.py`,
   `coupled_split.py` (arm 10, 10b, 10d, 10c), `floor_verify.py` and `floor_verify_split.py` (directed rounding,
   arms 10v and 10w), `finite_bound.py` and `finite_split.py` (arms 12 and 12s), `floor_verify_finite.py`

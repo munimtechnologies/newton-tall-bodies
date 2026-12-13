@@ -1,0 +1,21 @@
+===== setup-01-pip: pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
+===== setup-02-pip: pip install --no-cache-dir numpy scipy mpmath
+
+===== run-01-python: python -m unittest -v test_arm7f
+test_configure_sets_values (test_arm7f.Configure.test_configure_sets_values) ... ok
+test_levels (test_arm7f.Constants.test_levels) ... ok
+test_prediction_range_below_record (test_arm7f.Constants.test_prediction_range_below_record) ... ok
+test_record_interval (test_arm7f.Constants.test_record_interval) ... ok
+test_specs (test_arm7f.Constants.test_specs) ... ok
+test_gain_and_outcome (test_arm7f.Grading.test_gain_and_outcome) ... ok
+test_check_state_bad (test_arm7f.StateAndSource.test_check_state_bad) ... ok
+test_check_state_good (test_arm7f.StateAndSource.test_check_state_good) ... ok
+test_make_src_round_trip (test_arm7f.StateAndSource.test_make_src_round_trip) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.008s
+
+OK
+
+===== run-02-python: python arm7f.py --out /out --budget-minutes 270

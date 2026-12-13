@@ -1,0 +1,13 @@
+test_best_of_two (test_push.Grading.test_best_of_two) ... ok
+test_each_check_can_fail (test_push.Grading.test_each_check_can_fail) ... ok
+test_margin_is_strict_enough (test_push.Grading.test_margin_is_strict_enough) ... ok
+test_missing_evaluation (test_push.Grading.test_missing_evaluation) ... ok
+test_record_passes (test_push.Grading.test_record_passes) ... ok
+test_tests_gate (test_push.Grading.test_tests_gate) ... ok
+test_constants (test_push.Plan.test_constants) ... ok
+test_levels (test_push.Plan.test_levels) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

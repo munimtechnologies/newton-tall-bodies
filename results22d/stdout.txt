@@ -1,0 +1,66 @@
+===== setup-01-pip: pip install --no-cache-dir numpy==2.1.3 scipy==1.14.1
+Collecting numpy==2.1.3
+  Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting scipy==1.14.1
+  Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.0/16.0 MB 51.1 MB/s eta 0:00:00
+Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (40.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.8/40.8 MB 57.9 MB/s eta 0:00:00
+Installing collected packages: numpy, scipy
+Successfully installed numpy-2.1.3 scipy-1.14.1
+
+===== run-01-python: python fetch22c.py
+FETCH url=https://raw.githubusercontent.com/munimtechnologies/newton-tall-bodies/v0.9.19/zonoid20.py bytes=31506 sha256=6538a3df8a97107f54c55f4b69d708fc982952ece364b7b681dc84bd9144c22b
+FETCH zonoid20.py sha256 matches
+FETCH url=https://raw.githubusercontent.com/munimtechnologies/newton-tall-bodies/v0.9.21/job22a/arm22a.py bytes=15029 sha256=b6994e93c6138f4892b872c1e05fbbe4c843f7e7db9ddb01f8011e3a1484f7ad
+FETCH arm22a.py sha256 matches
+FETCH url=https://raw.githubusercontent.com/munimtechnologies/newton-tall-bodies/main/results22a/arm22_m32_results.json bytes=35365 sha256=5a257fce08c415b9c73f546b28576cfc8ddd09096bc317c471da040d2568c3a7 attempt=1
+FETCH arm22a M32 body J=2.1402417518072956 M=32 N=40
+FETCH ok
+
+===== run-02-python: python -m unittest -v test_arm22c
+TRAJ deadline it=1 seconds=0 best_J=2.153023232019
+RUN deadline J_start=2.153023232 J=2.153023232019 slack=0.0 iterations=1 deadline=True seconds=0 status=StopIteration()
+TRAJ smoke it=1 seconds=0 best_J=2.174351422118
+TRAJ smoke it=2 seconds=0 best_J=2.148715513888
+TRAJ smoke it=3 seconds=0 best_J=2.146415667230
+TRAJ smoke it=4 seconds=0 best_J=2.145861295187
+TRAJ smoke it=5 seconds=0 best_J=2.145538403647
+TRAJ smoke it=6 seconds=0 best_J=2.145432596916
+TRAJ smoke it=7 seconds=0 best_J=2.145331172067
+TRAJ smoke it=8 seconds=0 best_J=2.145294625442
+TRAJ smoke it=9 seconds=0 best_J=2.145256391179
+TRAJ smoke it=10 seconds=0 best_J=2.145249307325
+TRAJ smoke it=11 seconds=0 best_J=2.145233472665
+TRAJ smoke it=12 seconds=0 best_J=2.145208754064
+TRAJ smoke it=13 seconds=0 best_J=2.145208331559
+TRAJ smoke it=14 seconds=0 best_J=2.145206316618
+TRAJ smoke it=15 seconds=0 best_J=2.145203669146
+TRAJ smoke it=16 seconds=0 best_J=2.145198391816
+TRAJ smoke it=17 seconds=0 best_J=2.145193022791
+TRAJ smoke it=18 seconds=0 best_J=2.145190398763
+TRAJ smoke it=19 seconds=0 best_J=2.145189970930
+TRAJ smoke it=20 seconds=0 best_J=2.145189962835
+TRAJ smoke it=21 seconds=0 best_J=2.145189959219
+TRAJ smoke it=22 seconds=0 best_J=2.145189935544
+TRAJ smoke it=23 seconds=0 best_J=2.145189846316
+TRAJ smoke it=24 seconds=0 best_J=2.145189695555
+TRAJ smoke it=25 seconds=0 best_J=2.145189306291
+TRAJ smoke it=26 seconds=0 best_J=2.145188670853
+TRAJ smoke it=27 seconds=0 best_J=2.145187965498
+TRAJ smoke it=28 seconds=0 best_J=2.145187640766
+TRAJ smoke it=29 seconds=0 best_J=2.145187587307
+TRAJ smoke it=30 seconds=0 best_J=2.145187586918
+TRAJ smoke it=31 seconds=0 best_J=2.145187586918
+RUN smoke J_start=2.174351422 J=2.145187586918 slack=-2.0394466101703368e-31 iterations=31 deadline=False seconds=0 status=0
+
+===== run-03-python: python arm22c.py --stage m64 --out /out/results-arm22d --budget-minutes 720
+VERSIONS python=3.12.15 numpy=2.1.3 scipy=1.14.1
+CHECK G1 J=2.140241751807296 expected=2.140241751807296 slack=-6.54e-13 mesh_err=0.0e+00
+CHECK G2 embed J64=2.140241751807296 J32=2.140241751807296 slack=-6.54e-13
+CHECK G4 gradient M64 worst_abs_error=3.618e-10
+TRAJ M64 it=25 seconds=8579 best_J=2.140142933121
+TRAJ M64 it=50 seconds=27212 best_J=2.140110504881
+TRAJ M64 it=75 seconds=29050 best_J=2.140101917880
+TRAJ M64 it=100 seconds=31383 best_J=2.140092797717

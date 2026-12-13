@@ -1,0 +1,15 @@
+{
+ "name": "newton-recert7f-v1",
+ "kind": "compete",
+ "workdir": "job7g",
+ "image": "python:3.12",
+ "setup": ["pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu", "pip install --no-cache-dir numpy==2.5.5 scipy==1.18.1 mpmath==1.3.0"],
+ "run": ["python -m unittest -v test_arm7g", "python recert7f.py --out /out"],
+ "network": true,
+ "data_urls": [],
+ "data_key": "newton-recert7f",
+ "host": "blade",
+ "cpu": 1,
+ "memory_gb": 1,
+ "timeout_minutes": 120
+}

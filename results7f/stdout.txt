@@ -1,0 +1,87 @@
+===== setup-01-pip: pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torch
+  Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (35 kB)
+Collecting filelock (from torch)
+  Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.13.0 (from torch)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting setuptools>=77.0.3 (from torch)
+  Downloading https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch)
+  Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch)
+  Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (209.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 209.5/209.5 MB 5.2 MB/s eta 0:00:00
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 6.2 MB/s eta 0:00:00
+Downloading https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 6.6 MB/s eta 0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 6.0 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 6.4 MB/s eta 0:00:00
+Installing collected packages: mpmath, typing-extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 setuptools-78.1.0 sympy-1.14.0 torch-2.15.0+cpu typing-extensions-4.16.0
+
+===== setup-02-pip: pip install --no-cache-dir numpy scipy mpmath
+Collecting numpy
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting scipy
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Requirement already satisfied: mpmath in /usr/local/lib/python3.12/site-packages (1.3.0)
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 5.7 MB/s eta 0:00:00
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 4.6 MB/s eta 0:00:00
+Installing collected packages: numpy, scipy
+Successfully installed numpy-2.5.5 scipy-1.18.1
+
+===== run-01-python: python -m unittest -v test_arm7f
+
+===== run-02-python: python arm7f.py --out /out --budget-minutes 270
+FETCH code tarball commit=710b81e24d05925d3955ba67a1802b6a70c10f94 bytes=297925 sha256=c790f6923a724bc28c9564d480103d8a1400ace09f611b83e2c80247fec17a8f
+FETCH state results7c/runs/push-s0.json@bba0cd0fad8be559dc7fc7c297cf2b1c46706a30 bytes=18115 sha256=291be68bcf90994037d27265a93dcc273846846aa560c6dcad213e500cdd3724
+CHECK G0 pass=True n_params=96 problems=[]
+GATE G1 module=test_push exit=0 Ran 8 tests in 0.001s seconds=0.3
+GATE G1 module=test_push_resume exit=0 Ran 10 tests in 20.419s seconds=22.2
+GATE G1 module=test_certify exit=0 Ran 20 tests in 1.681s seconds=2.6
+GATE G1 pass=True
+RUN versions {"numpy": "2.5.5", "scipy": "1.18.1", "torch": "2.15.0+cpu", "mpmath": "1.3.0"}
+MEASURE push7f-a status=error start=2.1397761001653413 best=2.1397661649824586 gain=9.935182882614413e-06 n_params=83 levels=4 used_s=8083.928503274918
+MEASURE push7f-a level=0 eps=1e-06 value=2.139776027587387 n_params=116 used_s=1296.6
+MEASURE push7f-a level=1 eps=1e-06 value=2.139769106869596 n_params=79 used_s=3898.6
+MEASURE push7f-a level=2 eps=3e-07 value=2.1397670928005788 n_params=82 used_s=5909.1
+MEASURE push7f-a level=3 eps=3e-07 value=2.1397661649824586 n_params=83 used_s=8083.9
+RUN push7f-a exact=missing evaluation verify_minus_exact=None verdict=fail CERT hi=None verdict=fail
+MEASURE push7f-b status=ok start=2.1397761001653413 best=2.1397660509558563 gain=1.004920948499688e-05 n_params=83 levels=7 used_s=8957.067335605621
+MEASURE push7f-b level=0 eps=3e-05 value=2.1397742578186527 n_params=77 used_s=1127.1
+MEASURE push7f-b level=1 eps=1e-05 value=2.139773577993785 n_params=88 used_s=1232.7
+MEASURE push7f-b level=2 eps=1e-05 value=2.1397707321867276 n_params=81 used_s=2772.7
+MEASURE push7f-b level=3 eps=3e-06 value=2.1397680636732614 n_params=80 used_s=4403.3
+MEASURE push7f-b level=4 eps=3e-06 value=2.1397669466743032 n_params=82 used_s=6765.8
+MEASURE push7f-b level=5 eps=1e-06 value=2.1397667457802507 n_params=85 used_s=7410.0
+MEASURE push7f-b level=6 eps=None value=2.1397660509558563 n_params=83 used_s=8957.1
+RUN push7f-b exact=2.1397660509558565051428506713638237097700409000218855087447831495933636458290851 verify_minus_exact=-3.552713678800501e-15 verdict=pass CERT hi=2.139766050955856505142850671363823709770100705 verdict=pass
+GATE G2 reproduction pass=True diffs=[0.0, 0.0]
+PRED P7f-1 some run's optimiser value is below the record -> HELD
+PRED P7f-2 best gain is at most 1e-5 -> FAILED
+PRED P7f-3 best gain is below 1e-6 (so Q2 fails) -> FAILED
+PRED P7f-4 run a (finer offsets) ends lower than run b -> FAILED
+PRED P7f-5 best value in [2.1397745, 2.1397761] -> FAILED
+OUTCOME record best=2.1397660509558563 gain=1.004920948499688e-05 Q1=pass Q2=pass certified_runs=['push7f-b']
+SUMMARY {"outcome": "record", "best_value": 2.1397660509558563, "best_gain": 1.004920948499688e-05, "Q0": "pass", "Q1": "pass", "Q2": "pass", "G0": true, "G1": true, "G2": true, "wall_s": 9408.6}
