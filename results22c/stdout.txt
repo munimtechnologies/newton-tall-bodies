@@ -1,0 +1,111 @@
+===== setup-01-pip: pip install --no-cache-dir numpy==2.1.3 scipy==1.14.1
+Collecting numpy==2.1.3
+  Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting scipy==1.14.1
+  Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.0/16.0 MB 25.0 MB/s eta 0:00:00
+Downloading scipy-1.14.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (40.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.8/40.8 MB 34.8 MB/s eta 0:00:00
+Installing collected packages: numpy, scipy
+Successfully installed numpy-2.1.3 scipy-1.14.1
+
+===== run-01-python: python fetch22c.py
+FETCH url=https://raw.githubusercontent.com/munimtechnologies/newton-tall-bodies/v0.9.19/zonoid20.py bytes=31506 sha256=6538a3df8a97107f54c55f4b69d708fc982952ece364b7b681dc84bd9144c22b
+FETCH zonoid20.py sha256 matches
+FETCH url=https://raw.githubusercontent.com/munimtechnologies/newton-tall-bodies/v0.9.21/job22a/arm22a.py bytes=15029 sha256=b6994e93c6138f4892b872c1e05fbbe4c843f7e7db9ddb01f8011e3a1484f7ad
+FETCH arm22a.py sha256 matches
+FETCH url=https://raw.githubusercontent.com/munimtechnologies/newton-tall-bodies/main/results22a/arm22_m32_results.json bytes=35365 sha256=5a257fce08c415b9c73f546b28576cfc8ddd09096bc317c471da040d2568c3a7 attempt=1
+FETCH arm22a M32 body J=2.1402417518072956 M=32 N=40
+FETCH ok
+
+===== run-02-python: python -m unittest -v test_arm22c
+TRAJ deadline it=1 seconds=0 best_J=2.153023232019
+RUN deadline J_start=2.153023232 J=2.153023232019 slack=0.0 iterations=1 deadline=True seconds=0 status=StopIteration()
+TRAJ smoke it=1 seconds=0 best_J=2.174351422118
+TRAJ smoke it=2 seconds=0 best_J=2.148715513888
+TRAJ smoke it=3 seconds=0 best_J=2.146415667230
+TRAJ smoke it=4 seconds=0 best_J=2.145861295187
+TRAJ smoke it=5 seconds=0 best_J=2.145538403647
+TRAJ smoke it=6 seconds=0 best_J=2.145432596916
+TRAJ smoke it=7 seconds=0 best_J=2.145331172067
+TRAJ smoke it=8 seconds=0 best_J=2.145294625442
+TRAJ smoke it=9 seconds=0 best_J=2.145256391179
+TRAJ smoke it=10 seconds=0 best_J=2.145249307325
+TRAJ smoke it=11 seconds=0 best_J=2.145233472665
+TRAJ smoke it=12 seconds=0 best_J=2.145208754064
+TRAJ smoke it=13 seconds=0 best_J=2.145208331559
+TRAJ smoke it=14 seconds=0 best_J=2.145206316618
+TRAJ smoke it=15 seconds=0 best_J=2.145203669146
+TRAJ smoke it=16 seconds=0 best_J=2.145198391816
+TRAJ smoke it=17 seconds=0 best_J=2.145193022791
+TRAJ smoke it=18 seconds=0 best_J=2.145190398763
+TRAJ smoke it=19 seconds=0 best_J=2.145189970930
+TRAJ smoke it=20 seconds=0 best_J=2.145189962835
+TRAJ smoke it=21 seconds=0 best_J=2.145189959219
+TRAJ smoke it=22 seconds=0 best_J=2.145189935544
+TRAJ smoke it=23 seconds=0 best_J=2.145189846316
+TRAJ smoke it=24 seconds=0 best_J=2.145189695555
+TRAJ smoke it=25 seconds=0 best_J=2.145189306291
+TRAJ smoke it=26 seconds=0 best_J=2.145188670853
+TRAJ smoke it=27 seconds=0 best_J=2.145187965498
+TRAJ smoke it=28 seconds=0 best_J=2.145187640766
+TRAJ smoke it=29 seconds=0 best_J=2.145187587307
+TRAJ smoke it=30 seconds=0 best_J=2.145187586918
+TRAJ smoke it=31 seconds=0 best_J=2.145187586918
+RUN smoke J_start=2.174351422 J=2.145187586918 slack=-2.0394466101703368e-31 iterations=31 deadline=False seconds=0 status=0
+
+===== run-03-python: python arm22c.py --stage m32c --out /out/results-arm22c --budget-minutes 420
+VERSIONS python=3.12.15 numpy=2.1.3 scipy=1.14.1
+CHECK G1 J=2.140241751807296 expected=2.140241751807296 slack=-6.54e-13 mesh_err=0.0e+00
+TRAJ M32_continue it=25 seconds=274 best_J=2.140241663067
+TRAJ M32_continue it=50 seconds=555 best_J=2.140241500058
+TRAJ M32_continue it=75 seconds=877 best_J=2.140241196572
+TRAJ M32_continue it=100 seconds=1168 best_J=2.140241006867
+TRAJ M32_continue it=125 seconds=1456 best_J=2.140240764970
+TRAJ M32_continue it=150 seconds=1761 best_J=2.140240628407
+TRAJ M32_continue it=175 seconds=2063 best_J=2.140240348077
+TRAJ M32_continue it=200 seconds=2352 best_J=2.140239593126
+TRAJ M32_continue it=225 seconds=2684 best_J=2.140235135326
+TRAJ M32_continue it=250 seconds=2999 best_J=2.140232146834
+TRAJ M32_continue it=275 seconds=3321 best_J=2.140231494603
+TRAJ M32_continue it=300 seconds=3641 best_J=2.140230741093
+TRAJ M32_continue it=325 seconds=3974 best_J=2.140230186695
+TRAJ M32_continue it=350 seconds=4316 best_J=2.140230110998
+TRAJ M32_continue it=375 seconds=4634 best_J=2.140230055043
+TRAJ M32_continue it=400 seconds=4967 best_J=2.140229972150
+TRAJ M32_continue it=425 seconds=5320 best_J=2.140229874006
+TRAJ M32_continue it=450 seconds=5646 best_J=2.140229792206
+TRAJ M32_continue it=475 seconds=5976 best_J=2.140229740800
+TRAJ M32_continue it=500 seconds=8783 best_J=2.140229608385
+TRAJ M32_continue it=525 seconds=9197 best_J=2.140229466687
+TRAJ M32_continue it=550 seconds=9578 best_J=2.140229399515
+TRAJ M32_continue it=575 seconds=9986 best_J=2.140229285577
+TRAJ M32_continue it=600 seconds=10403 best_J=2.140228947278
+TRAJ M32_continue it=625 seconds=10803 best_J=2.140228798176
+TRAJ M32_continue it=650 seconds=11203 best_J=2.140228707982
+TRAJ M32_continue it=675 seconds=11654 best_J=2.140228565530
+TRAJ M32_continue it=700 seconds=12082 best_J=2.140228537679
+TRAJ M32_continue it=725 seconds=12509 best_J=2.140228490186
+TRAJ M32_continue it=750 seconds=12977 best_J=2.140228342277
+TRAJ M32_continue it=775 seconds=13448 best_J=2.140227845580
+TRAJ M32_continue it=800 seconds=13888 best_J=2.140227544241
+TRAJ M32_continue it=825 seconds=14283 best_J=2.140227108986
+TRAJ M32_continue it=850 seconds=14670 best_J=2.140227059215
+TRAJ M32_continue it=875 seconds=15088 best_J=2.140227047761
+TRAJ M32_continue it=900 seconds=15465 best_J=2.140227038562
+TRAJ M32_continue it=925 seconds=15886 best_J=2.140227009175
+TRAJ M32_continue it=950 seconds=16301 best_J=2.140226931155
+RUN M32_continue J_start=2.140241752 J=2.140226909025 slack=-1.044676578360477e-14 iterations=964 deadline=False seconds=16537 status=0
+STAGE M32_continue J=2.140226909025 below_record=-4.235e-04 below_M16=6.372e-04 l=0.518389 T1=1.523259 T2=0.616968 accel(0,45,90)=8.519,3.379,1.014 disk_gone_at=0.4375 slack=-1.04e-14 split_err=4.4e-16 below_7e=-4.508e-04 below_M32=1.484e-05 repaired_J=2.140226909024852 repaired_slack=-1.044676578360477e-14 blend=0.0 quad=0.0e+00
+GATE G0_pins PASS
+GATE G1_reproduce PASS
+GATE G3_reported PASS
+GATE all_pass True
+MEASURE M32_continue J=2.140226909025 below_record=-4.235e-04 below_M16=6.372e-04 l=0.518389 T1=1.523259 T2=0.616968 accel(0,45,90)=8.519,3.379,1.014 disk_gone_at=0.4375 slack=-1.04e-14 split_err=4.4e-16 below_7e=-4.508e-04 below_M32=1.484e-05
+PRED F1_gates HELD
+PRED F2_M32_continue_gain_5e-5 FAILED
+PRED F4_below_7e_this_job FAILED
+PRED F5_below_arm8_this_job FAILED
+OUTCOME stall
+SUMMARY {"best_label": "M32_continue", "best_J": 2.140226909024852, "below_7e_by": -0.0004508088595107651, "below_arm8_by": -0.0004234566718759325, "below_M32_by": 1.4842782443569291e-05, "iterations": 964, "hit_deadline": false, "kkt_residual": 4.911925568989502e-08, "outcome_this_job": "stall"} seconds=16706

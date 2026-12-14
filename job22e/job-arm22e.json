@@ -1,0 +1,14 @@
+{
+ "name": "newton-arm22e-v1",
+ "kind": "compete",
+ "workdir": "job22e",
+ "image": "python:3.12",
+ "setup": ["pip install --no-cache-dir numpy==2.1.3 scipy==1.14.1"],
+ "run": ["python fetch22e.py", "python -m unittest -v test_arm22e", "python arm22e.py --results arm22_m32c_results.json --out /out/results-arm22e --ckpt-dir /data/arm22e --budget-minutes 660 --reserve-minutes 50"],
+ "network": true,
+ "data_urls": [],
+ "data_key": "newton-arm22e",
+ "cpu": 2,
+ "memory_gb": 2,
+ "timeout_minutes": 720
+}

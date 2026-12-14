@@ -1,0 +1,60 @@
+{
+ "study": "arm 7f certificate repeated on a second machine (PREREG-ARM7G.md, section R)",
+ "code_commit": "710b81e24d05925d3955ba67a1802b6a70c10f94",
+ "state_ref": "main",
+ "state_path": "results7f/runs/push7f-b.json",
+ "python": "3.12.15",
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cpu",
+  "mpmath": "1.3.0"
+ },
+ "R0": {
+  "pass": true,
+  "problems": []
+ },
+ "certify": {
+  "lo": "2.139766050955856505142850671363823709769981095",
+  "hi": "2.139766050955856505142850671363823709770100705",
+  "width": 1.1960998175713487e-40,
+  "n_points": 198,
+  "D_log2": 106,
+  "max_height_le_1": true,
+  "n_t3_faces": 95,
+  "n_hull_faces": 379,
+  "n_t2": 298,
+  "n_arcs": 299,
+  "t3_float": 0.9178264172817944,
+  "t2_float": 0.6794878387316142,
+  "cones_float": 0.5424517949424479,
+  "faces": {
+   "proposed_planes": 379,
+   "refuted_planes": 0,
+   "hull_area2": 31286847334374834670676818879549545227689531245642706326776709120,
+   "faces_area2": 31286847334374834670676818879549545227689531245642706326776709120,
+   "complete": true
+  },
+  "envelope": {
+   "exact_skips": 0,
+   "subarc_checks": 58903
+  },
+  "area_lo": "3.141592653589793238462643383279502884197168912",
+  "area_hi": "3.141592653589793238462643383279502884197169887",
+  "mpmath_version": "1.3.0",
+  "seconds": 12.4
+ },
+ "exact": {
+  "value_str": "2.1397660509558565051428506713638237097700409000218855087447831495933636458290851",
+  "value_float": 2.1397660509558567,
+  "precision_diff_float": 1.0178202991939688e-57,
+  "same_structure": true,
+  "max_support_violation": "1.4835e-16",
+  "max_height": 1.0,
+  "max_radius": 0.9891847006193111,
+  "seconds": 13.8
+ },
+ "R1": true,
+ "R2": true,
+ "outcome": "repeated"
+}
