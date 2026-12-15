@@ -1,0 +1,502 @@
+{
+ "study": "newton-tall-bodies arm 7g, pre-registered in PREREG-ARM7G.md",
+ "code_commit": "710b81e24d05925d3955ba67a1802b6a70c10f94",
+ "state_ref": "main",
+ "state_path": "results7f/runs/push7f-b.json",
+ "record_value": 2.1397660509558563,
+ "record_hi": "2.139766050955856505142850671363823709770100705",
+ "levels": {
+  "push7g-a": [
+   [
+    3e-05,
+    300,
+    3000
+   ],
+   [
+    1e-05,
+    300,
+    3000
+   ],
+   [
+    1e-05,
+    400,
+    4000
+   ],
+   [
+    3e-06,
+    400,
+    4000
+   ],
+   [
+    3e-06,
+    500,
+    5000
+   ],
+   [
+    1e-06,
+    500,
+    5000
+   ],
+   [
+    null,
+    0,
+    6000
+   ]
+  ],
+  "push7g-b": [
+   [
+    3e-05,
+    300,
+    3000
+   ],
+   [
+    1e-05,
+    300,
+    3000
+   ],
+   [
+    1e-05,
+    400,
+    4000
+   ],
+   [
+    3e-06,
+    400,
+    4000
+   ],
+   [
+    3e-06,
+    500,
+    5000
+   ],
+   [
+    1e-06,
+    500,
+    5000
+   ],
+   [
+    null,
+    0,
+    6000
+   ]
+  ],
+  "push7g-c": [
+   [
+    0.0001,
+    300,
+    3000
+   ],
+   [
+    3e-05,
+    300,
+    3000
+   ],
+   [
+    1e-05,
+    300,
+    3000
+   ],
+   [
+    1e-05,
+    400,
+    4000
+   ],
+   [
+    3e-06,
+    400,
+    4000
+   ],
+   [
+    3e-06,
+    500,
+    5000
+   ],
+   [
+    1e-06,
+    500,
+    5000
+   ],
+   [
+    null,
+    0,
+    6000
+   ]
+  ]
+ },
+ "specs": [
+  [
+   "push7g-a",
+   "record-7f",
+   72,
+   300.0
+  ],
+  [
+   "push7g-b",
+   "record-7f",
+   73,
+   300.0
+  ],
+  [
+   "push7g-c",
+   "record-7f",
+   74,
+   300.0
+  ]
+ ],
+ "python": "3.12.15",
+ "started": "2026-12-14T15:28:54Z",
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cpu",
+  "mpmath": "1.3.0"
+ },
+ "G3_pins": {
+  "pass": true,
+  "differs": [],
+  "wanted": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "torch": "2.15.0+cpu",
+   "mpmath": "1.3.0"
+  }
+ },
+ "G0": {
+  "pass": true,
+  "problems": [],
+  "n_params": 83
+ },
+ "G1_tests": {
+  "modules": {
+   "test_push": {
+    "exit": 0,
+    "seconds": 0.3,
+    "ran": "Ran 8 tests in 0.001s",
+    "skipped": false
+   },
+   "test_push_resume": {
+    "exit": 0,
+    "seconds": 3.3,
+    "ran": "Ran 10 tests in 2.785s",
+    "skipped": false
+   },
+   "test_certify": {
+    "exit": 0,
+    "seconds": 1.9,
+    "ran": "Ran 20 tests in 1.001s",
+    "skipped": false
+   }
+  },
+  "ok_no_skips": true,
+  "note": "test_exact_hull not re-run: it passed 11/11 at this same commit in arm 7e (GRADE-ARM7E.md)"
+ },
+ "wall_s": 9392.5,
+ "grading": {
+  "Q0_tests": "pass",
+  "runs": {
+   "push7g-a": {
+    "exact_value": 2.139765849434287,
+    "exact_value_str": "2.1397658494342872243140028339685592146150512776481018619696076922813407793554937",
+    "verify_poly_value": 2.1397658494342813,
+    "verify_poly_minus_exact": -5.773159728050814e-15,
+    "newton_hull_fine_minus_exact": 0.0,
+    "gain_over_best_so_far": 2.015215692097172e-07,
+    "gain_over_lz": 0.00045919768571289765,
+    "checks": {
+     "below_best_so_far_by_1e-6": false,
+     "verify_poly_agrees_1e-7": true,
+     "precision_60_vs_90": true,
+     "support": true,
+     "admissible": true
+    },
+    "verdict": "fail"
+   },
+   "push7g-b": {
+    "verdict": "fail",
+    "reason": "missing evaluation",
+    "exact_error": null,
+    "verification_error": null
+   },
+   "push7g-c": {
+    "exact_value": 2.139763595825733,
+    "exact_value_str": "2.1397635958257328614875213438611122014746320182002883009719802589720497113594725",
+    "verify_poly_value": 2.1397635958257304,
+    "verify_poly_minus_exact": -2.6645352591003757e-15,
+    "newton_hull_fine_minus_exact": 0.0,
+    "gain_over_best_so_far": 2.4551301232023093e-06,
+    "gain_over_lz": 0.00046145129426689024,
+    "checks": {
+     "below_best_so_far_by_1e-6": true,
+     "verify_poly_agrees_1e-7": true,
+     "precision_60_vs_90": true,
+     "support": true,
+     "admissible": true
+    },
+    "verdict": "pass"
+   }
+  },
+  "Q1_record": "pass",
+  "record_run": "push7g-c",
+  "best_exact_value": 2.139763595825733,
+  "P7_prediction_2.13976_to_2.13979": "correct",
+  "certified": {
+   "push7g-a": {
+    "verdict": "fail",
+    "lo": "2.139765849434287224314002833968559214605912614",
+    "hi": "2.139765849434287224314002833968559214624189942",
+    "width": 1.82773271747803e-38,
+    "record_hi_minus_hi": 2.0152156928082884e-07,
+    "checks": {
+     "hi_below_record_by_margin": false,
+     "max_height_le_1": true
+    }
+   },
+   "push7g-b": {
+    "verdict": "fail",
+    "reason": "no certificate",
+    "error": null
+   },
+   "push7g-c": {
+    "verdict": "pass",
+    "lo": "2.139763595825732861487521343861112201474537361",
+    "hi": "2.139763595825732861487521343861112201474726674",
+    "width": 1.893118584936193e-40,
+    "record_hi_minus_hi": 2.4551301236436554e-06,
+    "checks": {
+     "hi_below_record_by_margin": true,
+     "max_height_le_1": true
+    }
+   }
+  },
+  "Q2_certified_record": "pass",
+  "certified_record_runs": [
+   "push7g-c"
+  ],
+  "sessions": {
+   "push7g-a": 1,
+   "push7g-b": 1,
+   "push7g-c": 1
+  }
+ },
+ "runs": {
+  "push7g-a": {
+   "status": "ok",
+   "error": null,
+   "start_value": 2.1397660509558563,
+   "repro_diff": 0.0,
+   "best_value": 2.139765849434287,
+   "gain": 2.015215692097172e-07,
+   "n_params": 107,
+   "used_s": 5003.164801836014,
+   "levels_done": 7,
+   "history": [
+    [
+     0,
+     3e-05,
+     2.1397658638919115,
+     90,
+     1218.9
+    ],
+    [
+     1,
+     1e-05,
+     2.1397658526662715,
+     105,
+     1912.2
+    ],
+    [
+     2,
+     1e-05,
+     2.1397658527834937,
+     109,
+     2350.1
+    ],
+    [
+     3,
+     3e-06,
+     2.13976585344159,
+     136,
+     3052.9
+    ],
+    [
+     4,
+     3e-06,
+     2.139765852358046,
+     132,
+     3745.0
+    ],
+    [
+     5,
+     1e-06,
+     2.1397658525360894,
+     161,
+     4353.6
+    ],
+    [
+     6,
+     null,
+     2.139765849434287,
+     107,
+     5003.2
+    ]
+   ],
+   "eval_s": [
+    {
+     "verify": 799.5,
+     "exact": 94.5,
+     "certify": 70.7
+    }
+   ],
+   "certify": {
+    "lo": "2.139765849434287224314002833968559214605912614",
+    "hi": "2.139765849434287224314002833968559214624189942",
+    "width": 1.82773271747803e-38,
+    "error": null
+   }
+  },
+  "push7g-b": {
+   "status": "error",
+   "error": "StructureError: 4 interior facets cross the rim",
+   "start_value": 2.1397660509558563,
+   "repro_diff": 0.0,
+   "best_value": 2.1397636210079396,
+   "gain": 2.429947916660069e-06,
+   "n_params": 86,
+   "used_s": 6813.367072582245,
+   "levels_done": 4,
+   "history": [
+    [
+     0,
+     3e-05,
+     2.139765860546524,
+     86,
+     1261.4
+    ],
+    [
+     1,
+     1e-05,
+     2.1397654428428012,
+     84,
+     2941.2
+    ],
+    [
+     2,
+     1e-05,
+     2.1397643691168478,
+     85,
+     4990.7
+    ],
+    [
+     3,
+     3e-06,
+     2.1397636210079396,
+     86,
+     6813.4
+    ]
+   ],
+   "eval_s": [
+    null
+   ],
+   "certify": {
+    "lo": null,
+    "hi": null,
+    "width": null,
+    "error": null
+   }
+  },
+  "push7g-c": {
+   "status": "ok",
+   "error": null,
+   "start_value": 2.1397660509558563,
+   "repro_diff": 0.0,
+   "best_value": 2.139763595825733,
+   "gain": 2.4551301232023093e-06,
+   "n_params": 88,
+   "used_s": 9019.40449476242,
+   "levels_done": 8,
+   "history": [
+    [
+     0,
+     0.0001,
+     2.1397654557365318,
+     84,
+     1827.4
+    ],
+    [
+     1,
+     3e-05,
+     2.139765330071332,
+     90,
+     4169.4
+    ],
+    [
+     2,
+     1e-05,
+     2.1397653224013413,
+     98,
+     4512.7
+    ],
+    [
+     3,
+     1e-05,
+     2.1397653214805716,
+     108,
+     6009.5
+    ],
+    [
+     4,
+     3e-06,
+     2.1397653217711228,
+     132,
+     6604.2
+    ],
+    [
+     5,
+     3e-06,
+     2.1397653227777536,
+     158,
+     6937.9
+    ],
+    [
+     6,
+     1e-06,
+     2.139765319779853,
+     145,
+     7517.1
+    ],
+    [
+     7,
+     null,
+     2.139763595825733,
+     88,
+     9019.4
+    ]
+   ],
+   "eval_s": [
+    {
+     "verify": 316.5,
+     "exact": 29.0,
+     "certify": 22.5
+    }
+   ],
+   "certify": {
+    "lo": "2.139763595825732861487521343861112201474537361",
+    "hi": "2.139763595825732861487521343861112201474726674",
+    "width": 1.893118584936193e-40,
+    "error": null
+   }
+  }
+ },
+ "G2_reproduction": true,
+ "predictions": {
+  "P7g-1 some run's optimiser value is below the record": true,
+  "P7g-2 Q2 passes (a certified gain of at least 1e-6)": true,
+  "P7g-3 best gain is at most 1e-5": true,
+  "P7g-4 at least one of the three runs ends with an error": true,
+  "P7g-5 best value in [2.1397600, 2.1397660]": true
+ },
+ "outcome": "record",
+ "best_value": 2.139763595825733,
+ "best_gain": 2.4551301232023093e-06,
+ "ended": "2026-12-14T18:05:35Z"
+}

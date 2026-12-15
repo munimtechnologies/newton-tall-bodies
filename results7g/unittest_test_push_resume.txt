@@ -1,0 +1,15 @@
+test_certificate_margin (test_push_resume.Grading.test_certificate_margin) ... ok
+test_constants (test_push_resume.Grading.test_constants) ... ok
+test_q2_needs_tests_checks_and_certificate (test_push_resume.Grading.test_q2_needs_tests_checks_and_certificate) ... ok
+test_budget_is_summed_over_sessions (test_push_resume.Resume.test_budget_is_summed_over_sessions) ... ok
+test_crash_during_evaluation_runs_only_the_missing_ones (test_push_resume.Resume.test_crash_during_evaluation_runs_only_the_missing_ones) ... ok
+test_evaluation_error_is_recorded_not_retried (test_push_resume.Resume.test_evaluation_error_is_recorded_not_retried) ... ok
+test_finished_run_is_not_redone (test_push_resume.Resume.test_finished_run_is_not_redone) ... ok
+test_resumed_run_equals_uninterrupted (test_push_resume.Resume.test_resumed_run_equals_uninterrupted) ... ok
+test_rng_state_survives_json (test_push_resume.Resume.test_rng_state_survives_json) ... ok
+test_unreadable_state_is_never_overwritten (test_push_resume.Resume.test_unreadable_state_is_never_overwritten) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.785s
+
+OK

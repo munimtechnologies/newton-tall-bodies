@@ -12,18 +12,19 @@ grade files, not hidden.
 
 ## Results so far
 
-### Infinite height: 1.459 <= min J_inf <= 2.13976606
+### Infinite height: 1.459 <= min J_inf <= 2.13976360
 
-**Current certified record (arm 7f, graded in GRADE-ARM7F.md):** J_inf <= 2.13976606. The body push7f-b (state in `results7f/runs/push7f-b.json`, the hull of the unit disk and 198 points counting its D_2 images) has J_inf in the certified interval [2.139766050955856505142850671363823709769981095, 2.139766050955856505142850671363823709770100705], 1.0e-5 below the arm 7e record, 3.7e-5 below the arm 8 record and 4.59e-4 below the best published body (Lokutsievskiy-Zelikin, 2.140225047120). Values and the interval: `results7f/certified_7f.json`. It was found by restarting the unchanged arm 7c optimiser from the arm 7e body with a new random stream. Both the arm 7e and the arm 7f certificates were repeated string-identically on a second machine (`results-recert7e/`, `results-recert7f/`, GRADE-RECERT7F.md). The next restart (arm 7g, PREREG-ARM7G.md) is running.
+**Current certified record (arm 7g, graded in GRADE-ARM7G.md):** J_inf <= 2.13976360. The body push7g-c (state in `results7g/runs/push7g-c.json`, the hull of the unit disk and 218 points counting its D_2 images) has J_inf in the certified interval [2.139763595825732861487521343861112201474537361, 2.139763595825732861487521343861112201474726674], 2.46e-6 below the arm 7f record, 1.25e-5 below arm 7e, 3.99e-5 below arm 8 and 4.61e-4 below the best published body (Lokutsievskiy-Zelikin, 2.140225047120). Values and the interval: `results7g/certified_7g.json`. It was found by restarting the unchanged arm 7c optimiser from the arm 7f body with a new random stream; 70 % of the gain came from the final polish level. The arm 7e and arm 7f certificates were repeated string-identically on a second machine (`results-recert7e/`, `results-recert7f/`, GRADE-RECERT7F.md); the same check for arm 7g, and a 2 x 2 restart (refinement plan x polish length, arm 7h, PREREG-ARM7H.md, `job7h/`), are queued. The certified gains of successive restarts have shrunk: 2.7e-5, 1.0e-5, 2.5e-6.
 
-The zonoid-schedule family (level sets: a shrinking disk plus segments in M directions) has **converged at M = 32 to 2.140226909** (GRADE-ARM22C.md; SLSQP stopped by itself after about 1,940 iterations in arms 22a and 22c, KKT residual 4.9e-8), only 1.86e-6 above the published LZ body and not below it. At M = 16 a finer height mesh gains only 1.9e-6 (GRADE-ARM22B.md). The first M = 64 job was lost before it saved a body (GRADE-ARM22D.md); arm 22e (PREREG-ARM22E.md, `job22e/`) reruns M = 64 from the converged M = 32 body with a working-set optimiser and resumable checkpoints.
+The zonoid-schedule family (level sets: a shrinking disk plus segments in M directions) has **converged at M = 32 to 2.140226909** (GRADE-ARM22C.md; SLSQP stopped by itself after about 1,940 iterations in arms 22a and 22c, KKT residual 4.9e-8), only 1.86e-6 above the published LZ body and not below it. At M = 16 a finer height mesh gains only 1.9e-6 (GRADE-ARM22B.md). The first M = 64 job was lost before it saved a body (GRADE-ARM22D.md); arm 22e (PREREG-ARM22E.md, `job22e/`) reruns M = 64 from the converged M = 32 body with a working-set optimiser and resumable checkpoints, and is running.
 
 J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u <= 1.
 
 - **Upper bound (record body).** Record history: Lokutsievskiy-Zelikin 2.140225047120 (published); arm 8
   2.13980345235297630 (hull of the disk and 150 points, GRADE-RUN8.md); arm 7e 2.13977610016534114
-  (GRADE-ARM7E.md); arm 7f 2.13976605095585651 (GRADE-ARM7F.md). Each is certified with exact integer arithmetic
-  for the faces and interval arithmetic for the rim. Article: https://www.munimtech.com/research/newton-bodies-below-lz
+  (GRADE-ARM7E.md); arm 7f 2.13976605095585651 (GRADE-ARM7F.md); arm 7g 2.13976359582573287 (GRADE-ARM7G.md).
+  Each is certified with exact integer arithmetic for the faces and interval arithmetic for the rim.
+  Article: https://www.munimtech.com/research/newton-bodies-below-lz
 - **Lower bound.** No admissible body has J_inf below **1.459** assuming Bogosel's maximal-perimeter theorem
   (arXiv:2402.05648, Theorem 6), or below **1.440** with no outside theorem. Level-line Hoelder bound plus a
   Brunn-Minkowski coupling of neighbouring level sets (COUPLED-BOUND.md), evaluated by a dynamic programme with a
@@ -73,8 +74,8 @@ J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u
 - Earlier arms: arm 1 (from a screwdriver body, 23 free points: 2.139937510758229), arm 5 (a sharp threshold: the
   straddle helps only when the ridge half-length a < 1/sqrt(3), with the gain scaling like (1 - 3a^2)^4), arms 3-4
   (certified small edits of the LZ body), arm 6 (exact rim evaluation; its first test gate failed on a sign error,
-  see its grade file; the record was then certified independently in arm 8). Arms 7c/7e/7f: the record pushes
-  above (GRADE-RUN7D.md, AMENDMENT-13.md, GRADE-ARM7E.md, GRADE-ARM7F.md).
+  see its grade file; the record was then certified independently in arm 8). Arms 7c/7e/7f/7g: the record pushes
+  above (GRADE-RUN7D.md, AMENDMENT-13.md, GRADE-ARM7E.md, GRADE-ARM7F.md, GRADE-ARM7G.md).
 
 ### Finite height: the first nontrivial floors for the classical problem
 
@@ -108,9 +109,10 @@ been submitted or refereed.
 
 - Upper bounds: `newton_hull.py` (main evaluator, torch), `verify_poly.py` (independent Qhull check),
   `exact_hull.py` (60/90-digit exact rim walk), `certify.py` (rigorous enclosures), `job_*.py`. Record pushes:
-  `job7f/arm7f.py` and `job7g/arm7g.py` (restarts of the unchanged commit 710b81e code), `job7f/recert7e.py` and
-  `job7g/recert7f.py` (second-machine repeats of the certificates). Zonoid-schedule family: `zonoid20.py`,
-  `job22a/`, `job22c/`, `job22e/` (working-set SLSQP with resumable checkpoints).
+  `job7f/arm7f.py`, `job7g/arm7g.py` and `job7h/arm7h.py` (restarts of the unchanged commit 710b81e code),
+  `job7f/recert7e.py`, `job7g/recert7f.py` and `job7h/recert7g.py` (second-machine repeats of the certificates).
+  Zonoid-schedule family: `zonoid20.py`, `job22a/`, `job22c/`, `job22e/` (working-set SLSQP with resumable
+  checkpoints).
 - Lower bounds: `lower_bound.py` (arm 9), `coupled_bound.py`, `coupled_fine.py`, `coupled_finer.py`,
   `coupled_split.py` (arm 10, 10b, 10d, 10c), `floor_verify.py` and `floor_verify_split.py` (directed rounding,
   arms 10v and 10w), `finite_bound.py` and `finite_split.py` (arms 12 and 12s), `floor_verify_finite.py`

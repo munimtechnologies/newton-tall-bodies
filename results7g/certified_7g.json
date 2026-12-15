@@ -1,0 +1,53 @@
+{
+ "study": "newton-tall-bodies arm 7g (PREREG-ARM7G.md), restart of the record push from the arm 7f body",
+ "note": "Values copied by hand from results7g/arm7g_results.json and results7g/runs/push7g-c.json (fields exact.value_str and certify.lo/hi/width). Graded in GRADE-ARM7G.md.",
+ "code_commit": "710b81e24d05925d3955ba67a1802b6a70c10f94",
+ "state_path": "results7f/runs/push7f-b.json",
+ "state_sha256": "045ad97b4797996c90a4279047cac07049c539ae3f89663b1aa92f14083cdd0d",
+ "ran": {"started": "2026-12-14T15:28:54Z", "ended": "2026-12-14T18:05:35Z", "host": "sealed container, python:3.12 (the Blade)"},
+ "versions": {"numpy": "2.5.5", "scipy": "1.18.1", "torch": "2.15.0+cpu", "mpmath": "1.3.0"},
+ "tests": {"test_push": 8, "test_push_resume": 10, "test_certify": 20, "skipped": 0},
+ "previous_record_hi": "2.139766050955856505142850671363823709770100705",
+ "lz_published": "2.140225047120",
+ "bodies": {
+  "push7g-c": {
+   "seed": 74,
+   "exact_value_str": "2.1397635958257328614875213438611122014746320182002883009719802589720497113594725",
+   "certified_lo": "2.139763595825732861487521343861112201474537361",
+   "certified_hi": "2.139763595825732861487521343861112201474726674",
+   "certified_width": 1.893118584936193e-40,
+   "certified_gain_over_previous_record_hi": "0.000002455130123643655329327502711508295374031",
+   "gain_over_previous_record_float": 2.4551301236436554e-06,
+   "free_parameters": 88,
+   "points_all_images": 218,
+   "max_radius": 0.9889741491448562,
+   "max_height": 1.0,
+   "verify_poly_minus_exact": -2.6645352591003757e-15,
+   "verdict": "pass"
+  },
+  "push7g-a": {
+   "seed": 72,
+   "exact_value_str": "2.1397658494342872243140028339685592146150512776481018619696076922813407793554937",
+   "certified_hi": "2.139765849434287224314002833968559214624189942",
+   "gain_over_previous_record_float": 2.0152156928082884e-07,
+   "verdict": "fail (certified, but the gain is below the 1e-6 record margin)"
+  },
+  "push7g-b": {
+   "seed": 73,
+   "status": "error",
+   "error": "StructureError: 4 interior facets cross the rim",
+   "last_optimiser_value": 2.1397636210079396,
+   "verdict": "fail (not evaluated)"
+  }
+ },
+ "verdict": {"record_claimed": true, "run": "push7g-c", "hi": "2.139763595825732861487521343861112201474726674"},
+ "record_history": [
+  {"what": "Lokutsievskiy-Zelikin body (published)", "J_inf": 2.140225047120},
+  {"what": "arm 8 certified record (lz-free-s0, 150 points)", "J_inf": 2.13980345235297630},
+  {"what": "arm 7e certified record (push-s0, 252 points)", "J_inf": 2.13977610016534113},
+  {"what": "arm 7f certified record (push7f-b, 198 points)", "J_inf": 2.13976605095585651},
+  {"what": "arm 7g certified record (push7g-c, 218 points)", "J_inf": 2.13976359582573287}
+ ],
+ "certified_gains_of_restarts": {"arm 7c/7e (from the arm 8 body)": 2.7352e-5, "arm 7f": 1.0049e-5, "arm 7g": 2.4551e-6},
+ "polish_gain_push7g_c": 1.72395412e-06
+}

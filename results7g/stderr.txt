@@ -1,0 +1,24 @@
+===== setup-01-pip: pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+
+===== setup-02-pip: pip install --no-cache-dir numpy==2.5.5 scipy==1.18.1 mpmath==1.3.0
+
+===== run-01-python: python -m unittest -v test_arm7g
+test_configure_sets_values (test_arm7g.Configure.test_configure_sets_values) ... ok
+test_levels (test_arm7g.Constants.test_levels) ... ok
+test_prediction_range_below_record (test_arm7g.Constants.test_prediction_range_below_record) ... ok
+test_record_interval (test_arm7g.Constants.test_record_interval) ... ok
+test_record_is_below_arm_7e (test_arm7g.Constants.test_record_is_below_arm_7e) ... ok
+test_specs (test_arm7g.Constants.test_specs) ... ok
+test_gain_and_outcome (test_arm7g.Grading.test_gain_and_outcome) ... ok
+test_recert_imports_and_uses_arm7g_constants (test_arm7g.Recert.test_recert_imports_and_uses_arm7g_constants) ... ok
+test_check_state_bad (test_arm7g.StateAndSource.test_check_state_bad) ... ok
+test_check_state_good (test_arm7g.StateAndSource.test_check_state_good) ... ok
+test_make_src_round_trip (test_arm7g.StateAndSource.test_make_src_round_trip) ... ok
+test_check_versions (test_arm7g.Versions.test_check_versions) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.007s
+
+OK
+
+===== run-02-python: python arm7g.py --out /out --budget-minutes 300
