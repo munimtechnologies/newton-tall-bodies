@@ -16,7 +16,7 @@ grade files, not hidden.
 
 **Current certified record (arm 7g, graded in GRADE-ARM7G.md):** J_inf <= 2.13976360. The body push7g-c (state in `results7g/runs/push7g-c.json`, the hull of the unit disk and 218 points counting its D_2 images) has J_inf in the certified interval [2.139763595825732861487521343861112201474537361, 2.139763595825732861487521343861112201474726674], 2.46e-6 below the arm 7f record, 1.25e-5 below arm 7e, 3.99e-5 below arm 8 and 4.61e-4 below the best published body (Lokutsievskiy-Zelikin, 2.140225047120). Values and the interval: `results7g/certified_7g.json`. It was found by restarting the unchanged arm 7c optimiser from the arm 7f body with a new random stream; 70 % of the gain came from the final polish level. The arm 7e and arm 7f certificates were repeated string-identically on a second machine (`results-recert7e/`, `results-recert7f/`, GRADE-RECERT7F.md); the same check for arm 7g, and a 2 x 2 restart (refinement plan x polish length, arm 7h, PREREG-ARM7H.md, `job7h/`), are queued. The certified gains of successive restarts have shrunk: 2.7e-5, 1.0e-5, 2.5e-6.
 
-The zonoid-schedule family (level sets: a shrinking disk plus segments in M directions) has **converged at M = 32 to 2.140226909** (GRADE-ARM22C.md; SLSQP stopped by itself after about 1,940 iterations in arms 22a and 22c, KKT residual 4.9e-8), only 1.86e-6 above the published LZ body and not below it. At M = 16 a finer height mesh gains only 1.9e-6 (GRADE-ARM22B.md). The first M = 64 job was lost before it saved a body (GRADE-ARM22D.md); arm 22e (PREREG-ARM22E.md, `job22e/`) reruns M = 64 from the converged M = 32 body with a working-set optimiser and resumable checkpoints, and is running.
+The zonoid-schedule family (level sets: a shrinking disk plus segments in M directions) has **converged at M = 32 to 2.140226909** (GRADE-ARM22C.md; SLSQP stopped by itself after about 1,940 iterations in arms 22a and 22c, KKT residual 4.9e-8), only 1.86e-6 above the published LZ body and not below it. At M = 16 a finer height mesh gains only 1.9e-6 (GRADE-ARM22B.md). The first M = 64 job was lost before it saved a body (GRADE-ARM22D.md). Arm 22e (PREREG-ARM22E.md, `job22e/`) reruns M = 64 from the converged M = 32 body with a working-set optimiser and resumable checkpoints. Its first run was interrupted after 80 iterations at 63.5 s each (AMENDMENT-ARM22E-V1.md), and a resumed run is queued. Arm 22f (PREREG-ARM22F.md, `job22f/`) runs the same start with a trust-region SQP that uses the exact Hessian (J is a quartic polynomial of the slopes) and Clarabel QPs, to find out whether M = 64, and then M = 128, can converge in one job. It is queued.
 
 J_inf(u) = int over the unit disk of dx / |grad u|^2, over concave u with 0 <= u <= 1.
 
@@ -112,7 +112,8 @@ been submitted or refereed.
   `job7f/arm7f.py`, `job7g/arm7g.py` and `job7h/arm7h.py` (restarts of the unchanged commit 710b81e code),
   `job7f/recert7e.py`, `job7g/recert7f.py` and `job7h/recert7g.py` (second-machine repeats of the certificates).
   Zonoid-schedule family: `zonoid20.py`, `job22a/`, `job22c/`, `job22e/` (working-set SLSQP with resumable
-  checkpoints).
+  checkpoints), `job22f/` (trust-region SQP with a finite-difference exact Hessian, an exact trust-region row filter
+  and Clarabel 0.11.1 (Apache-2.0) as the QP solver).
 - Lower bounds: `lower_bound.py` (arm 9), `coupled_bound.py`, `coupled_fine.py`, `coupled_finer.py`,
   `coupled_split.py` (arm 10, 10b, 10d, 10c), `floor_verify.py` and `floor_verify_split.py` (directed rounding,
   arms 10v and 10w), `finite_bound.py` and `finite_split.py` (arms 12 and 12s), `floor_verify_finite.py`
